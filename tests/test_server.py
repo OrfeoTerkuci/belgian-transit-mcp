@@ -50,7 +50,16 @@ def error_text(result: CallToolResult) -> str:
 
 async def test_lists_the_tools(client: Client) -> None:
     tools = {t.name: t for t in (await client.list_tools()).tools}
-    assert set(tools) == {"find_station", "next_trains", "plan_trip", "follow_train", "disruptions"}
+    assert set(tools) == {
+        "find_station",
+        "next_trains",
+        "plan_trip",
+        "follow_train",
+        "disruptions",
+        "find_stop",
+        "next_departures",
+        "stop_diversions",
+    }
     for tool in tools.values():
         assert tool.description is not None
         assert tool.annotations is not None

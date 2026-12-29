@@ -1,7 +1,7 @@
 [project]
 name = "trains-mcp"
 version = "0.1.0"
-description = "MCP server for Belgian trains: stations, live departures, trip planning and disruptions, from iRail."
+description = "MCP server for Belgian trains: stations, live departures, trip planning and disruptions, from iRail. Also De Lijn departures."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -16,6 +16,7 @@ dependencies = [
     "anyio>=4.9",
     "cachetools>=8",
     "httpx>=0.28",
+    "keyring>=25",
     "mcp>=2.3,<3",
     "pydantic>=2.11",
     "tzdata>=2026.1; sys_platform == 'win32'",
@@ -69,7 +70,7 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "ARG"]
 "scripts/**" = ["T20"]
-"src/trains_mcp/commands.py" = ["T20"] # check prints; the server never loads this file
+"src/trains_mcp/commands.py" = ["T20"] # setup and check print; the server never loads this file
 
 [tool.ty.environment]
 python-version = "3.13"

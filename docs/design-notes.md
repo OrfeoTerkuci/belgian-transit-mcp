@@ -3,8 +3,10 @@
 How the server is built, and why. Paths are relative to `src/trains_mcp/`.
 
 **Layers.** `server.py` holds the tools. They turn arguments into a station and a time, and ask
-`irail.py`, which knows the API. `stations.py` and `times.py` don't know about HTTP or MCP, so a
-later tool, such as a door-to-door commute planner, can use the same parts.
+`irail.py`, which knows the API. De Lijn has its own adapter, `delijn.py`, and shares only the HTTP
+client, the caches and the name comparison (`names.py`) with it. `stations.py` and `times.py` don't
+know about HTTP or MCP, so a later tool, such as a door-to-door commute planner, can use the same
+parts.
 
 **Finding a station.** `StationIndex` (`stations.py`) searches the full station list locally, which
 is cached for a day. iRail can match names itself, but doesn't say when a name is ambiguous.
@@ -18,6 +20,30 @@ is cached for a day. iRail can match names itself, but doesn't say when a name i
   "Gent-Sint-Pieters" for "Gent" would be right most of the time, and wrong without anyone noticing.
 
 Every result names the station that was used.
+
+**Finding a De Lijn stop.** What De Lijn calls a stop is one platform or one side of the street, so
+its search returns "Gent Korenmarkt" three times. `stops.py` puts those with the same name together.
+- De Lijn's search also returns stops that only look or sound alike: "Groenplaats" gives Zoutleeuw
+  Kerk. The server keeps those with the words of the query in their name. If there are none, it lists
+  the others as similar and doesn't choose one.
+- A part of a name works if it fits one stop, and if De Lijn returned everything it found.
+
+**De Lijn departures.** The API differs from its documentation, so the wire models follow what it
+really sends:
+- The live time is in `real-timeTijdstip`. If it's missing, the result has no live time and no delay,
+  because a delay of 0 would look like a bus that is on time.
+- De Lijn lists departures for some minutes after they left. The server drops those with a live time
+  more than a minute ago. Without a live time it keeps them, because the bus may be late.
+- The line number is an internal one: Ghent's T1 is 4 or 7, Antwerp's X41 is 417. The server looks up
+  the number on the vehicle and keeps it for a day. It needs the region of the departure for that,
+  which can differ from the region of the stop.
+- The search swaps latitude and longitude. In Belgium the latitude is always the larger one, so the
+  server orders them itself.
+
+**De Lijn messages.** Diversions come from `berichten` (messages), not from `omleidingen`
+(diversions): only the messages say what it means for this stop, such as "No service at this stop
+until 31/01/27", and they include current disruptions. De Lijn repeats a message for every platform,
+so the server merges those.
 
 **Times.** iRail takes the time on a Belgian clock and returns Unix timestamps.
 - An argument without an offset is Belgian time; one with an offset is converted.
@@ -77,12 +103,19 @@ upstream call. iRail sends no cache lifetime, so these are choices:
 - 5 minutes for disruptions, a day for stations.
 - Failed loads are not cached. `as_of` in every live result says when iRail produced the data.
 
+**De Lijn key.** The credential store is read first and `DELIJN_API_KEY` second, so a new key from
+`setup` takes effect even if an old one is still in a client's config. A missing
+or failing store doesn't stop the server, since the train tools don't need the key. It is sent in a header, never in a URL, and it is never logged or put in an error
+message. The De Lijn client doesn't follow redirects, because httpx would send the header along to
+another host.
+
 **Errors.** Expected failures raise a `TrainsError` subclass. The server turns these into MCP tool
 errors with a message that says what to do next. Anything else is a bug and stays visible as one.
 
 **Logging.** One JSON object per line, on stderr, because stdout carries the MCP protocol. The logs
 hold the path and status of a request, but not its query string: that says where and when someone
-travels. For the same reason, a failed tool call is logged with the type of the error, not its text,
+travels. De Lijn has the stop in the path itself, so there the logs show `{stops}` instead. Cache keys
+are left out too. For the same reason, a failed tool call is logged with the type of the error, not its text,
 and the MCP SDK's own log line with that text is turned off.
 
 **User-Agent.** iRail asks callers to identify themselves. The server sends its name and version.

@@ -38,6 +38,9 @@ The fixtures are recorded from the live iRail API, with a second between the req
 uv run python scripts/record_fixtures.py
 ```
 
+`scripts/record_delijn_fixtures.py` does the same for De Lijn, and needs a
+[key](docs/delijn-key.md).
+
 The tests check exact times and trains, so update them when you record again. If a test needs
 something the recording doesn't have, such as a cancelled train, change the response in the test.
 

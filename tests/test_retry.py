@@ -1,3 +1,4 @@
+from contextlib import suppress
 from datetime import UTC, datetime
 
 import httpx
@@ -184,3 +185,23 @@ class TestUpstreamClient:
         ours = [r for r in caplog.records if r.name.startswith("trains_mcp")]
         assert ours
         assert all("home-station" not in str(vars(r)) for r in ours)
+
+    @pytest.mark.parametrize("failure", [None, httpx.ConnectError("no route to my-stop/side")])
+    async def test_path_values_are_sent_but_not_logged(
+        self,
+        respx_mock: respx.MockRouter,
+        clock: FakeClock,
+        caplog: pytest.LogCaptureFixture,
+        failure: Exception | None,
+    ) -> None:
+        route = respx_mock.get(url__regex=".*").mock(
+            return_value=httpx.Response(200), side_effect=failure
+        )
+        with caplog.at_level("DEBUG"), suppress(UpstreamUnavailableError):
+            await make_client(clock).get(
+                "https://api.example.com/stops/{name}", path_values={"name": "my-stop/side é"}
+            )
+        assert route.calls.last.request.url.raw_path == b"/stops/my-stop%2Fside%20%C3%A9"
+        ours = [vars(r) for r in caplog.records if r.name.startswith("trains_mcp")]
+        assert any(r.get("path") == "https://api.example.com/stops/{name}" for r in ours)
+        assert all("my-stop" not in str(r) for r in ours)

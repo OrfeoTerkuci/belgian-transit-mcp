@@ -106,3 +106,15 @@ async def test_concurrent_waiters_see_the_shared_failure(clock: FakeClock) -> No
     results = await asyncio.gather(*tasks, return_exceptions=True)
     assert all(isinstance(r, RuntimeError) for r in results)
     assert len(cache) == 0
+
+
+async def test_keys_are_not_logged(caplog: pytest.LogCaptureFixture) -> None:
+    async def load() -> int:
+        return 1
+
+    cache = LoadingCache[int](60)
+    with caplog.at_level("DEBUG"):
+        await cache.get_or_load("home-stop", load)
+        await cache.get_or_load("home-stop", load)
+    assert [r.getMessage() for r in caplog.records] == ["cache miss", "cache hit"]
+    assert all("home-stop" not in str(vars(r)) for r in caplog.records)

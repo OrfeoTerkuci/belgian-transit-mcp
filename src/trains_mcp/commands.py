@@ -1,50 +1,139 @@
-"""The ``check`` command.
+"""The ``setup`` and ``check`` commands.
 
-It prints to the terminal, so nothing the server runs may import this module: under the
+They print to the terminal, so nothing the server runs may import this module: under the
 server, stdout carries the MCP protocol.
 """
 
+import argparse
 import asyncio
+import getpass
 import sys
 from collections.abc import Awaitable
 
+from pydantic import SecretStr
+
 from trains_mcp import server
-from trains_mcp.config import Settings
-from trains_mcp.errors import ConfigError, NotFoundError, TrainsError
+from trains_mcp.config import DELIJN_KEY_HELP, DELIJN_KEY_URL, Settings
+from trains_mcp.credentials import delete_key, ensure_store, read_key, save_key, with_stored_key
+from trains_mcp.delijn import build_delijn
+from trains_mcp.errors import ConfigError, CredentialStoreError, NotFoundError, TrainsError
 from trains_mcp.irail import IRail
 from trains_mcp.log import configure_logging
 
 CHECK_ORIGIN = "BE.NMBS.008892007"  # Gent-Sint-Pieters
 CHECK_DESTINATION = "BE.NMBS.008813003"  # Brussel-Centraal
+CHECK_STOP = "Groenplaats"
+
+VARIABLE_IGNORED = "DELIJN_API_KEY is also set here. It is ignored, so you can remove it."
+USE_THE_VARIABLE = "Set the DELIJN_API_KEY environment variable instead."
 
 
-def run() -> int:
-    """Run the check and return its exit code."""
-    # The command reports failures itself, so the request logs would only repeat them.
+def run(args: argparse.Namespace) -> int:
+    """Run the parsed command and return its exit code."""
+    # The commands report failures themselves, so the request logs would only repeat them.
     configure_logging("ERROR")
     try:
-        return asyncio.run(check(Settings.from_env()))
+        settings = Settings.from_env()
+        if args.command == "check":
+            return asyncio.run(check(settings))
+        if args.reset:
+            return reset(settings)
+        if args.show:
+            return show(settings)
+        return setup(settings)
+    except TrainsError as exc:
+        return _fail(str(exc))
+    except (KeyboardInterrupt, EOFError):
+        return _fail("\nCancelled.")
+
+
+def setup(settings: Settings) -> int:
+    """Ask for a De Lijn key, test it, and store it only if it works."""
+    try:
+        ensure_store()
+    except CredentialStoreError as exc:
+        return _fail(f"{exc} {USE_THE_VARIABLE}")
+    # Without a terminal, getpass would wait forever on Windows and echo the key elsewhere.
+    # stdin alone doesn't tell: Windows also reports the null device as a terminal.
+    if not (sys.stdin.isatty() and sys.stdout.isatty()):
+        return _fail("Run `trains-mcp setup` in an interactive terminal, so it can hide the key.")
+
+    print(f"Get a free De Lijn key at {DELIJN_KEY_URL} (product Open Data Free).")
+    print("Paste it below. It stays hidden, and is only saved if a test request works.")
+    key = SecretStr(getpass.getpass("De Lijn API key: ").strip())
+    if not key.get_secret_value():
+        return _fail("No key entered. Nothing was saved.")
+
+    try:
+        asyncio.run(_count_stops(key, settings))
     except ConfigError as exc:
-        print(exc, file=sys.stderr)
-        return 1
-    except KeyboardInterrupt:
-        print("\nCancelled.", file=sys.stderr)
-        return 1
+        return _fail(f"{exc} Nothing was saved.")
+    except TrainsError as exc:
+        return _fail(f"Could not test the key: {exc} Nothing was saved.")
+
+    try:
+        save_key(key)
+    except CredentialStoreError as exc:
+        return _fail(f"The key works, but was not saved. {exc} {USE_THE_VARIABLE}")
+    print("The key works and is saved in the system's credential store.")
+    if settings.delijn_api_key is not None:
+        print(VARIABLE_IGNORED)
+    print("Restart your MCP client to use it.")
+    return 0
+
+
+def show(settings: Settings) -> int:
+    """Say whether a key is set and where it comes from, without any part of the key."""
+    stored = None
+    try:
+        stored = read_key()
+    except CredentialStoreError as exc:
+        print(exc)
+    if stored is not None:
+        print("De Lijn API key: set, from the system's credential store.")
+        if settings.delijn_api_key is not None:
+            print(VARIABLE_IGNORED)
+    elif settings.delijn_api_key is not None:
+        print("De Lijn API key: set, from the DELIJN_API_KEY environment variable.")
+    else:
+        print(f"De Lijn API key: not set. To set one, {DELIJN_KEY_HELP}.")
+    return 0
+
+
+def reset(settings: Settings) -> int:
+    if delete_key():
+        print("Removed the De Lijn API key from the system's credential store.")
+    else:
+        print("There is no stored De Lijn API key.")
+    if settings.delijn_api_key is not None:
+        print("DELIJN_API_KEY is set here, so that key applies now.")
+    return 0
 
 
 async def check(settings: Settings) -> int:
-    """Ask iRail for each kind of data. Returns 1 if any of them fails."""
-    irail = server.build_irail(settings)
+    """Ask iRail for each kind of data, and De Lijn if there is a key. Returns 1 on a failure."""
     try:
-        results = await asyncio.gather(
-            _report("stations", _stations(irail)),
-            _report("departures", _departures(irail)),
-            _report("trips", _trips(irail)),
-            _report("train", _train(irail)),
-            _report("disruptions", _disruptions(irail)),
-        )
+        settings = with_stored_key(settings)
+    except CredentialStoreError as exc:
+        print(exc, file=sys.stderr)
+
+    irail = server.build_irail(settings)
+    reports = [
+        _report("stations", _stations(irail)),
+        _report("departures", _departures(irail)),
+        _report("trips", _trips(irail)),
+        _report("train", _train(irail)),
+        _report("disruptions", _disruptions(irail)),
+    ]
+    if settings.delijn_api_key is not None:
+        reports.append(_report("De Lijn", _delijn(settings.delijn_api_key, settings)))
+    try:
+        results = await asyncio.gather(*reports)
     finally:
         await irail.aclose()
+    if settings.delijn_api_key is None:
+        # The key is optional, so this is a choice and not a failure.
+        print(f"[skip] De Lijn: not configured. To set a key, {DELIJN_KEY_HELP}.")
     return 0 if all(results) else 1
 
 
@@ -89,3 +178,20 @@ async def _train(irail: IRail) -> str:
 
 async def _disruptions(irail: IRail) -> str:
     return f"{(await irail.disruptions('en')).total} messages"
+
+
+async def _delijn(key: SecretStr, settings: Settings) -> str:
+    return f"{await _count_stops(key, settings)} stops match {CHECK_STOP}"
+
+
+async def _count_stops(key: SecretStr, settings: Settings) -> int:
+    delijn = build_delijn(key, settings)
+    try:
+        return await delijn.count_stops(CHECK_STOP)
+    finally:
+        await delijn.aclose()
+
+
+def _fail(message: str) -> int:
+    print(message, file=sys.stderr)
+    return 1

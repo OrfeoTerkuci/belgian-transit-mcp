@@ -1,0 +1,56 @@
+{
+ "lijnen": [
+  {
+   "entiteitnummer": "1",
+   "lijnnummer": "33",
+   "lijnnummerPubliek": "33",
+   "omschrijving": "P+R Luchtbal - Merksem - Wilrijk - Hoboken",
+   "vervoerRegioCode": "AN",
+   "publiek": true,
+   "vervoertype": "BUS",
+   "bedieningtype": "NORMAAL",
+   "vervoerslaag": "Kernnet",
+   "lijnGeldigVan": "2026-09-01",
+   "lijnGeldigTot": "2027-01-03"
+  },
+  {
+   "entiteitnummer": "2",
+   "lijnnummer": "4",
+   "lijnnummerPubliek": "T1",
+   "omschrijving": "Flanders Expo - Zuid - Keizerpoort - Stelplaats Gentbrugge",
+   "vervoerRegioCode": "GE",
+   "publiek": true,
+   "vervoertype": "TRAM",
+   "bedieningtype": "NORMAAL",
+   "vervoerslaag": "Kernnet",
+   "lijnGeldigVan": "2026-11-02",
+   "lijnGeldigTot": "2026-12-31"
+  },
+  {
+   "entiteitnummer": "2",
+   "lijnnummer": "42",
+   "lijnnummerPubliek": "T4",
+   "omschrijving": "Sint-Pietersstation - Rabot - Muide - Lange Steenstraat",
+   "vervoerRegioCode": "GE",
+   "publiek": true,
+   "vervoertype": "TRAM",
+   "bedieningtype": "NORMAAL",
+   "vervoerslaag": "Kernnet",
+   "lijnGeldigVan": "2026-11-02",
+   "lijnGeldigTot": "2026-12-31"
+  },
+  {
+   "entiteitnummer": "2",
+   "lijnnummer": "7",
+   "lijnnummerPubliek": "T1",
+   "omschrijving": "Flanders Expo - Sint-Pietersstation - Kouter - Zuid - Moscou",
+   "vervoerRegioCode": "GE",
+   "publiek": true,
+   "vervoertype": "TRAM",
+   "bedieningtype": "NORMAAL",
+   "vervoerslaag": "Kernnet",
+   "lijnGeldigVan": "2026-11-02",
+   "lijnGeldigTot": "2026-12-31"
+  }
+ ]
+}

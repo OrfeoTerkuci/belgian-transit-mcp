@@ -1,0 +1,251 @@
+{
+ "halteBerichten": [
+  {
+   "halte": {
+    "entiteitnummer": "1",
+    "haltenummer": "103761",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "berichten": [
+    {
+     "id": "707a9860-0dba-49dc-9878-f38f03b0285f",
+     "titel": {
+      "nederlands": "Werken Sterckshoflei - Haltes 'Rivierenhof-Zuid' afgesloten",
+      "frans": "Travaux sur Sterckshoflei – arrêts 'Rivierenhof-Zuid' fermés",
+      "engels": "Works on Sterckshoflei – stops 'Rivierenhof-Zuid' closed",
+      "duits": "Bauarbeiten auf Sterckshoflei – Haltestellen 'Rivierenhof-Zuid' geschlossen"
+     },
+     "omschrijving": {
+      "nederlands": "Lijn 33: Werken Sterckshoflei - Haltes 'Rivierenhof-Zuid' afgesloten -> Geen bediening aan deze halte tot 31/01/27 23:59",
+      "frans": "Ligne 33: Travaux sur Sterckshoflei – arrêts 'Rivierenhof-Zuid' fermés -> Pas de desserte à cet arrêt jusqu'au 31/01/27 23:59",
+      "engels": "Line 33: Works on Sterckshoflei – stops 'Rivierenhof-Zuid' closed -> No service at this stop until 31/01/27 23:59",
+      "duits": "Linie 33: Bauarbeiten auf Sterckshoflei – Haltestellen 'Rivierenhof-Zuid' geschlossen -> Keine Bedienung an dieser Haltestelle bis 31/01/27 23:59"
+     },
+     "omschrijvingMedium": {
+      "nederlands": "Lijn 33: Werken Sterckshoflei - Haltes 'Rivierenhof-Zuid' afgesloten -> Geen bediening aan deze halte tot 31/01/27 23:59",
+      "frans": "Ligne 33: Travaux sur Sterckshoflei – arrêts 'Rivierenhof-Zuid' fermés -> Pas de desserte à cet arrêt jusqu'au 31/01/27 23:59",
+      "engels": "Line 33: Works on Sterckshoflei – stops 'Rivierenhof-Zuid' closed -> No service at this stop until 31/01/27 23:59",
+      "duits": "Linie 33: Bauarbeiten auf Sterckshoflei – Haltestellen 'Rivierenhof-Zuid' geschlossen -> Keine Bedienung an dieser Haltestelle bis 31/01/27 23:59"
+     },
+     "omschrijvingKort": {
+      "nederlands": "Lijn 33: Werken Sterckshoflei - Haltes 'Rivierenhof-Zuid' afgesloten -> Geen bediening aan deze halte tot 31/01/27 23:59",
+      "frans": "Ligne 33: Travaux sur Sterckshoflei – arrêts 'Rivierenhof-Zuid' fermés -> Pas de desserte à cet arrêt jusqu'au 31/01/27 23:59",
+      "engels": "Line 33: Works on Sterckshoflei – stops 'Rivierenhof-Zuid' closed -> No service at this stop until 31/01/27 23:59",
+      "duits": "Linie 33: Bauarbeiten -> Keine Bedienung an dieser Haltestelle bis 31/01/27 23:59"
+     },
+     "url": {
+      "nederlands": "https://www.delijn.be/nl/haltes/103761/",
+      "frans": "https://www.delijn.be/fr/haltes/103761/",
+      "engels": "https://www.delijn.be/en/haltes/103761/",
+      "duits": "https://www.delijn.be/de/haltes/103761/"
+     },
+     "periode": {
+      "startDatum": "2026-11-16T00:00:00",
+      "eindDatum": "2027-01-31T23:59:59"
+     },
+     "periodeOmschrijving": {
+      "nederlands": "Van maandag 16/11/26 00:00 tot en met zondag 31/01/27 23:59 ",
+      "frans": "De lundi 16/11/26 00:00 ceci jusqu'à et y compris dimanche 31/01/27 23:59 ",
+      "engels": "From Monday 16/11/26 00:00 up to and including Sunday 31/01/27 23:59 ",
+      "duits": "Ab Montag 16/11/26 00:00 bis einschließlich Sonntag 31/01/27 23:59 "
+     },
+     "periodeOmschrijvingKort": {
+      "nederlands": "Van 16/11/26 00:00 tot 31/01/27 23:59 ",
+      "frans": "De 16/11/26 00:00 jusqu'à 31/01/27 23:59 ",
+      "engels": "From 16/11/26 00:00 to 31/01/27 23:59 ",
+      "duits": "Ab 16/11/26 00:00 bis 31/01/27 23:59 "
+     },
+     "lijnrichtingen": [
+      {
+       "entiteitnummer": "1",
+       "lijnnummer": "33",
+       "richting": "TERUG",
+       "omschrijving": "Hoboken - Wilrijk - Merksem - P+R Luchtbal"
+      }
+     ],
+     "haltes": [
+      {
+       "entiteitnummer": "1",
+       "haltenummer": "103761",
+       "halteToegankelijkheden": [],
+       "hoofdHalte": null,
+       "bedieningsTypes": null
+      }
+     ],
+     "type": "VOORZIENE_STORING",
+     "subType": "WERKEN",
+     "aangemaaktOp": 1797562220000,
+     "gewijzigdOp": 1797562220000
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "2",
+    "haltenummer": "204911",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "berichten": [
+    {
+     "id": "d71a6b11-8862-48dc-8108-d864de2330ca",
+     "titel": {
+      "nederlands": "Onverwachte hinder",
+      "frans": "Perturbation inattendue",
+      "engels": "Unexpected disruption",
+      "duits": "Unerwartete Störung"
+     },
+     "omschrijving": {
+      "nederlands": "T1: Perron 1 afgeschaft. Tram T1 naar Expo aan perron 1 bis",
+      "frans": "T1 : Quai 1 supprimé. Tram T1 vers Expo au quai 1 bis",
+      "engels": "T1: Platform 1 canceled. Tram T1 to Expo at platform 1 bis",
+      "duits": "T1: Gleis 1 aufgehoben. Tram T1 nach Expo an Gleis 1 bis"
+     },
+     "omschrijvingMedium": {
+      "nederlands": "T1: Perron 1 afgeschaft. Tram T1 naar Expo aan perron 1 bis",
+      "frans": "T1 : Quai 1 supprimé. Tram T1 vers Expo au quai 1 bis",
+      "engels": "T1: Platform 1 canceled. Tram T1 to Expo at platform 1 bis",
+      "duits": "T1: Gleis 1 aufgehoben. Tram T1 nach Expo an Gleis 1 bis"
+     },
+     "omschrijvingKort": {
+      "nederlands": "T1: Perron 1 afgeschaft. Tram T1 naar Expo aan perron 1 bis",
+      "frans": "T1 : Quai 1 supprimé. Tram T1 vers Expo au quai 1 bis",
+      "engels": "T1: Platform 1 canceled. Tram T1 to Expo at platform 1 bis",
+      "duits": "T1: Gleis 1 aufgehoben. Tram T1 nach Expo an Gleis 1 bis"
+     },
+     "url": {
+      "nederlands": "https://www.delijn.be/nl/",
+      "frans": "https://www.delijn.be/fr/",
+      "engels": "https://www.delijn.be/en/",
+      "duits": "https://www.delijn.be/de/"
+     },
+     "periode": {
+      "startDatum": "2026-09-14T06:30:47",
+      "eindDatum": "2026-12-30T06:00:00"
+     },
+     "periodeOmschrijving": {
+      "nederlands": "Van maandag 14/09/26 06:30 tot en met woensdag 30/12/26 06:00 ",
+      "frans": "De lundi 14/09/26 06:30 ceci jusqu'à et y compris mercredi 30/12/26 06:00 ",
+      "engels": "From Monday 14/09/26 06:30 up to and including Wednesday 30/12/26 06:00 ",
+      "duits": "Ab Montag 14/09/26 06:30 bis einschließlich Mittwoch 30/12/26 06:00 "
+     },
+     "periodeOmschrijvingKort": {
+      "nederlands": "Van 14/09/26 06:30 tot 30/12/26 06:00 ",
+      "frans": "De 14/09/26 06:30 jusqu'à 30/12/26 06:00 ",
+      "engels": "From 14/09/26 06:30 to 30/12/26 06:00 ",
+      "duits": "Ab 14/09/26 06:30 bis 30/12/26 06:00 "
+     },
+     "lijnrichtingen": [
+      {
+       "entiteitnummer": "2",
+       "lijnnummer": "4",
+       "richting": "TERUG",
+       "omschrijving": "Stelplaats Gentbrugge - Keizerpoort - Zuid - Flanders Expo"
+      },
+      {
+       "entiteitnummer": "2",
+       "lijnnummer": "7",
+       "richting": "TERUG",
+       "omschrijving": "Moscou - Zuid - Kouter - Sint-Pietersstation- Flanders Expo"
+      }
+     ],
+     "haltes": [
+      {
+       "entiteitnummer": "2",
+       "haltenummer": "204911",
+       "halteToegankelijkheden": [],
+       "hoofdHalte": null,
+       "bedieningsTypes": null
+      }
+     ],
+     "type": "STORING",
+     "aangemaaktOp": 1789360251000,
+     "gewijzigdOp": 1798520806000
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "2",
+    "haltenummer": "201242",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "berichten": [
+    {
+     "id": "89814874-9429-45ad-8a80-035434969fee",
+     "titel": {
+      "nederlands": "Onverwachte hinder",
+      "frans": "Perturbation inattendue",
+      "engels": "Unexpected disruption",
+      "duits": "Unerwartete Störung"
+     },
+     "omschrijving": {
+      "nederlands": "Richting Rabot of Muide? Neem hier T4. Richting UZ? Neem pendelbus P3 of lijn 19 aan perron 21.",
+      "frans": "En direction de Rabot ou Muide ? Prenez T4 ici. Vers UZ ? Prenez la navette P3 ou la ligne 19 au quai 21.",
+      "engels": "Heading to Rabot or Muide? Take T4 here. Going to UZ? Take shuttle bus P3 or line 19 at platform 21.",
+      "duits": "Richtung Rabot oder Muide? Nehmen Sie hier T4. Zum UZ? Nehmen Sie den Shuttlebus P3 oder Linie 19 am Bahnsteig 21."
+     },
+     "omschrijvingMedium": {
+      "nederlands": "Richting Rabot of Muide? Neem hier T4. Richting UZ? Neem pendelbus P3 of lijn 19 aan perron 21.",
+      "frans": "En direction de Rabot ou Muide ? Prenez T4 ici. Vers UZ ? Prenez la navette P3 ou la ligne 19 au quai 21.",
+      "engels": "Heading to Rabot or Muide? Take T4 here. Going to UZ? Take shuttle bus P3 or line 19 at platform 21.",
+      "duits": "Richtung Rabot oder Muide? Nehmen Sie hier T4. Zum UZ? Nehmen Sie den Shuttlebus P3 oder Linie 19 am Bahnsteig 21."
+     },
+     "omschrijvingKort": {
+      "nederlands": "Richting Rabot of Muide? Neem hier T4. Richting UZ? Neem pendelbus P3 of lijn 19 aan perron 21.",
+      "frans": "En direction de Rabot ou Muide ? Prenez T4 ici. Vers UZ ? Prenez la navette P3 ou la ligne 19 au quai 21.",
+      "engels": "Heading to Rabot or Muide? Take T4 here. Going to UZ? Take shuttle bus P3 or line 19 at platform 21.",
+      "duits": "Richtung Rabot oder Muide? Nehmen Sie hier T4. Zum UZ? Nehmen Sie den Shuttlebus P3 oder Linie 19 am Bahnsteig 21."
+     },
+     "url": {
+      "nederlands": "https://www.delijn.be/nl/",
+      "frans": "https://www.delijn.be/fr/",
+      "engels": "https://www.delijn.be/en/",
+      "duits": "https://www.delijn.be/de/"
+     },
+     "periode": {
+      "startDatum": "2026-09-14T06:03:03",
+      "eindDatum": "2026-12-30T06:00:00"
+     },
+     "periodeOmschrijving": {
+      "nederlands": "Van maandag 14/09/26 06:03 tot en met woensdag 30/12/26 06:00 ",
+      "frans": "De lundi 14/09/26 06:03 ceci jusqu'à et y compris mercredi 30/12/26 06:00 ",
+      "engels": "From Monday 14/09/26 06:03 up to and including Wednesday 30/12/26 06:00 ",
+      "duits": "Ab Montag 14/09/26 06:03 bis einschließlich Mittwoch 30/12/26 06:00 "
+     },
+     "periodeOmschrijvingKort": {
+      "nederlands": "Van 14/09/26 06:03 tot 30/12/26 06:00 ",
+      "frans": "De 14/09/26 06:03 jusqu'à 30/12/26 06:00 ",
+      "engels": "From 14/09/26 06:03 to 30/12/26 06:00 ",
+      "duits": "Ab 14/09/26 06:03 bis 30/12/26 06:00 "
+     },
+     "lijnrichtingen": [
+      {
+       "entiteitnummer": "2",
+       "lijnnummer": "42",
+       "richting": "HEEN",
+       "omschrijving": "Sint-Pietersstation - Rabot - Muide - Lange Steenstraat"
+      }
+     ],
+     "haltes": [
+      {
+       "entiteitnummer": "2",
+       "haltenummer": "201242",
+       "halteToegankelijkheden": [],
+       "hoofdHalte": null,
+       "bedieningsTypes": null
+      }
+     ],
+     "type": "STORING",
+     "aangemaaktOp": 1789358588000,
+     "gewijzigdOp": 1798520591000
+    }
+   ]
+  }
+ ]
+}

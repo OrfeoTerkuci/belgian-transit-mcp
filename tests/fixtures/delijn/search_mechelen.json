@@ -1,0 +1,220 @@
+{
+ "aantalHits": 17,
+ "haltes": [
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "105169",
+   "omschrijving": "Mechelen Station perron 1",
+   "geoCoordinaat": {
+    "latitude": 4.4827,
+    "longitude": 51.01779
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "105221",
+   "omschrijving": "Mechelen Station perron 10",
+   "geoCoordinaat": {
+    "latitude": 4.48331,
+    "longitude": 51.01834
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "108056",
+   "omschrijving": "Mechelen Station perron 11",
+   "geoCoordinaat": {
+    "latitude": 4.48339,
+    "longitude": 51.0184
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "108057",
+   "omschrijving": "Mechelen Station perron 12",
+   "geoCoordinaat": {
+    "latitude": 4.48348,
+    "longitude": 51.01847
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "105223",
+   "omschrijving": "Mechelen Station perron 13",
+   "geoCoordinaat": {
+    "latitude": 4.48356,
+    "longitude": 51.01855
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "305821",
+   "omschrijving": "Mechelen Station perron 14",
+   "geoCoordinaat": {
+    "latitude": 4.48362,
+    "longitude": 51.01866
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "102679",
+   "omschrijving": "Mechelen Station perron 15",
+   "geoCoordinaat": {
+    "latitude": 4.48384,
+    "longitude": 51.01879
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "103922",
+   "omschrijving": "Mechelen Station perron 15 (eindhalte)",
+   "geoCoordinaat": {
+    "latitude": 4.48375,
+    "longitude": 51.01868
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCH_MET_ASSIST"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "308817",
+   "omschrijving": "Mechelen Station perron 16",
+   "geoCoordinaat": {
+    "latitude": 4.48379,
+    "longitude": 51.0188
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "105219",
+   "omschrijving": "Mechelen Station perron 17",
+   "geoCoordinaat": {
+    "latitude": 4.48395,
+    "longitude": 51.01891
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "305823",
+   "omschrijving": "Mechelen Station perron 18",
+   "geoCoordinaat": {
+    "latitude": 4.48396,
+    "longitude": 51.01892
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "108885",
+   "omschrijving": "Mechelen Station perron 19",
+   "geoCoordinaat": {
+    "latitude": 4.48336,
+    "longitude": 51.01871
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "108906",
+   "omschrijving": "Mechelen Station perron 20",
+   "geoCoordinaat": {
+    "latitude": 4.483304,
+    "longitude": 51.018638
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "107769",
+   "omschrijving": "Mechelen Station perron 4",
+   "geoCoordinaat": {
+    "latitude": 4.4825,
+    "longitude": 51.01778
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "102984",
+   "omschrijving": "Mechelen Station perron 9",
+   "geoCoordinaat": {
+    "latitude": 4.48318,
+    "longitude": 51.01828
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "105192",
+   "omschrijving": "Mechelen Nekkerspoel station",
+   "geoCoordinaat": {
+    "latitude": 4.48952,
+    "longitude": 51.02953
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCH_MET_ASSIST"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "105191",
+   "omschrijving": "Mechelen Nekkerspoel station",
+   "geoCoordinaat": {
+    "latitude": 4.4908,
+    "longitude": 51.03003
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  }
+ ]
+}

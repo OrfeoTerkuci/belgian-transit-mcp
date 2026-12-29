@@ -1,4 +1,4 @@
-"""Configuration: settings from the environment, and iRail's fixed details."""
+"""Configuration: settings from the environment, and the upstreams' fixed details."""
 
 import os
 import re
@@ -13,6 +13,7 @@ from pydantic import (
     ConfigDict,
     Field,
     NonNegativeFloat,
+    SecretStr,
     ValidationError,
     field_validator,
 )
@@ -23,6 +24,19 @@ from trains_mcp.errors import ConfigError
 IRAIL_BASE_URL = "https://api.irail.be/v1"
 IRAIL_MAX_RATE = 3
 """Requests per second that iRail allows per IP address, on top of a burst of 5."""
+
+# From the API pages at https://data.delijn.be, checked on 29 December 2026.
+DELIJN_SEARCH_URL = "https://api.delijn.be/DLZoekOpenData/v1"
+DELIJN_CORE_URL = "https://api.delijn.be/DLKernOpenData/api/v1"
+DELIJN_RATE_PER_SEC = 2.0
+"""De Lijn limits its callers without saying how much. This rate worked on 29 December 2026."""
+DELIJN_KEY_HEADER = "Ocp-Apim-Subscription-Key"
+DELIJN_KEY_URL = "https://data.delijn.be"
+DELIJN_KEY_HELP = "run `trains-mcp setup` in a terminal, or set DELIJN_API_KEY"
+
+# Where `trains-mcp setup` puts the De Lijn key in the operating system's credential store.
+KEYRING_SERVICE = "trains-mcp"
+KEYRING_USERNAME = "delijn-api-key"
 
 USER_AGENT = f"trains-mcp/{__version__}"
 HTTP_TIMEOUT = httpx.Timeout(10.0, connect=5.0)
@@ -52,9 +66,17 @@ class Settings(BaseModel):
     live_ttl: NonNegativeFloat = Field(default=30.0, alias="TRAINS_MCP_LIVE_TTL")
     disruptions_ttl: NonNegativeFloat = Field(default=300.0, alias="TRAINS_MCP_DISRUPTIONS_TTL")
     stations_ttl: NonNegativeFloat = Field(default=86400.0, alias="TRAINS_MCP_STATIONS_TTL")
+    delijn_api_key: SecretStr | None = Field(default=None, alias="DELIJN_API_KEY")
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = Field(
         default="INFO", alias="LOG_LEVEL"
     )
+
+    @field_validator("delijn_api_key", mode="before")
+    @classmethod
+    def _blank_key_is_none(cls, value: object) -> object:
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
 
     @field_validator("log_level", mode="before")
     @classmethod

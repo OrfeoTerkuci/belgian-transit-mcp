@@ -43,16 +43,16 @@ class LoadingCache[V]:
         except KeyError:
             pass
         else:
-            self._log("hit", key)
+            self._log("hit")
             return cached
 
         pending = self._in_flight.get(key)
         if pending is not None:
-            self._log("shared", key)
+            self._log("shared")
             # shield: one waiter being cancelled must not cancel the shared load.
             return await asyncio.shield(pending)
 
-        self._log("miss", key)
+        self._log("miss")
         future: asyncio.Future[V] = asyncio.get_running_loop().create_future()
         self._in_flight[key] = future
         try:
@@ -76,5 +76,6 @@ class LoadingCache[V]:
     def clear(self) -> None:
         self._entries.clear()
 
-    def _log(self, outcome: str, key: Hashable) -> None:
-        logger.debug("cache %s", outcome, extra={"cache": self._name, "key": repr(key)})
+    def _log(self, outcome: str) -> None:
+        # Without the key: it says where and when someone travels.
+        logger.debug("cache %s", outcome, extra={"cache": self._name})

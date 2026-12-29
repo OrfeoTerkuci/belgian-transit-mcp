@@ -1,7 +1,5 @@
 """Finding a station by name: in three languages, with typos, without guessing."""
 
-import re
-import unicodedata
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from difflib import SequenceMatcher
@@ -9,30 +7,18 @@ from difflib import SequenceMatcher
 from trains_mcp.config import STATION_ID
 from trains_mcp.errors import InvalidInputError, NotFoundError
 from trains_mcp.models import Station
+from trains_mcp.names import EXACT, normalise, word_score
 
-# How well a name matches, best first. A typo scores its similarity, so below 1.
-EXACT = 4.0
-ALL_WORDS = 3.0
-WORD_STARTS = 2.0
-
+# A typo scores its similarity, so below every score in names.py.
 MIN_SIMILARITY = 0.75
 CLEAR_LEAD = 0.05
 MAX_OPTIONS = 12
-
-_SAINT = re.compile(r"\b(sint|saint|sainte|sankt|ste)\b")
 
 
 @dataclass(frozen=True, slots=True)
 class Match:
     station: Station
     score: float
-
-
-def normalise(name: str) -> str:
-    """Lowercase words without accents or punctuation, and one spelling of "saint"."""
-    decomposed = unicodedata.normalize("NFKD", name.casefold())
-    plain = "".join(c for c in decomposed if not unicodedata.combining(c))
-    return _SAINT.sub("st", " ".join(re.findall(r"[a-z0-9]+", plain)))
 
 
 class StationIndex:
@@ -51,7 +37,7 @@ class StationIndex:
         wanted = normalise(query)
         if not wanted:
             return []
-        matches = self._score(wanted, _word_score) or self._score(wanted, _similarity)
+        matches = self._score(wanted, word_score) or self._score(wanted, _similarity)
         return sorted(matches, key=lambda m: (-m.score, m.station.name))
 
     def resolve(self, query: str) -> Station:
@@ -89,17 +75,6 @@ class StationIndex:
             for station in self._by_id.values()
         )
         return [m for m in scored if m.score > 0]
-
-
-def _word_score(wanted: str, name: str) -> float:
-    if wanted == name:
-        return EXACT
-    words = name.split()
-    if all(w in words for w in wanted.split()):
-        return ALL_WORDS
-    if all(any(word.startswith(w) for word in words) for w in wanted.split()):
-        return WORD_STARTS
-    return 0
 
 
 def _similarity(wanted: str, name: str) -> float:

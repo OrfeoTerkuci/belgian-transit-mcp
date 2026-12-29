@@ -1,0 +1,685 @@
+{
+ "halteDoorkomstenLijst": [
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "105169",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_1902_135_11_105169",
+       "entiteitnummer": "1",
+       "lijnnummer": 902,
+       "richting": "TERUG",
+       "ritnummer": "135",
+       "bestemming": "Mechelen AZ Sint-Maarten",
+       "plaatsBestemming": "Mechelen AZ Sint-Maarten",
+       "vias": [],
+       "bestemmingKort": "AZ St-Maarten",
+       "dienstregelingTijdstip": "2026-12-29T17:24:00",
+       "real-timeTijdstip": "2026-12-29T17:25:33",
+       "vrtnum": "154011",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "105221",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_1500_206_1_105221",
+       "entiteitnummer": "1",
+       "lijnnummer": 500,
+       "richting": "TERUG",
+       "ritnummer": "206",
+       "bestemming": "Antwerpen Zuid",
+       "plaatsBestemming": "Antwerpen Zuid",
+       "vias": [],
+       "bestemmingKort": "Antwerpen Zuid",
+       "dienstregelingTijdstip": "2026-12-29T16:50:00",
+       "real-timeTijdstip": "2026-12-29T17:12:46",
+       "vrtnum": "2386",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-29_1508_149_1_105221",
+       "entiteitnummer": "1",
+       "lijnnummer": 508,
+       "richting": "TERUG",
+       "ritnummer": "149",
+       "bestemming": "Aartselaar Gemeentehuis",
+       "plaatsBestemming": "Aartselaar Gemeentehuis",
+       "vias": [],
+       "bestemmingKort": "Arts Gemeentehuis",
+       "dienstregelingTijdstip": "2026-12-29T17:15:00",
+       "real-timeTijdstip": "2026-12-29T17:15:00",
+       "vrtnum": "5198",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "108056",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_1510_142_1_108056",
+       "entiteitnummer": "1",
+       "lijnnummer": 510,
+       "richting": "HEEN",
+       "ritnummer": "142",
+       "bestemming": "Geel Station",
+       "plaatsBestemming": "Geel Station",
+       "vias": [],
+       "bestemmingKort": "Geel Station",
+       "dienstregelingTijdstip": "2026-12-29T17:12:00",
+       "predictionStatussen": [
+        "GEENREALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-29_1511_146_1_108056",
+       "entiteitnummer": "1",
+       "lijnnummer": 511,
+       "richting": "HEEN",
+       "ritnummer": "146",
+       "bestemming": "Herentals Station",
+       "plaatsBestemming": "Herentals Station",
+       "vias": [],
+       "bestemmingKort": "Herentals Station",
+       "dienstregelingTijdstip": "2026-12-29T17:27:00",
+       "real-timeTijdstip": "2026-12-29T17:27:00",
+       "vrtnum": "2000",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "108057",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_1905_2524_1_108057",
+       "entiteitnummer": "1",
+       "lijnnummer": 905,
+       "richting": "HEEN",
+       "ritnummer": "2524",
+       "bestemming": "Mechelen Technopolis",
+       "plaatsBestemming": "Mechelen Technopolis",
+       "vias": [],
+       "bestemmingKort": "Technopolis",
+       "dienstregelingTijdstip": "2026-12-29T17:11:00",
+       "real-timeTijdstip": "2026-12-29T17:14:41",
+       "vrtnum": "3016",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "105223",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_3025_100_1_105223",
+       "entiteitnummer": "3",
+       "lijnnummer": 25,
+       "richting": "HEEN",
+       "ritnummer": "100",
+       "bestemming": "Aarschot Station",
+       "plaatsBestemming": "Aarschot Station",
+       "vias": [],
+       "bestemmingKort": "Aarschot Station",
+       "dienstregelingTijdstip": "2026-12-29T17:15:00",
+       "real-timeTijdstip": "2026-12-29T17:15:00",
+       "vrtnum": "5548",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "305821",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_3021_104_1_305821",
+       "entiteitnummer": "3",
+       "lijnnummer": 21,
+       "richting": "HEEN",
+       "ritnummer": "104",
+       "bestemming": "Leuven Station",
+       "plaatsBestemming": "Leuven Station",
+       "vias": [],
+       "bestemmingKort": "Leuven Station",
+       "dienstregelingTijdstip": "2026-12-29T17:22:00",
+       "real-timeTijdstip": "2026-12-29T17:22:00",
+       "vrtnum": "618072",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "102679",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_1906_108_1_102679",
+       "entiteitnummer": "1",
+       "lijnnummer": 906,
+       "richting": "HEEN",
+       "ritnummer": "108",
+       "bestemming": "Mechelen Station",
+       "plaatsBestemming": "Mechelen Station",
+       "vias": [],
+       "bestemmingKort": "Mechelen Station",
+       "dienstregelingTijdstip": "2026-12-29T17:21:00",
+       "real-timeTijdstip": "2026-12-29T17:21:00",
+       "vrtnum": "2378",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-29_1906_112_1_102679",
+       "entiteitnummer": "1",
+       "lijnnummer": 906,
+       "richting": "HEEN",
+       "ritnummer": "112",
+       "bestemming": "Mechelen Station",
+       "plaatsBestemming": "Mechelen Station",
+       "vias": [],
+       "bestemmingKort": "Mechelen Station",
+       "dienstregelingTijdstip": "2026-12-29T17:51:00",
+       "real-timeTijdstip": "2026-12-29T17:51:00",
+       "vrtnum": "2371",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-29_1906_116_1_102679",
+       "entiteitnummer": "1",
+       "lijnnummer": 906,
+       "richting": "HEEN",
+       "ritnummer": "116",
+       "bestemming": "Mechelen Station",
+       "plaatsBestemming": "Mechelen Station",
+       "vias": [],
+       "bestemmingKort": "Mechelen Station",
+       "dienstregelingTijdstip": "2026-12-29T18:21:00",
+       "real-timeTijdstip": "2026-12-29T18:21:00",
+       "vrtnum": "2378",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "103922",
+     "doorkomsten": []
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "308817",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_1903_112_1_308817",
+       "entiteitnummer": "1",
+       "lijnnummer": 903,
+       "richting": "HEEN",
+       "ritnummer": "112",
+       "bestemming": "Sint-Katelijne-Waver Kerk",
+       "plaatsBestemming": "Sint-Katelijne-Waver Kerk",
+       "vias": [],
+       "bestemmingKort": "St-K Waver Kerk",
+       "dienstregelingTijdstip": "2026-12-29T17:17:00",
+       "real-timeTijdstip": "2026-12-29T17:17:00",
+       "vrtnum": "2367",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "105219",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_1860_424_1_105219",
+       "entiteitnummer": "1",
+       "lijnnummer": 860,
+       "richting": "TERUG",
+       "ritnummer": "424",
+       "bestemming": "Boom Station",
+       "plaatsBestemming": "Boom Station",
+       "vias": [],
+       "bestemmingKort": "Boom Station",
+       "dienstregelingTijdstip": "2026-12-29T17:23:00",
+       "real-timeTijdstip": "2026-12-29T17:23:00",
+       "vrtnum": "618066",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "305823",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_1089_365_1_305823",
+       "entiteitnummer": "1",
+       "lijnnummer": 89,
+       "richting": "HEEN",
+       "ritnummer": "365",
+       "bestemming": "Puurs Station",
+       "plaatsBestemming": "Puurs Station",
+       "vias": [],
+       "bestemmingKort": "Puurs Station",
+       "dienstregelingTijdstip": "2026-12-29T17:14:00",
+       "real-timeTijdstip": "2026-12-29T17:14:00",
+       "vrtnum": "609010",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-29_1088_365_1_305823",
+       "entiteitnummer": "1",
+       "lijnnummer": 88,
+       "richting": "HEEN",
+       "ritnummer": "365",
+       "bestemming": "Londerzeel Station",
+       "plaatsBestemming": "Londerzeel Station",
+       "vias": [],
+       "bestemmingKort": "Londerzeel Station",
+       "dienstregelingTijdstip": "2026-12-29T17:30:00",
+       "real-timeTijdstip": "2026-12-29T17:30:00",
+       "vrtnum": "39032",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "108885",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_1800_363_1_108885",
+       "entiteitnummer": "1",
+       "lijnnummer": 800,
+       "richting": "HEEN",
+       "ritnummer": "363",
+       "bestemming": "Onze-Lieve-Vrouw De Wissel",
+       "plaatsBestemming": "Onze-Lieve-Vrouw De Wissel",
+       "vias": [],
+       "bestemmingKort": "OLV-W De Wissel",
+       "dienstregelingTijdstip": "2026-12-29T17:30:00",
+       "real-timeTijdstip": "2026-12-29T17:30:00",
+       "vrtnum": "2373",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "108906",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_1061_2132_1_108906",
+       "entiteitnummer": "1",
+       "lijnnummer": 61,
+       "richting": "HEEN",
+       "ritnummer": "2132",
+       "bestemming": "Sint-Katelijne-Waver Kerk",
+       "plaatsBestemming": "Sint-Katelijne-Waver Kerk",
+       "vias": [],
+       "bestemmingKort": "St-K Waver Kerk",
+       "dienstregelingTijdstip": "2026-12-29T17:09:00",
+       "real-timeTijdstip": "2026-12-29T17:11:32",
+       "vrtnum": "4863",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-29_1061_2133_1_108906",
+       "entiteitnummer": "1",
+       "lijnnummer": 61,
+       "richting": "HEEN",
+       "ritnummer": "2133",
+       "bestemming": "Sint-Katelijne-Waver Kerk",
+       "plaatsBestemming": "Sint-Katelijne-Waver Kerk",
+       "vias": [],
+       "bestemmingKort": "St-K Waver Kerk",
+       "dienstregelingTijdstip": "2026-12-29T17:24:00",
+       "real-timeTijdstip": "2026-12-29T17:24:00",
+       "vrtnum": "2377",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "107769",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_1902_132_16_107769",
+       "entiteitnummer": "1",
+       "lijnnummer": 902,
+       "richting": "HEEN",
+       "ritnummer": "132",
+       "bestemming": "Mechelen Coloma-Geerdegemvaart",
+       "plaatsBestemming": "Mechelen Coloma-Geerdegemvaart",
+       "vias": [],
+       "bestemmingKort": "Mechelen Coloma",
+       "dienstregelingTijdstip": "2026-12-29T17:16:00",
+       "real-timeTijdstip": "2026-12-29T17:21:28",
+       "vrtnum": "2369",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-29_3282_96_1_107769",
+       "entiteitnummer": "3",
+       "lijnnummer": 282,
+       "richting": "HEEN",
+       "ritnummer": "96",
+       "bestemming": "Zaventem Brussels Airport",
+       "plaatsBestemming": "Zaventem Brussels Airport",
+       "vias": [],
+       "bestemmingKort": "Brussels Airport",
+       "dienstregelingTijdstip": "2026-12-29T17:20:00",
+       "real-timeTijdstip": "2026-12-29T17:20:00",
+       "vrtnum": "2414",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-29_3228_124_1_107769",
+       "entiteitnummer": "3",
+       "lijnnummer": 228,
+       "richting": "HEEN",
+       "ritnummer": "124",
+       "bestemming": "Vilvoorde Ziekenhuis",
+       "plaatsBestemming": "Vilvoorde Ziekenhuis",
+       "vias": [],
+       "bestemmingKort": "Vilv. Ziekenhuis",
+       "dienstregelingTijdstip": "2026-12-29T17:20:00",
+       "real-timeTijdstip": "2026-12-29T17:20:00",
+       "vrtnum": "2423",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "102984",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_1901_316_1_102984",
+       "entiteitnummer": "1",
+       "lijnnummer": 901,
+       "richting": "HEEN",
+       "ritnummer": "316",
+       "bestemming": "Mechelen Maanstraat",
+       "plaatsBestemming": "Mechelen Maanstraat",
+       "vias": [
+        "Via Centrumpendel"
+       ],
+       "bestemmingKort": "Pasbrug",
+       "dienstregelingTijdstip": "2026-12-29T17:20:00",
+       "real-timeTijdstip": "2026-12-29T17:20:00",
+       "vrtnum": "5295",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "105192",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_1901_301_5_105192",
+       "entiteitnummer": "1",
+       "lijnnummer": 901,
+       "richting": "TERUG",
+       "ritnummer": "301",
+       "bestemming": "Mechelen Station",
+       "plaatsBestemming": "Mechelen Station",
+       "vias": [
+        "Via Centrumpendel"
+       ],
+       "bestemmingKort": "Mechelen Station",
+       "dienstregelingTijdstip": "2026-12-29T17:09:00",
+       "real-timeTijdstip": "2026-12-29T17:11:21",
+       "vrtnum": "3018",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-29_1510_67_72_105192",
+       "entiteitnummer": "1",
+       "lijnnummer": 510,
+       "richting": "TERUG",
+       "ritnummer": "67",
+       "bestemming": "Mechelen Station",
+       "plaatsBestemming": "Mechelen Station",
+       "vias": [],
+       "bestemmingKort": "Mechelen Station",
+       "dienstregelingTijdstip": "2026-12-29T17:15:00",
+       "real-timeTijdstip": "2026-12-29T17:05:43",
+       "vrtnum": "614080",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-29_1061_2175_12_105192",
+       "entiteitnummer": "1",
+       "lijnnummer": 61,
+       "richting": "TERUG",
+       "ritnummer": "2175",
+       "bestemming": "Mechelen Station",
+       "plaatsBestemming": "Mechelen Station",
+       "vias": [],
+       "bestemmingKort": "Mechelen Station",
+       "dienstregelingTijdstip": "2026-12-29T17:18:00",
+       "real-timeTijdstip": "2026-12-29T17:20:35",
+       "vrtnum": "5279",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "105191",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-29_1901_300_9_105191",
+       "entiteitnummer": "1",
+       "lijnnummer": 901,
+       "richting": "HEEN",
+       "ritnummer": "300",
+       "bestemming": "Mechelen Maanstraat",
+       "plaatsBestemming": "Mechelen Maanstraat",
+       "vias": [
+        "Via Centrumpendel"
+       ],
+       "bestemmingKort": "Pasbrug",
+       "dienstregelingTijdstip": "2026-12-29T17:14:00",
+       "real-timeTijdstip": "2026-12-29T17:14:29",
+       "vrtnum": "5276",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-29_1061_2132_5_105191",
+       "entiteitnummer": "1",
+       "lijnnummer": 61,
+       "richting": "HEEN",
+       "ritnummer": "2132",
+       "bestemming": "Sint-Katelijne-Waver Kerk",
+       "plaatsBestemming": "Sint-Katelijne-Waver Kerk",
+       "vias": [],
+       "bestemmingKort": "St-K Waver Kerk",
+       "dienstregelingTijdstip": "2026-12-29T17:15:00",
+       "real-timeTijdstip": "2026-12-29T17:17:32",
+       "vrtnum": "4863",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-29_1510_142_5_105191",
+       "entiteitnummer": "1",
+       "lijnnummer": 510,
+       "richting": "HEEN",
+       "ritnummer": "142",
+       "bestemming": "Geel Station",
+       "plaatsBestemming": "Geel Station",
+       "vias": [],
+       "bestemmingKort": "Geel Station",
+       "dienstregelingTijdstip": "2026-12-29T17:18:00",
+       "predictionStatussen": [
+        "GEENREALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  }
+ ]
+}

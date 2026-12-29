@@ -50,7 +50,8 @@ from trains_mcp.models import (
     TripPlan,
     TripStop,
 )
-from trains_mcp.stations import StationIndex, normalise
+from trains_mcp.names import normalise
+from trains_mcp.stations import StationIndex
 from trains_mcp.times import from_unix, today
 from trains_mcp.upstream.cache import LoadingCache
 from trains_mcp.upstream.client import UpstreamClient

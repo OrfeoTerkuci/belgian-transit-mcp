@@ -14,8 +14,23 @@ from mcp.types import ToolAnnotations
 from pydantic import Field
 
 from trains_mcp import __version__
-from trains_mcp.config import IRAIL_BASE_URL, Settings
-from trains_mcp.errors import ConfigError, InvalidInputError, NotFoundError, TrainsError
+from trains_mcp.config import DELIJN_KEY_HELP, IRAIL_BASE_URL, Settings
+from trains_mcp.credentials import with_stored_key
+from trains_mcp.delijn import DeLijn, build_delijn
+from trains_mcp.delijn_models import (
+    StopBoard,
+    StopMatch,
+    StopMatches,
+    StopMessages,
+    StopPlatform,
+)
+from trains_mcp.errors import (
+    ConfigError,
+    CredentialStoreError,
+    InvalidInputError,
+    NotFoundError,
+    TrainsError,
+)
 from trains_mcp.irail import IRail, about_station
 from trains_mcp.log import configure_logging
 from trains_mcp.models import (
@@ -29,7 +44,7 @@ from trains_mcp.models import (
     TrainRun,
     TripPlan,
 )
-from trains_mcp.stations import EXACT
+from trains_mcp.names import EXACT
 from trains_mcp.times import Day, When, to_brussels
 from trains_mcp.upstream.client import UpstreamClient
 from trains_mcp.upstream.ratelimit import RateLimiter
@@ -42,8 +57,13 @@ stations, one train with all its stops, and disruptions. Station arguments take 
 French or English, or an id, so there is no need to call find_station first. Pass a name on as the
 user gave it, such as "Gent", unless the conversation makes clear which station they mean: if it
 fits several, the error lists them, so the user can choose. To follow a train, use its name as
-next_trains and plan_trip return it, such as "IC 2607". Times are Belgian local time. It covers
-trains from station to station only: no addresses, no trams or metro, no fares.
+next_trains and plan_trip return it, such as "IC 2607".
+
+Also De Lijn, the buses and trams of Flanders, if there is a key for it: find_stop, next_departures
+and stop_diversions. Stop names are Dutch and start with the town, such as "Gent Korenmarkt". There
+is no trip planning for De Lijn.
+
+Times are Belgian local time. No addresses, no fares, and no STIB/MIVB or TEC.
 """
 
 READ_ONLY = ToolAnnotations(
@@ -57,6 +77,8 @@ READ_ONLY = ToolAnnotations(
 @dataclass(frozen=True, slots=True)
 class AppContext:
     irail: IRail
+    delijn: DeLijn | None
+    """``None`` without a usable key. The train tools don't need one."""
 
 
 def build_irail(settings: Settings) -> IRail:
@@ -85,11 +107,31 @@ def _irail(ctx: Context[AppContext]) -> IRail:
     return ctx.request_context.lifespan_context.irail
 
 
+def _delijn(ctx: Context[AppContext]) -> DeLijn:
+    delijn = ctx.request_context.lifespan_context.delijn
+    if delijn is None:
+        raise ConfigError(
+            "The De Lijn tools need a free API key, and none is set. To add one, the user can "
+            f"{DELIJN_KEY_HELP} in the MCP server's environment, and then restart the MCP client."
+        )
+    return delijn
+
+
 type StationArgument = Annotated[
     str,
     Field(
         min_length=1,
         description="Station name in Dutch, French or English, or a station id.",
+    ),
+]
+type StopArgument = Annotated[
+    str,
+    Field(
+        min_length=1,
+        description=(
+            "Dutch name of a De Lijn stop, town first, e.g. Gent Korenmarkt. Or a stop_id, for "
+            "one platform or side of the street."
+        ),
     ),
 ]
 type LanguageArgument = Annotated[
@@ -247,16 +289,99 @@ async def disruptions(
     return current.model_copy(update={"items": items})
 
 
+async def find_stop(
+    query: Annotated[
+        str, Field(min_length=1, description="All or part of a stop's Dutch name, or a stop_id.")
+    ],
+    ctx: Context[AppContext],
+    limit: Annotated[int, Field(ge=1, le=50, description="Number of stops.")] = 5,
+) -> StopMatches:
+    """Find De Lijn bus and tram stops in Flanders by name, with their platforms and coordinates.
+
+    Use it to look up a stop, or if another De Lijn tool can't tell which one is meant. The other
+    tools accept names themselves. For railway stations, use find_station.
+    """
+    with reporting_errors():
+        found = await _delijn(ctx).find_stops(query)
+        stops = found.matches or tuple((stop, 0.0) for stop in found.similar)
+        if not stops:
+            raise NotFoundError(
+                f"No De Lijn stop matches {query!r}. Try the Dutch name, or a part of it."
+            )
+    return StopMatches(
+        query=query,
+        total=len(stops),
+        complete=found.complete,
+        similar_only=not found.matches,
+        stops=[
+            StopMatch(
+                name=stop.name,
+                exact=score == EXACT,
+                latitude=stop.platforms[0].latitude,
+                longitude=stop.platforms[0].longitude,
+                platforms=[
+                    StopPlatform(stop_id=p.number, platform=p.label) for p in stop.platforms
+                ],
+            )
+            for stop, score in stops[:limit]
+        ],
+    )
+
+
+async def next_departures(
+    stop: StopArgument,
+    ctx: Context[AppContext],
+    line: Annotated[
+        str | None,
+        Field(min_length=1, description="Only this line, as shown on the vehicle, e.g. T1 or 51a."),
+    ] = None,
+    limit: Annotated[int, Field(ge=1, le=50, description="Number of departures.")] = 10,
+) -> StopBoard:
+    """Get the next De Lijn buses and trams at a stop: timetable and live time, and cancellations.
+
+    It covers all platforms and directions of the stop, for about the next two hours. For trains,
+    use next_trains. If live is empty, say that only the timetable time is known.
+    """
+    with reporting_errors():
+        delijn = _delijn(ctx)
+        return await delijn.board((await delijn.find_stops(stop)).resolve(), line, limit)
+
+
+async def stop_diversions(
+    stop: StopArgument, ctx: Context[AppContext], language: LanguageArgument = "en"
+) -> StopMessages:
+    """Get the current diversions, works and disruptions at one De Lijn bus or tram stop.
+
+    For the railways, use disruptions.
+    """
+    with reporting_errors():
+        delijn = _delijn(ctx)
+        return await delijn.messages((await delijn.find_stops(stop)).resolve(), language)
+
+
+def _build_delijn(settings: Settings) -> DeLijn | None:
+    if settings.delijn_api_key is None:
+        return None
+    try:
+        return build_delijn(settings.delijn_api_key, settings)
+    except ConfigError as exc:
+        logger.warning("cannot use De Lijn", extra={"detail": str(exc)})
+        return None
+
+
 def create_server(settings: Settings) -> MCPServer[AppContext]:
-    """Build the server. Its HTTP client is closed when it shuts down, so run it once."""
+    """Build the server. Its HTTP clients are closed when it shuts down, so run it once."""
     irail = build_irail(settings)
+    delijn = _build_delijn(settings)
 
     @asynccontextmanager
     async def lifespan(_server: MCPServer[AppContext]) -> AsyncGenerator[AppContext]:
         try:
-            yield AppContext(irail=irail)
+            yield AppContext(irail=irail, delijn=delijn)
         finally:
             await irail.aclose()
+            if delijn is not None:
+                await delijn.aclose()
 
     server = MCPServer(
         "trains-mcp",
@@ -265,7 +390,16 @@ def create_server(settings: Settings) -> MCPServer[AppContext]:
         lifespan=lifespan,
         log_level=settings.log_level,
     )
-    for tool in (find_station, next_trains, plan_trip, follow_train, disruptions):
+    for tool in (
+        find_station,
+        next_trains,
+        plan_trip,
+        follow_train,
+        disruptions,
+        find_stop,
+        next_departures,
+        stop_diversions,
+    ):
         server.tool(annotations=READ_ONLY)(tool)
     return server
 
@@ -279,5 +413,9 @@ def main() -> None:
         sys.exit(2)
 
     configure_logging(settings.log_level)
+    try:
+        settings = with_stored_key(settings)
+    except CredentialStoreError as exc:
+        logger.info("cannot read a stored De Lijn key", extra={"detail": str(exc)})
     logger.info("starting trains-mcp", extra={"version": __version__})
     create_server(settings).run()

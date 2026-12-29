@@ -15,7 +15,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     # Imported here so that a normal server start doesn't load it.
     from trains_mcp import commands
 
-    return commands.run()
+    return commands.run(args)
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -26,5 +26,15 @@ def _parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--version", action="version", version=f"trains-mcp {__version__}")
     commands = parser.add_subparsers(dest="command", title="commands")
-    commands.add_parser("check", help="test every kind of iRail data with live requests")
+    setup_parser = commands.add_parser(
+        "setup", help="store a De Lijn API key in the system's credential store"
+    )
+    action = setup_parser.add_mutually_exclusive_group()
+    action.add_argument(
+        "--show", action="store_true", help="say whether a key is set and where it comes from"
+    )
+    action.add_argument("--reset", action="store_true", help="remove the stored key")
+    commands.add_parser(
+        "check", help="test every kind of iRail data, and the De Lijn key, with live requests"
+    )
     return parser

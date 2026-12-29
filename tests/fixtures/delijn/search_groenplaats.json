@@ -1,0 +1,83 @@
+{
+ "aantalHits": 6,
+ "haltes": [
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "102670",
+   "omschrijving": "Antwerpen Groenplaats",
+   "geoCoordinaat": {
+    "latitude": 4.4017,
+    "longitude": 51.21862
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "102665",
+   "omschrijving": "Antwerpen Groenplaats",
+   "geoCoordinaat": {
+    "latitude": 4.4014,
+    "longitude": 51.2186
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "102675",
+   "omschrijving": "Antwerpen Groenplaats",
+   "geoCoordinaat": {
+    "latitude": 4.40158,
+    "longitude": 51.2187
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "305734",
+   "omschrijving": "Zoutleeuw Kerk",
+   "geoCoordinaat": {
+    "latitude": 5.10345,
+    "longitude": 50.83328
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "4",
+   "haltenummer": "402547",
+   "omschrijving": "Montenaken Klein Vorsen",
+   "geoCoordinaat": {
+    "latitude": 5.1461,
+    "longitude": 50.71766
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "4",
+   "haltenummer": "402546",
+   "omschrijving": "Montenaken Klein Vorsen",
+   "geoCoordinaat": {
+    "latitude": 5.146257,
+    "longitude": 50.717358
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  }
+ ]
+}

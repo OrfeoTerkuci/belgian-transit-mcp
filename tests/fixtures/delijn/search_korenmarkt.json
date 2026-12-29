@@ -1,0 +1,76 @@
+{
+ "aantalHits": 5,
+ "haltes": [
+  {
+   "entiteitnummer": "2",
+   "haltenummer": "200780",
+   "omschrijving": "Gent Korenmarkt perron 3",
+   "geoCoordinaat": {
+    "latitude": 3.72242,
+    "longitude": 51.05383
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "2",
+   "haltenummer": "200552",
+   "omschrijving": "Gent Korenmarkt perron 2",
+   "geoCoordinaat": {
+    "latitude": 3.72173,
+    "longitude": 51.05388
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "2",
+   "haltenummer": "200781",
+   "omschrijving": "Gent Korenmarkt perron 4",
+   "geoCoordinaat": {
+    "latitude": 3.72376,
+    "longitude": 51.05363
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "103076",
+   "omschrijving": "Mechelen Korenmarkt",
+   "geoCoordinaat": {
+    "latitude": 4.47643,
+    "longitude": 51.02487
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "1",
+   "haltenummer": "105955",
+   "omschrijving": "Mechelen Korenmarkt",
+   "geoCoordinaat": {
+    "latitude": 4.4767,
+    "longitude": 51.02527
+   },
+   "halteToegankelijkheden": [
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  }
+ ]
+}

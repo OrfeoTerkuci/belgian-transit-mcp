@@ -27,6 +27,9 @@ IRAIL_MAX_RATE = 3
 
 # From the API pages at https://data.delijn.be, checked on 29 December 2026.
 DELIJN_SEARCH_URL = "https://api.delijn.be/DLZoekOpenData/v1"
+DELIJN_CORE_URL = "https://api.delijn.be/DLKernOpenData/api/v1"
+DELIJN_RATE_PER_SEC = 2.0
+"""De Lijn limits its callers without saying how much. This rate worked on 29 December 2026."""
 DELIJN_KEY_HEADER = "Ocp-Apim-Subscription-Key"
 DELIJN_KEY_URL = "https://data.delijn.be"
 DELIJN_KEY_HELP = "run `trains-mcp setup` in a terminal, or set DELIJN_API_KEY"

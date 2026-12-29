@@ -65,7 +65,7 @@ def setup(settings: Settings) -> int:
         return _fail("No key entered. Nothing was saved.")
 
     try:
-        asyncio.run(_count_stops(key))
+        asyncio.run(_count_stops(key, settings))
     except ConfigError as exc:
         return _fail(f"{exc} Nothing was saved.")
     except TrainsError as exc:
@@ -78,6 +78,7 @@ def setup(settings: Settings) -> int:
     print("The key works and is saved in the system's credential store.")
     if settings.delijn_api_key is not None:
         print(VARIABLE_IGNORED)
+    print("Restart your MCP client to use it.")
     return 0
 
 
@@ -125,7 +126,7 @@ async def check(settings: Settings) -> int:
         _report("disruptions", _disruptions(irail)),
     ]
     if settings.delijn_api_key is not None:
-        reports.append(_report("De Lijn", _delijn(settings.delijn_api_key)))
+        reports.append(_report("De Lijn", _delijn(settings.delijn_api_key, settings)))
     try:
         results = await asyncio.gather(*reports)
     finally:
@@ -179,12 +180,12 @@ async def _disruptions(irail: IRail) -> str:
     return f"{(await irail.disruptions('en')).total} messages"
 
 
-async def _delijn(key: SecretStr) -> str:
-    return f"{await _count_stops(key)} stops match {CHECK_STOP}"
+async def _delijn(key: SecretStr, settings: Settings) -> str:
+    return f"{await _count_stops(key, settings)} stops match {CHECK_STOP}"
 
 
-async def _count_stops(key: SecretStr) -> int:
-    delijn = build_delijn(key)
+async def _count_stops(key: SecretStr, settings: Settings) -> int:
+    delijn = build_delijn(key, settings)
     try:
         return await delijn.count_stops(CHECK_STOP)
     finally:

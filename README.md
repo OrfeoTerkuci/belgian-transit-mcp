@@ -7,6 +7,9 @@ Belgian trains: stations, departures and arrivals, trips between two stations, o
 its stops, and disruptions. The data comes from the free [iRail](https://irail.be) API. You don't
 need a key.
 
+With a free key, it also covers the buses and trams of De Lijn in Flanders: stops, live departures
+and diversions. See [De Lijn API key](docs/delijn-key.md).
+
 - **Names in three languages.** "Bruxelles-Midi", "Brussel-Zuid" and "Brussels South" are the same
   station, and a small typo is fine. If a name fits several stations, the server lists them instead
   of guessing.
@@ -15,7 +18,8 @@ need a key.
 - **Clear times.** Times are Belgian local time and always come with their offset, also around the
   switch to and from daylight saving time.
 
-It covers trains from station to station only: no addresses, no trams or metro, no fares.
+It plans trips by train only, from station to station. For De Lijn it knows what leaves from a stop,
+not how to get somewhere. No addresses, no fares, and no STIB/MIVB or TEC.
 
 ## Example questions
 
@@ -27,6 +31,8 @@ It covers trains from station to station only: no addresses, no trams or metro, 
 | "Where is the IC 2607 now, and when does it reach Leuven?" | `follow_train(train="IC 2607")` |
 | "Y a-t-il des travaux autour de Charleroi ?" | `disruptions(kind="planned", station="Charleroi", language="fr")` |
 | "Which stations does Antwerp have?" | `find_station(query="Antwerp", limit=20)` |
+| "When is the next tram 4 at the Korenmarkt in Ghent?" | `next_departures(stop="Gent Korenmarkt", line="T4")` |
+| "Is Rivierenhof Zuid in Deurne served at the moment?" | `stop_diversions(stop="Deurne Rivierenhof Zuid")` |
 
 These show how the tools are meant to be used. Whether Claude picks them this way hasn't been
 measured yet.
@@ -88,8 +94,17 @@ claude mcp add trains -- uvx --from git+https://github.com/OrfeoTerkuci/trains-m
 | `plan_trip` | `origin`, `destination`, `depart_at` or `arrive_by`, `limit` (1–10, default 5), `language` | Trips with their duration, number of changes, alerts, and every leg: train, times, platforms, delay, and the time left to change. |
 | `follow_train` | `train`, `date`, `language` | One train: whether it's running, the last stop it reached, the next one, and all its stops with scheduled and expected times, delay, cancellation, platform and platform change. |
 | `disruptions` | `kind` (`all`, `disturbance` or `planned`), `station`, `language` | Current problems and planned works, with links. |
+| `find_stop` | `query`, `limit` (1–50, default 5) | De Lijn stops, best match first: name, coordinates, and the platforms or directions that belong to it. |
+| `next_departures` | `stop`, `line`, `limit` (1–50, default 10) | The next buses and trams: line, destination, platform, timetable time, live time, delay and cancellation. |
+| `stop_diversions` | `stop`, `language` | Works, diversions and disruptions at a De Lijn stop: text, period, lines and platforms. |
+
+The last three need a [De Lijn key](docs/delijn-key.md). Without one they return an error that says
+how to add it, and the train tools work as usual.
 
 - **Stations** are a name or an id from `find_station`.
+- **Stops** are a Dutch name with the town first, such as `Gent Korenmarkt`, or the number on the sign
+  at the stop. A part of a name works if it fits one stop.
+- **`line`** is what the vehicle shows, such as `T1` or `51a`.
 - **Times** need a date and a time, such as `2026-12-28T09:00`. Without an offset, that is Belgian
   time. Without a time, the tools start from now.
 - **Trains** are a type and number as the other tools return them, such as `IC 2607`, or just the
@@ -118,14 +133,22 @@ All tools are read-only and return structured output.
 - In the hour that occurs twice when daylight saving time ends, you can't choose which of the two
   you mean, because iRail only takes the time on the clock.
 
+For De Lijn:
+- A live time is De Lijn's prediction, and its accuracy hasn't been measured. On 29 December 2026
+  around 17:00, about 93% of 1,264 departures at 104 stops had one. Of those, 83% were equal to the
+  timetable, mostly for departures more than half an hour away.
+- Without a live time, `live` and `delay_minutes` are empty: only the timetable is known.
+- Departures go about two hours ahead. You can't ask for a later time.
+- Stop names are Dutch only. A French or English name finds nothing.
+
 ## Configuration
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `IRAIL_RATE_PER_SEC` | `2` | Requests per second to iRail, at most 3. |
-| `TRAINS_MCP_LIVE_TTL` | `30` | Seconds to cache departures, arrivals, trips and followed trains. |
-| `TRAINS_MCP_DISRUPTIONS_TTL` | `300` | Seconds to cache disruptions. |
-| `TRAINS_MCP_STATIONS_TTL` | `86400` | Seconds to cache the station list. |
+| `TRAINS_MCP_LIVE_TTL` | `30` | Seconds to cache departures, arrivals, trips and followed trains, also for De Lijn. |
+| `TRAINS_MCP_DISRUPTIONS_TTL` | `300` | Seconds to cache disruptions and De Lijn's messages. |
+| `TRAINS_MCP_STATIONS_TTL` | `86400` | Seconds to cache the station list, and De Lijn's stops and line numbers. |
 | `DELIJN_API_KEY` | | Optional key for De Lijn. A [stored key](docs/delijn-key.md) wins over it. |
 | `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING` or `ERROR`. |
 
@@ -133,7 +156,7 @@ The server checks these at startup. An invalid value stops it with a message nam
 
 ## Design notes
 
-[Design notes](docs/design-notes.md) covers station matching, times, validation, retries, rate
+[Design notes](docs/design-notes.md) covers station and stop matching, times, validation, retries, rate
 limiting, caching, the De Lijn key, errors and logging.
 
 ## Development
@@ -160,14 +183,15 @@ walking part, so the tests for those cases change a recorded response. To record
 uv run python scripts/record_fixtures.py
 ```
 
+The ones in `tests/fixtures/delijn/` are from 29 December 2026, with the links left out.
+`scripts/record_delijn_fixtures.py` records them again, and needs a De Lijn key.
+
 CI (GitHub Actions) is set up to run the same checks on Ubuntu and Windows with Python 3.13, and on
 Ubuntu with Python 3.14.
 
 ## Roadmap
 
 These are not in the first version:
-- De Lijn buses and trams. `trains-mcp setup` can already store a [De Lijn key](docs/delijn-key.md),
-  but no tool uses it yet.
 - A door-to-door commute tool: from an address to the nearest station, with walking or bus time.
 - The composition of a train: carriages, toilets, space for bikes.
 - An eval that measures whether Claude uses the tools well.
@@ -185,5 +209,6 @@ The code is under the MIT licence. See [LICENSE](LICENSE).
 
 The data comes from the [iRail API](https://docs.irail.be), run by volunteers, and originates from
 SNCB/NMBS. The [iRail station list](https://github.com/iRail/stations) is in the public domain
-(CC0). This project is not affiliated with iRail or SNCB/NMBS. iRail allows 3 requests per second
+(CC0). Bus and tram data comes from [De Lijn's open data](https://data.delijn.be). This project is
+not affiliated with iRail, SNCB/NMBS or De Lijn. iRail allows 3 requests per second
 per IP address; please keep to that if you change the code.

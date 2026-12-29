@@ -5,6 +5,7 @@ import logging
 import random
 import time
 from collections.abc import Awaitable, Callable, Mapping
+from urllib.parse import quote
 
 import httpx
 
@@ -58,7 +59,21 @@ class UpstreamClient:
             transport=transport,
         )
 
-    async def get(self, url: str, params: QueryParams | None = None) -> httpx.Response:
+    async def get(
+        self,
+        url: str,
+        params: QueryParams | None = None,
+        *,
+        path_values: Mapping[str, str] | None = None,
+    ) -> httpx.Response:
+        """GET ``url``, with ``path_values`` filled in for its ``{names}``.
+
+        The logs show such a url as it was given, so a value that says where someone travels
+        belongs in ``path_values`` or ``params``.
+        """
+        logged = httpx.URL(url).path if path_values is None else url
+        if path_values is not None:
+            url = url.format_map({k: quote(v, safe="") for k, v in path_values.items()})
         policy = self._policy
         for attempt in range(1, policy.max_attempts + 1):
             if self._limiter is not None:
@@ -68,7 +83,7 @@ class UpstreamClient:
             try:
                 response = await self._client.get(url, params=params)
             except httpx.TransportError as exc:
-                self._log_failure(url, attempt, started, exc)
+                self._log_failure(logged, attempt, started, exc)
                 if last_attempt:
                     raise UpstreamUnavailableError(
                         f"{self.source} did not respond after {attempt} attempts "
@@ -82,7 +97,7 @@ class UpstreamClient:
                     f"Request to {self.source} failed ({type(exc).__name__})."
                 ) from exc
 
-            self._log_response(response, attempt, started)
+            self._log_response(response, logged, attempt, started)
             if response.status_code not in policy.retry_statuses:
                 return response
 
@@ -105,12 +120,14 @@ class UpstreamClient:
     async def aclose(self) -> None:
         await self._client.aclose()
 
-    def _log_response(self, response: httpx.Response, attempt: int, started: float) -> None:
-        # Log the path only: the query string says where and when someone travels.
+    def _log_response(
+        self, response: httpx.Response, path: str, attempt: int, started: float
+    ) -> None:
+        # Without the query string: that says where and when someone travels.
         extra: dict[str, object] = {
             "source": self.source,
             "method": response.request.method,
-            "path": response.request.url.path,
+            "path": path,
             "status": response.status_code,
             "attempt": attempt,
             "duration_ms": round((time.perf_counter() - started) * 1000),
@@ -124,12 +141,12 @@ class UpstreamClient:
             extra["rate_limit"] = rate_headers
         logger.info("upstream response", extra=extra)
 
-    def _log_failure(self, url: str, attempt: int, started: float, exc: Exception) -> None:
+    def _log_failure(self, path: str, attempt: int, started: float, exc: Exception) -> None:
         logger.warning(
             "upstream request failed",
             extra={
                 "source": self.source,
-                "path": httpx.URL(url).path,
+                "path": path,
                 "attempt": attempt,
                 "duration_ms": round((time.perf_counter() - started) * 1000),
                 "error": type(exc).__name__,

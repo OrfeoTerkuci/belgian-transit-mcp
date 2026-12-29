@@ -1,0 +1,189 @@
+{
+ "results": [
+  {
+   "gpscoordinates": "{\"latitude\":50.847747,\"longitude\":4.348951}",
+   "id": "0601",
+   "name": "{\"fr\":\"BOURSE\",\"nl\":\"BEURS\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.848072,\"longitude\":4.349439}",
+   "id": "0606",
+   "name": "{\"fr\":\"BOURSE\",\"nl\":\"BEURS\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.849022,\"longitude\":4.459021}",
+   "id": "1339",
+   "name": "{\"fr\":\"KRAAINEM\",\"nl\":\"KRAAINEM\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.84839,\"longitude\":4.459234}",
+   "id": "1587",
+   "name": "{\"fr\":\"KRAAINEM\",\"nl\":\"KRAAINEM\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.848754,\"longitude\":4.458553}",
+   "id": "1638B",
+   "name": "{\"fr\":\"KRAAINEM\",\"nl\":\"KRAAINEM\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.839217,\"longitude\":4.363777}",
+   "id": "1654",
+   "name": "{\"fr\":\"PORTE DE NAMUR\",\"nl\":\"NAAMSEPOORT\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.839652,\"longitude\":4.364629}",
+   "id": "1824",
+   "name": "{\"fr\":\"PORTE DE NAMUR\",\"nl\":\"NAAMSEPOORT\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.849296,\"longitude\":4.34871}",
+   "id": "1894",
+   "name": "{\"fr\":\"BOURSE\",\"nl\":\"BEURS\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.849239,\"longitude\":4.348391}",
+   "id": "1895",
+   "name": "{\"fr\":\"BOURSE\",\"nl\":\"BEURS\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.848383,\"longitude\":4.3467}",
+   "id": "2212",
+   "name": "{\"fr\":\"BOURSE\",\"nl\":\"BEURS\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.832176,\"longitude\":4.302034}",
+   "id": "2254",
+   "name": "{\"fr\":\"MEIR\",\"nl\":\"MEIR\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.833035,\"longitude\":4.30281}",
+   "id": "2323",
+   "name": "{\"fr\":\"MEIR\",\"nl\":\"MEIR\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.84804,\"longitude\":4.474114}",
+   "id": "2424",
+   "name": "{\"fr\":\"KRAAINEM-SHOPPING\",\"nl\":\"KRAAINEM-SHOPPING\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.848221,\"longitude\":4.472851}",
+   "id": "2425",
+   "name": "{\"fr\":\"KRAAINEM-SHOPPING\",\"nl\":\"KRAAINEM-SHOPPING\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.834096,\"longitude\":4.335818}",
+   "id": "2539",
+   "name": "{\"fr\":\"SUEDE\",\"nl\":\"ZWEDEN\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.834069,\"longitude\":4.33579}",
+   "id": "2539F",
+   "name": "{\"fr\":\"SUEDE\",\"nl\":\"ZWEDEN\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.834213,\"longitude\":4.336102}",
+   "id": "2671",
+   "name": "{\"fr\":\"SUEDE\",\"nl\":\"ZWEDEN\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.834276,\"longitude\":4.336173}",
+   "id": "2671F",
+   "name": "{\"fr\":\"SUEDE\",\"nl\":\"ZWEDEN\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.832355,\"longitude\":4.301549}",
+   "id": "2685",
+   "name": "{\"fr\":\"MEIR\",\"nl\":\"MEIR\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.848652,\"longitude\":4.459557}",
+   "id": "2913",
+   "name": "{\"fr\":\"KRAAINEM\",\"nl\":\"KRAAINEM\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.838171,\"longitude\":4.36198}",
+   "id": "2967B",
+   "name": "{\"fr\":\"PORTE DE NAMUR\",\"nl\":\"NAAMSEPOORT\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.837543,\"longitude\":4.362009}",
+   "id": "3518B",
+   "name": "{\"fr\":\"PORTE DE NAMUR\",\"nl\":\"NAAMSEPOORT\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.816741,\"longitude\":4.405032}",
+   "id": "3520",
+   "name": "{\"fr\":\"DELTA\",\"nl\":\"DELTA\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.818353,\"longitude\":4.405847}",
+   "id": "3546",
+   "name": "{\"fr\":\"DELTA\",\"nl\":\"DELTA\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.818237,\"longitude\":4.404285}",
+   "id": "3556",
+   "name": "{\"fr\":\"DELTA\",\"nl\":\"DELTA\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.838883,\"longitude\":4.363086}",
+   "id": "4952",
+   "name": "{\"fr\":\"PORTE DE NAMUR\",\"nl\":\"NAAMSEPOORT\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.801169,\"longitude\":4.393449}",
+   "id": "5416",
+   "name": "{\"fr\":\"BOONDAEL GARE\",\"nl\":\"BOONDAAL STATION\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.801169,\"longitude\":4.393449}",
+   "id": "5416F",
+   "name": "{\"fr\":\"BOONDAEL GARE\",\"nl\":\"BOONDAAL STATION\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.801438,\"longitude\":4.393009}",
+   "id": "5451",
+   "name": "{\"fr\":\"BOONDAEL GARE\",\"nl\":\"BOONDAAL STATION\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.801438,\"longitude\":4.393009}",
+   "id": "5451F",
+   "name": "{\"fr\":\"BOONDAEL GARE\",\"nl\":\"BOONDAAL STATION\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.817329,\"longitude\":4.405335}",
+   "id": "7969",
+   "name": "{\"fr\":\"DELTA\",\"nl\":\"DELTA\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.848796,\"longitude\":4.458719}",
+   "id": "8151",
+   "name": "{\"fr\":\"CRAINHEM\",\"nl\":\"KRAAINEM\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.848478,\"longitude\":4.458929}",
+   "id": "8152",
+   "name": "{\"fr\":\"CRAINHEM\",\"nl\":\"KRAAINEM\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.818685,\"longitude\":4.404406}",
+   "id": "8231",
+   "name": "{\"fr\":\"DELTA\",\"nl\":\"DELTA\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.818202,\"longitude\":4.404056}",
+   "id": "8232",
+   "name": "{\"fr\":\"DELTA\",\"nl\":\"DELTA\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.838022,\"longitude\":4.361236}",
+   "id": "8311",
+   "name": "{\"fr\":\"PORTE DE NAMUR\",\"nl\":\"NAAMSEPOORT\"}"
+  },
+  {
+   "gpscoordinates": "{\"latitude\":50.838185,\"longitude\":4.361699}",
+   "id": "8312",
+   "name": "{\"fr\":\"PORTE DE NAMUR\",\"nl\":\"NAAMSEPOORT\"}"
+  }
+ ]
+}

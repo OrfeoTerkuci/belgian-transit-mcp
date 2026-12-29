@@ -4,7 +4,7 @@ import logging
 import re
 from collections.abc import Collection, Iterable, Mapping
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime
 
 import httpx
 from cachetools import TTLCache
@@ -18,16 +18,18 @@ from trains_mcp.config import (
     DELIJN_SEARCH_URL,
     Settings,
 )
-from trains_mcp.delijn_models import (
+from trains_mcp.delijn_stops import DeLijnPlatform, find_stops
+from trains_mcp.errors import ConfigError, NotFoundError, UpstreamError
+from trains_mcp.models import Language
+from trains_mcp.names import normalise_line
+from trains_mcp.stop_models import (
     StopBoard,
     StopDeparture,
     StopMessage,
     StopMessageKind,
     StopMessages,
 )
-from trains_mcp.errors import ConfigError, NotFoundError, UpstreamError
-from trains_mcp.models import Language
-from trains_mcp.stops import DeLijnStop, Platform, StopSearch, find_stops
+from trains_mcp.stops import JUST_LEFT, Stop, StopSearch
 from trains_mcp.upstream.cache import LoadingCache
 from trains_mcp.upstream.client import UpstreamClient
 from trains_mcp.upstream.ratelimit import RateLimiter
@@ -37,7 +39,6 @@ logger = logging.getLogger(__name__)
 MAX_HITS = 100
 DEPARTURES_PER_PLATFORM = 50
 LINES_PER_REQUEST = 50
-JUST_LEFT = timedelta(minutes=1)
 
 # De Lijn answers 400 to a slash, and no stop needs other punctuation to be found.
 _NOT_SEARCHABLE = re.compile(r"[^\w\s'-]")
@@ -78,7 +79,7 @@ class DeLijn:
     async def find_stops(self, query: str) -> StopSearch:
         text = " ".join(_NOT_SEARCHABLE.sub(" ", query).split())
         if not text:
-            return StopSearch(query, (), (), complete=True)
+            return StopSearch("De Lijn", (), (), complete=True)
         hits = await self._searches.get_or_load(
             text.casefold(), lambda: self._search(text, MAX_HITS)
         )
@@ -86,7 +87,7 @@ class DeLijn:
             query, (h.platform() for h in hits.stops), complete=hits.total <= len(hits.stops)
         )
 
-    async def board(self, stop: DeLijnStop, line: str | None, limit: int) -> StopBoard:
+    async def board(self, stop: Stop, line: str | None, limit: int) -> StopBoard:
         keys = _keys(stop)
         board = await self._boards.get_or_load(keys, lambda: self._load_board(keys))
         found = [
@@ -106,11 +107,13 @@ class DeLijn:
                     board.at,
                 )
             ),
-            key=lambda d: d.live or d.scheduled,
+            key=lambda d: d.time,
         )
         if line is not None and departures:
-            wanted = _line_name(line)
-            on_line = [d for d in departures if d.line is not None and _line_name(d.line) == wanted]
+            wanted = normalise_line(line)
+            on_line = [
+                d for d in departures if d.line is not None and normalise_line(d.line) == wanted
+            ]
             if not on_line:
                 running = ", ".join(sorted({d.line for d in departures if d.line is not None}))
                 raise NotFoundError(
@@ -119,10 +122,15 @@ class DeLijn:
                 )
             departures = on_line
         return StopBoard(
-            stop=stop.name, as_of=board.at, total=len(departures), departures=departures[:limit]
+            operator="De Lijn",
+            stop=stop.name,
+            as_of=board.at,
+            coverage="About the next two hours.",
+            total=len(departures),
+            departures=departures[:limit],
         )
 
-    async def messages(self, stop: DeLijnStop, language: Language) -> StopMessages:
+    async def messages(self, stop: Stop, language: Language) -> StopMessages:
         keys = _keys(stop)
         found = await self._messages.get_or_load(keys, lambda: self._load_messages(keys))
         names = await self._line_names(
@@ -150,7 +158,12 @@ class DeLijn:
                         }
                     )
                 merged[same] = message
-        return StopMessages(stop=stop.name, as_of=found.at, messages=list(merged.values()))
+        return StopMessages(
+            operator="De Lijn",
+            stop=stop.name,
+            as_of=found.at,
+            messages=list(merged.values()),
+        )
 
     async def _search(self, name: str, limit: int) -> "_StopHits":
         return await self._get(
@@ -261,11 +274,11 @@ class _Hit(BaseModel):
     name: str = Field(alias="omschrijving")
     position: _Coordinates = Field(alias="geoCoordinaat")
 
-    def platform(self) -> Platform:
+    def platform(self) -> DeLijnPlatform:
         # The search swaps latitude and longitude. In Belgium the latitude is always the larger
         # one, so this stays right if De Lijn fixes that.
         both = (self.position.latitude, self.position.longitude)
-        return Platform(
+        return DeLijnPlatform(
             region=self.region,
             number=self.number,
             name=self.name,
@@ -368,7 +381,7 @@ def _gone(departure: StopDeparture, at: datetime) -> bool:
     if departure.live is None and not departure.cancelled:
         # Nobody knows if it left on time, so it may still come.
         return False
-    return (departure.live or departure.scheduled) < at - JUST_LEFT
+    return departure.time < at - JUST_LEFT
 
 
 def _departure(
@@ -378,6 +391,7 @@ def _departure(
     live = None if cancelled else wire.live
     delay = None if live is None else round((live - wire.scheduled).total_seconds() / 60)
     return StopDeparture(
+        operator="De Lijn",
         line=line,
         destination=wire.destination,
         stop_id=stop_id,
@@ -401,6 +415,7 @@ def _message(
 
     start, end = wire.period.start, wire.period.end
     return StopMessage(
+        operator="De Lijn",
         kind=_KINDS.get(wire.type, "general"),
         title=translated(wire.title),
         text=translated(wire.text),
@@ -417,12 +432,8 @@ def _belgian(value: datetime) -> datetime:
     return value.replace(tzinfo=BRUSSELS) if value.tzinfo is None else value.astimezone(BRUSSELS)
 
 
-def _keys(stop: DeLijnStop) -> str:
+def _keys(stop: Stop) -> str:
     return "_".join(sorted(p.key for p in stop.platforms))
-
-
-def _line_name(line: str) -> str:
-    return "".join(line.split()).casefold()
 
 
 def _union(first: Iterable[str], second: Iterable[str]) -> list[str]:

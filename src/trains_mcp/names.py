@@ -2,11 +2,14 @@
 
 import re
 import unicodedata
+from difflib import SequenceMatcher
 
 # How well a name matches, best first.
 EXACT = 4.0
 ALL_WORDS = 3.0
 WORD_STARTS = 2.0
+# A typo scores its similarity, so at most 1.
+MIN_SIMILARITY = 0.75
 
 _SAINT = re.compile(r"\b(sint|saint|sainte|sankt|ste)\b")
 
@@ -28,3 +31,18 @@ def word_score(wanted: str, name: str) -> float:
     if all(any(word.startswith(w) for word in words) for w in wanted.split()):
         return WORD_STARTS
     return 0
+
+
+def similarity(wanted: str, name: str) -> float:
+    """How much two normalised names look alike, for typos. 0 below ``MIN_SIMILARITY``."""
+    matcher = SequenceMatcher(None, wanted, name)
+    # The quick checks are upper bounds, and skip the slow comparison for most names.
+    if matcher.real_quick_ratio() < MIN_SIMILARITY or matcher.quick_ratio() < MIN_SIMILARITY:
+        return 0
+    ratio = matcher.ratio()
+    return ratio if ratio >= MIN_SIMILARITY else 0
+
+
+def normalise_line(line: str) -> str:
+    """A line's number, such as "51A", without spaces or capitals."""
+    return "".join(line.split()).casefold()

@@ -1,0 +1,274 @@
+{
+ "results": [
+  {
+   "pointid": "5416",
+   "lineid": "25",
+   "passingtimes": "[{\"destination\":{\"fr\":\"BOONDAEL GARE\",\"nl\":\"BOONDAAL STATION\"},\"expectedArrivalTime\":\"2026-12-29T17:14:57.35+01:00\",\"lineId\":\"25\",\"message\":{\"de\":\"Nichteinsteigen\",\"fr\":\"Ne pas embarquer\",\"nl\":\"Niet instappen\",\"en\":\"Do not embark\"}},{\"destination\":{\"fr\":\"BOONDAEL GARE\",\"nl\":\"BOONDAAL STATION\"},\"expectedArrivalTime\":\"2026-12-29T17:23:57.35+01:00\",\"lineId\":\"25\",\"message\":{\"de\":\"Nichteinsteigen\",\"fr\":\"Ne pas embarquer\",\"nl\":\"Niet instappen\",\"en\":\"Do not embark\"}}]"
+  },
+  {
+   "pointid": "0601",
+   "lineid": "10",
+   "passingtimes": "[{\"destination\":{\"fr\":\"GARE DU MIDI\",\"nl\":\"ZUIDSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:24:55.205+01:00\",\"lineId\":\"10\"},{\"destination\":{\"fr\":\"GARE DU MIDI\",\"nl\":\"ZUIDSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:30:55.205+01:00\",\"lineId\":\"10\"}]"
+  },
+  {
+   "pointid": "2671",
+   "lineid": "4",
+   "passingtimes": "[{\"destination\":{\"fr\":\"GARE DU NORD\",\"nl\":\"NOORDSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:17:52.771+01:00\",\"lineId\":\"4\"},{\"destination\":{\"fr\":\"GARE DU NORD\",\"nl\":\"NOORDSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:25:52.771+01:00\",\"lineId\":\"4\"}]"
+  },
+  {
+   "pointid": "2539",
+   "lineid": "48",
+   "passingtimes": "[{\"destination\":{\"fr\":\"DECROLY\",\"nl\":\"DECROLY\"},\"expectedArrivalTime\":\"2026-12-29T17:15:00.63+01:00\",\"lineId\":\"48\"},{\"destination\":{\"fr\":\"DECROLY\",\"nl\":\"DECROLY\"},\"expectedArrivalTime\":\"2026-12-29T17:25:00.63+01:00\",\"lineId\":\"48\"}]"
+  },
+  {
+   "pointid": "3556",
+   "lineid": "72",
+   "passingtimes": "[{\"destination\":{\"fr\":\"ULB\",\"nl\":\"ULB\"},\"expectedArrivalTime\":\"2026-12-29T17:15:04.076+01:00\",\"lineId\":\"72\",\"message\":{\"de\":\"UmgeleiteteLinie\",\"fr\":\"Ligne déviée\",\"nl\":\"Lijn omgeleid\",\"en\":\"Line diverted\"}},{\"expectedArrivalTime\":\"2026-12-29T17:15:04.076+01:00\",\"lineId\":\"72\"}]"
+  },
+  {
+   "pointid": "2323",
+   "lineid": "46",
+   "passingtimes": "[{\"destination\":{\"fr\":\"MOORTEBEEK\",\"nl\":\"MOORTEBEEK\"},\"expectedArrivalTime\":\"2026-12-29T17:26:00.63+01:00\",\"lineId\":\"46\"},{\"destination\":{\"fr\":\"MOORTEBEEK\",\"nl\":\"MOORTEBEEK\"},\"expectedArrivalTime\":\"2026-12-29T17:34:00.63+01:00\",\"lineId\":\"46\"}]"
+  },
+  {
+   "pointid": "0606",
+   "lineid": "4",
+   "passingtimes": "[{\"destination\":{\"fr\":\"GARE DU NORD\",\"nl\":\"NOORDSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:16:52.771+01:00\",\"lineId\":\"4\"},{\"destination\":{\"fr\":\"GARE DU NORD\",\"nl\":\"NOORDSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:25:52.771+01:00\",\"lineId\":\"4\"}]"
+  },
+  {
+   "pointid": "1339",
+   "lineid": "79",
+   "passingtimes": "[{\"destination\":{\"fr\":\"MAELBEEK\",\"nl\":\"MAALBEEK\"},\"expectedArrivalTime\":\"2026-12-29T17:24:05.164+01:00\",\"lineId\":\"79\"},{\"destination\":{\"fr\":\"MAELBEEK\",\"nl\":\"MAALBEEK\"},\"expectedArrivalTime\":\"2026-12-29T17:39:05.164+01:00\",\"lineId\":\"79\"}]"
+  },
+  {
+   "pointid": "3520",
+   "lineid": "71",
+   "passingtimes": "[{\"destination\":{\"fr\":\"GARE CENTRALE\",\"nl\":\"CENTRAAL STATION\"},\"expectedArrivalTime\":\"2026-12-29T17:19:04.076+01:00\",\"lineId\":\"71\"},{\"destination\":{\"fr\":\"GARE CENTRALE\",\"nl\":\"CENTRAAL STATION\"},\"expectedArrivalTime\":\"2026-12-29T17:25:04.076+01:00\",\"lineId\":\"71\"}]"
+  },
+  {
+   "pointid": "5451",
+   "lineid": "41",
+   "passingtimes": "[{\"destination\":{\"fr\":\"HEROS\",\"nl\":\"HELDEN\"},\"expectedArrivalTime\":\"2026-12-29T17:23:59.526+01:00\",\"lineId\":\"41\"},{\"destination\":{\"fr\":\"HEROS\",\"nl\":\"HELDEN\"},\"expectedArrivalTime\":\"2026-12-29T17:36:59.526+01:00\",\"lineId\":\"41\"}]"
+  },
+  {
+   "pointid": "2671",
+   "lineid": "49",
+   "passingtimes": "[{\"destination\":{\"fr\":\"GARE DU MIDI\",\"nl\":\"ZUIDSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:15:00.63+01:00\",\"lineId\":\"49\"},{\"destination\":{\"fr\":\"GARE DU MIDI\",\"nl\":\"ZUIDSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:22:00.63+01:00\",\"lineId\":\"49\"}]"
+  },
+  {
+   "pointid": "1638",
+   "lineid": "76",
+   "passingtimes": "[{\"destination\":{\"fr\":\"OPPEM\",\"nl\":\"OPPEM\"},\"expectedArrivalTime\":\"2026-12-29T17:21:05.164+01:00\",\"lineId\":\"76\"},{\"destination\":{\"fr\":\"OPPEM\",\"nl\":\"OPPEM\"},\"expectedArrivalTime\":\"2026-12-29T17:36:05.164+01:00\",\"lineId\":\"76\"}]"
+  },
+  {
+   "pointid": "2685",
+   "lineid": "T81",
+   "passingtimes": "[{\"destination\":{\"fr\":\"GARE DU MIDI\",\"nl\":\"ZUIDSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:22:46.971+01:00\",\"lineId\":\"T81\"},{\"destination\":{\"fr\":\"GARE DU MIDI\",\"nl\":\"ZUIDSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:32:46.971+01:00\",\"lineId\":\"T81\"}]"
+  },
+  {
+   "pointid": "2967",
+   "lineid": "54",
+   "passingtimes": "[{\"destination\":{\"fr\":\"TRONE\",\"nl\":\"TROON\"},\"expectedArrivalTime\":\"2026-12-29T17:19:03.49+01:00\",\"lineId\":\"54\"},{\"destination\":{\"fr\":\"TRONE\",\"nl\":\"TROON\"},\"expectedArrivalTime\":\"2026-12-29T17:36:03.49+01:00\",\"lineId\":\"54\"}]"
+  },
+  {
+   "pointid": "3518",
+   "lineid": "71",
+   "passingtimes": "[{\"destination\":{\"fr\":\"DELTA\",\"nl\":\"DELTA\"},\"expectedArrivalTime\":\"2026-12-29T17:15:04.076+01:00\",\"lineId\":\"71\"},{\"destination\":{\"fr\":\"DELTA\",\"nl\":\"DELTA\"},\"expectedArrivalTime\":\"2026-12-29T17:17:04.076+01:00\",\"lineId\":\"71\"}]"
+  },
+  {
+   "pointid": "1824",
+   "lineid": "80",
+   "passingtimes": "[{\"destination\":{\"fr\":\"HAREN\",\"nl\":\"HAREN\"},\"expectedArrivalTime\":\"2026-12-29T17:24:05.164+01:00\",\"lineId\":\"80\"},{\"destination\":{\"fr\":\"HAREN\",\"nl\":\"HAREN\"},\"expectedArrivalTime\":\"2026-12-29T17:34:05.164+01:00\",\"lineId\":\"80\"}]"
+  },
+  {
+   "pointid": "1824",
+   "lineid": "64",
+   "passingtimes": "[{\"destination\":{\"fr\":\"BORDET STATION\",\"nl\":\"BORDET STATION\"},\"expectedArrivalTime\":\"2026-12-29T17:17:05.72+01:00\",\"lineId\":\"64\"},{\"destination\":{\"fr\":\"BORDET STATION\",\"nl\":\"BORDET STATION\"},\"expectedArrivalTime\":\"2026-12-29T17:27:05.72+01:00\",\"lineId\":\"64\"}]"
+  },
+  {
+   "pointid": "2539",
+   "lineid": "4",
+   "passingtimes": "[{\"destination\":{\"fr\":\"WIELS\",\"nl\":\"WIELS\"},\"expectedArrivalTime\":\"2026-12-29T17:18:52.771+01:00\",\"lineId\":\"4\"},{\"destination\":{\"fr\":\"WIELS\",\"nl\":\"WIELS\"},\"expectedArrivalTime\":\"2026-12-29T17:26:52.771+01:00\",\"lineId\":\"4\"}]"
+  },
+  {
+   "pointid": "8312",
+   "lineid": "6",
+   "passingtimes": "[{\"destination\":{\"fr\":\"ELISABETH\",\"nl\":\"ELISABETH\"},\"expectedArrivalTime\":\"2026-12-29T17:18:58.075+01:00\",\"lineId\":\"6\"},{\"destination\":{\"fr\":\"ELISABETH\",\"nl\":\"ELISABETH\"},\"expectedArrivalTime\":\"2026-12-29T17:27:58.075+01:00\",\"lineId\":\"6\"}]"
+  },
+  {
+   "pointid": "8312",
+   "lineid": "2",
+   "passingtimes": "[{\"destination\":{\"fr\":\"ELISABETH\",\"nl\":\"ELISABETH\"},\"expectedArrivalTime\":\"2026-12-29T17:15:58.075+01:00\",\"lineId\":\"2\"},{\"destination\":{\"fr\":\"ELISABETH\",\"nl\":\"ELISABETH\"},\"expectedArrivalTime\":\"2026-12-29T17:22:58.075+01:00\",\"lineId\":\"2\"}]"
+  },
+  {
+   "pointid": "8311",
+   "lineid": "2",
+   "passingtimes": "[{\"destination\":{\"fr\":\"SIMONIS\",\"nl\":\"SIMONIS\"},\"expectedArrivalTime\":\"2026-12-29T17:14:58.075+01:00\",\"lineId\":\"2\"},{\"destination\":{\"fr\":\"SIMONIS\",\"nl\":\"SIMONIS\"},\"expectedArrivalTime\":\"2026-12-29T17:21:58.075+01:00\",\"lineId\":\"2\"}]"
+  },
+  {
+   "pointid": "1638",
+   "lineid": "77",
+   "passingtimes": "[{\"destination\":{\"fr\":\"HIPPODROME\",\"nl\":\"HIPPODROOM\"},\"expectedArrivalTime\":\"2026-12-29T17:28:05.164+01:00\",\"lineId\":\"77\"},{\"destination\":{\"fr\":\"HIPPODROME\",\"nl\":\"HIPPODROOM\"},\"expectedArrivalTime\":\"2026-12-29T17:43:05.164+01:00\",\"lineId\":\"77\"}]"
+  },
+  {
+   "pointid": "2539",
+   "lineid": "96",
+   "passingtimes": "[{\"destination\":{\"fr\":\"BARRIERE\",\"nl\":\"BAREEL\"},\"expectedArrivalTime\":\"2026-12-29T17:15:04.756+01:00\",\"lineId\":\"96\"},{\"destination\":{\"fr\":\"BARRIERE\",\"nl\":\"BAREEL\"},\"expectedArrivalTime\":\"2026-12-29T17:23:04.756+01:00\",\"lineId\":\"96\"}]"
+  },
+  {
+   "pointid": "2424",
+   "lineid": "77",
+   "passingtimes": "[{\"destination\":{\"fr\":\"HIPPODROME\",\"nl\":\"HIPPODROOM\"},\"expectedArrivalTime\":\"2026-12-29T17:17:05.164+01:00\",\"lineId\":\"77\"},{\"destination\":{\"fr\":\"HIPPODROME\",\"nl\":\"HIPPODROOM\"},\"expectedArrivalTime\":\"2026-12-29T17:31:05.164+01:00\",\"lineId\":\"77\"}]"
+  },
+  {
+   "pointid": "2671",
+   "lineid": "37",
+   "passingtimes": "[{\"destination\":{\"fr\":\"PORTE DE HAL\",\"nl\":\"HALLEPOORT\"},\"expectedArrivalTime\":\"2026-12-29T17:21:58.193+01:00\",\"lineId\":\"37\"},{\"destination\":{\"fr\":\"PORTE DE HAL\",\"nl\":\"HALLEPOORT\"},\"expectedArrivalTime\":\"2026-12-29T17:32:58.193+01:00\",\"lineId\":\"37\"}]"
+  },
+  {
+   "pointid": "2424",
+   "lineid": "76",
+   "passingtimes": "[{\"destination\":{\"fr\":\"OPPEM\",\"nl\":\"OPPEM\"},\"expectedArrivalTime\":\"2026-12-29T17:24:05.164+01:00\",\"lineId\":\"76\"},{\"destination\":{\"fr\":\"OPPEM\",\"nl\":\"OPPEM\"},\"expectedArrivalTime\":\"2026-12-29T17:39:05.164+01:00\",\"lineId\":\"76\"}]"
+  },
+  {
+   "pointid": "0601",
+   "lineid": "4",
+   "passingtimes": "[{\"destination\":{\"fr\":\"WIELS\",\"nl\":\"WIELS\"},\"expectedArrivalTime\":\"2026-12-29T17:18:52.771+01:00\",\"lineId\":\"4\"},{\"destination\":{\"fr\":\"WIELS\",\"nl\":\"WIELS\"},\"expectedArrivalTime\":\"2026-12-29T17:25:52.771+01:00\",\"lineId\":\"4\"}]"
+  },
+  {
+   "pointid": "8231",
+   "lineid": "5",
+   "passingtimes": "[{\"destination\":{\"fr\":\"ERASME\",\"nl\":\"ERASMUS\"},\"expectedArrivalTime\":\"2026-12-29T17:20:57.144+01:00\",\"lineId\":\"5\"},{\"destination\":{\"fr\":\"GARE DE L'OUEST\",\"nl\":\"WESTSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:24:57.144+01:00\",\"lineId\":\"5\"}]"
+  },
+  {
+   "pointid": "2425",
+   "lineid": "76",
+   "passingtimes": "[{\"destination\":{\"fr\":\"KRAAINEM\",\"nl\":\"KRAAINEM\"},\"expectedArrivalTime\":\"2026-12-29T17:22:05.164+01:00\",\"lineId\":\"76\"},{\"destination\":{\"fr\":\"KRAAINEM\",\"nl\":\"KRAAINEM\"},\"expectedArrivalTime\":\"2026-12-29T17:35:05.164+01:00\",\"lineId\":\"76\"}]"
+  },
+  {
+   "pointid": "8311",
+   "lineid": "6",
+   "passingtimes": "[{\"destination\":{\"fr\":\"ROI BAUDOUIN\",\"nl\":\"KONING BOUDEWIJN\"},\"expectedArrivalTime\":\"2026-12-29T17:17:58.075+01:00\",\"lineId\":\"6\"},{\"destination\":{\"fr\":\"ROI BAUDOUIN\",\"nl\":\"KONING BOUDEWIJN\"},\"expectedArrivalTime\":\"2026-12-29T17:25:58.075+01:00\",\"lineId\":\"6\",\"message\":{\"de\":\"Blockiert\",\"fr\":\"Véhicule bloqué\",\"nl\":\"Geblokkeerd\",\"en\":\"Blocked vehicle\"}}]"
+  },
+  {
+   "pointid": "2671",
+   "lineid": "48",
+   "passingtimes": "[{\"destination\":{\"fr\":\"ANNEESSENS\",\"nl\":\"ANNEESSENS\"},\"expectedArrivalTime\":\"2026-12-29T17:27:00.63+01:00\",\"lineId\":\"48\"},{\"destination\":{\"fr\":\"ANNEESSENS\",\"nl\":\"ANNEESSENS\"},\"expectedArrivalTime\":\"2026-12-29T17:36:00.63+01:00\",\"lineId\":\"48\"}]"
+  },
+  {
+   "pointid": "2323",
+   "lineid": "T81",
+   "passingtimes": "[{\"destination\":{\"fr\":\"NEERPEDE\",\"nl\":\"NEERPEDE\"},\"expectedArrivalTime\":\"2026-12-29T17:23:46.971+01:00\",\"lineId\":\"T81\"},{\"destination\":{\"fr\":\"NEERPEDE\",\"nl\":\"NEERPEDE\"},\"expectedArrivalTime\":\"2026-12-29T17:34:46.971+01:00\",\"lineId\":\"T81\"}]"
+  },
+  {
+   "pointid": "3556",
+   "lineid": "71",
+   "passingtimes": "[{\"destination\":{\"fr\":\"GARE CENTRALE\",\"nl\":\"CENTRAAL STATION\"},\"expectedArrivalTime\":\"2026-12-29T17:16:04.076+01:00\",\"lineId\":\"71\"},{\"destination\":{\"fr\":\"GARE CENTRALE\",\"nl\":\"CENTRAAL STATION\"},\"expectedArrivalTime\":\"2026-12-29T17:23:04.076+01:00\",\"lineId\":\"71\"}]"
+  },
+  {
+   "pointid": "5416",
+   "lineid": "8",
+   "passingtimes": "[{\"destination\":{\"fr\":\"ROODEBEEK\",\"nl\":\"ROODEBEEK\"},\"expectedArrivalTime\":\"2026-12-29T17:17:55.205+01:00\",\"lineId\":\"8\"},{\"destination\":{\"fr\":\"ROODEBEEK\",\"nl\":\"ROODEBEEK\"},\"expectedArrivalTime\":\"2026-12-29T17:24:55.205+01:00\",\"lineId\":\"8\"}]"
+  },
+  {
+   "pointid": "8232",
+   "lineid": "5",
+   "passingtimes": "[{\"destination\":{\"fr\":\"HERRMANN-DEBROUX\",\"nl\":\"HERRMANN-DEBROUX\"},\"expectedArrivalTime\":\"2026-12-29T17:15:57.144+01:00\",\"lineId\":\"5\"},{\"destination\":{\"fr\":\"HERRMANN-DEBROUX\",\"nl\":\"HERRMANN-DEBROUX\"},\"expectedArrivalTime\":\"2026-12-29T17:23:57.144+01:00\",\"lineId\":\"5\"}]"
+  },
+  {
+   "pointid": "2539",
+   "lineid": "49",
+   "passingtimes": "[{\"destination\":{\"fr\":\"SIMONIS\",\"nl\":\"SIMONIS\"},\"expectedArrivalTime\":\"2026-12-29T17:15:00.63+01:00\",\"lineId\":\"49\"},{\"destination\":{\"fr\":\"SIMONIS\",\"nl\":\"SIMONIS\"},\"expectedArrivalTime\":\"2026-12-29T17:26:00.63+01:00\",\"lineId\":\"49\"}]"
+  },
+  {
+   "pointid": "2671",
+   "lineid": "96",
+   "passingtimes": "[{\"destination\":{\"fr\":\"GARE DU MIDI\",\"nl\":\"ZUIDSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:25:04.756+01:00\",\"lineId\":\"96\"},{\"destination\":{\"fr\":\"GARE DU MIDI\",\"nl\":\"ZUIDSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:29:04.756+01:00\",\"lineId\":\"96\"}]"
+  },
+  {
+   "pointid": "0606",
+   "lineid": "10",
+   "passingtimes": "[{\"destination\":{\"fr\":\"HOP. MILITAIRE\",\"nl\":\"MILITAIR HOSP.\"},\"expectedArrivalTime\":\"2026-12-29T17:21:55.205+01:00\",\"lineId\":\"10\"},{\"destination\":{\"fr\":\"HOP. MILITAIRE\",\"nl\":\"MILITAIR HOSP.\"},\"expectedArrivalTime\":\"2026-12-29T17:28:55.205+01:00\",\"lineId\":\"10\"}]"
+  },
+  {
+   "pointid": "2967",
+   "lineid": "71",
+   "passingtimes": "[{\"destination\":{\"fr\":\"GARE CENTRALE\",\"nl\":\"CENTRAAL STATION\"},\"expectedArrivalTime\":\"2026-12-29T17:17:04.076+01:00\",\"lineId\":\"71\"},{\"destination\":{\"fr\":\"GARE CENTRALE\",\"nl\":\"CENTRAAL STATION\"},\"expectedArrivalTime\":\"2026-12-29T17:20:04.076+01:00\",\"lineId\":\"71\"}]"
+  },
+  {
+   "pointid": "5416",
+   "lineid": "41",
+   "passingtimes": "[{\"destination\":{\"fr\":\"TRANSVAAL\",\"nl\":\"TRANSVAAL\"},\"expectedArrivalTime\":\"2026-12-29T17:19:59.526+01:00\",\"lineId\":\"41\",\"message\":{\"de\":\"TheoretischeZeit\",\"fr\":\"Temps théorique\",\"nl\":\"Theoretische tijd\",\"en\":\"Theoretical time\"}},{\"destination\":{\"fr\":\"TRANSVAAL\",\"nl\":\"TRANSVAAL\"},\"expectedArrivalTime\":\"2026-12-29T17:34:59.526+01:00\",\"lineId\":\"41\"}]"
+  },
+  {
+   "pointid": "2671",
+   "lineid": "82",
+   "passingtimes": "[{\"destination\":{\"fr\":\"GARE DE BERCHEM\",\"nl\":\"STATION BERCHEM\"},\"expectedArrivalTime\":\"2026-12-29T17:15:06.526+01:00\",\"lineId\":\"82\"},{\"destination\":{\"fr\":\"GARE DE BERCHEM\",\"nl\":\"STATION BERCHEM\"},\"expectedArrivalTime\":\"2026-12-29T17:18:06.526+01:00\",\"lineId\":\"82\",\"message\":{\"de\":\"TheoretischeZeit\",\"fr\":\"Temps théorique\",\"nl\":\"Theoretische tijd\",\"en\":\"Theoretical time\"}}]"
+  },
+  {
+   "pointid": "8151",
+   "lineid": "1",
+   "passingtimes": "[{\"destination\":{\"fr\":\"ERASME\",\"nl\":\"ERASMUS\"},\"expectedArrivalTime\":\"2026-12-29T17:23:57.144+01:00\",\"lineId\":\"1\"},{\"destination\":{\"fr\":\"GARE DE L'OUEST\",\"nl\":\"WESTSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:26:57.144+01:00\",\"lineId\":\"1\"}]"
+  },
+  {
+   "pointid": "3546",
+   "lineid": "72",
+   "passingtimes": "[{\"destination\":{\"fr\":\"ADEPS\",\"nl\":\"ADEPS\"},\"expectedArrivalTime\":\"2026-12-29T17:48:04.076+01:00\",\"lineId\":\"72\"},{\"expectedArrivalTime\":\"2026-12-29T17:15:04.076+01:00\",\"lineId\":\"72\"}]"
+  },
+  {
+   "pointid": "8152",
+   "lineid": "1",
+   "passingtimes": "[{\"destination\":{\"fr\":\"STOCKEL\",\"nl\":\"STOKKEL\"},\"expectedArrivalTime\":\"2026-12-29T17:17:57.144+01:00\",\"lineId\":\"1\"},{\"destination\":{\"fr\":\"STOCKEL\",\"nl\":\"STOKKEL\"},\"expectedArrivalTime\":\"2026-12-29T17:25:57.144+01:00\",\"lineId\":\"1\"}]"
+  },
+  {
+   "pointid": "2539",
+   "lineid": "37",
+   "passingtimes": "[{\"destination\":{\"fr\":\"GARE LINKEBEEK\",\"nl\":\"STAT. LINKEBEEK\"},\"expectedArrivalTime\":\"2026-12-29T17:29:58.193+01:00\",\"lineId\":\"37\"},{\"destination\":{\"fr\":\"GARE LINKEBEEK\",\"nl\":\"STAT. LINKEBEEK\"},\"expectedArrivalTime\":\"2026-12-29T17:44:58.193+01:00\",\"lineId\":\"37\"}]"
+  },
+  {
+   "pointid": "2254",
+   "lineid": "49",
+   "passingtimes": "[{\"destination\":{\"fr\":\"SIMONIS\",\"nl\":\"SIMONIS\"},\"expectedArrivalTime\":\"2026-12-29T17:17:00.63+01:00\",\"lineId\":\"49\"},{\"destination\":{\"fr\":\"SIMONIS\",\"nl\":\"SIMONIS\"},\"expectedArrivalTime\":\"2026-12-29T17:30:00.63+01:00\",\"lineId\":\"49\"}]"
+  },
+  {
+   "pointid": "2323",
+   "lineid": "49",
+   "passingtimes": "[{\"destination\":{\"fr\":\"GARE DU MIDI\",\"nl\":\"ZUIDSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:16:00.63+01:00\",\"lineId\":\"49\"},{\"destination\":{\"fr\":\"GARE DU MIDI\",\"nl\":\"ZUIDSTATION\"},\"expectedArrivalTime\":\"2026-12-29T17:27:00.63+01:00\",\"lineId\":\"49\"}]"
+  },
+  {
+   "pointid": "5451",
+   "lineid": "25",
+   "passingtimes": "[{\"destination\":{\"fr\":\"ROGIER\",\"nl\":\"ROGIER\"},\"expectedArrivalTime\":\"2026-12-29T17:21:57.35+01:00\",\"lineId\":\"25\"},{\"destination\":{\"fr\":\"ROGIER\",\"nl\":\"ROGIER\"},\"expectedArrivalTime\":\"2026-12-29T17:28:57.35+01:00\",\"lineId\":\"25\"}]"
+  },
+  {
+   "pointid": "3518",
+   "lineid": "54",
+   "passingtimes": "[{\"destination\":{\"fr\":\"FOREST (BERVOETS)\",\"nl\":\"VORST (BERVOETS)\"},\"expectedArrivalTime\":\"2026-12-29T17:15:03.49+01:00\",\"lineId\":\"54\"},{\"destination\":{\"fr\":\"FOREST (BERVOETS)\",\"nl\":\"VORST (BERVOETS)\"},\"expectedArrivalTime\":\"2026-12-29T17:25:03.49+01:00\",\"lineId\":\"54\"}]"
+  },
+  {
+   "pointid": "8151",
+   "lineid": "5",
+   "passingtimes": "[{\"destination\":{\"fr\":\"ERASME\",\"nl\":\"ERASMUS\"},\"expectedArrivalTime\":\"2026-12-29T17:24:28.292+01:00\",\"lineId\":\"5\"},{\"expectedArrivalTime\":\"2026-12-29T17:13:28.292+01:00\",\"lineId\":\"5\"}]"
+  },
+  {
+   "pointid": "2425",
+   "lineid": "77",
+   "passingtimes": "[{\"destination\":{\"fr\":\"KRAAINEM\",\"nl\":\"KRAAINEM\"},\"expectedArrivalTime\":\"2026-12-29T17:27:05.164+01:00\",\"lineId\":\"77\"},{\"destination\":{\"fr\":\"KRAAINEM\",\"nl\":\"KRAAINEM\"},\"expectedArrivalTime\":\"2026-12-29T17:42:05.164+01:00\",\"lineId\":\"77\"}]"
+  },
+  {
+   "pointid": "1654",
+   "lineid": "34",
+   "passingtimes": "[{\"destination\":{\"fr\":\"SAINTE-ANNE\",\"nl\":\"SINT-ANNA\"},\"expectedArrivalTime\":\"2026-12-29T17:25:57.35+01:00\",\"lineId\":\"34\"},{\"destination\":{\"fr\":\"SAINTE-ANNE\",\"nl\":\"SINT-ANNA\"},\"expectedArrivalTime\":\"2026-12-29T17:37:57.35+01:00\",\"lineId\":\"34\"}]"
+  },
+  {
+   "pointid": "2539",
+   "lineid": "82",
+   "passingtimes": "[{\"destination\":{\"fr\":\"CARREFOUR STALLE\",\"nl\":\"KRUISPUNT STALLE\"},\"expectedArrivalTime\":\"2026-12-29T17:21:06.526+01:00\",\"lineId\":\"82\"},{\"destination\":{\"fr\":\"DIEWEG\",\"nl\":\"DIEWEG\"},\"expectedArrivalTime\":\"2026-12-29T17:29:06.526+01:00\",\"lineId\":\"82\"}]"
+  },
+  {
+   "pointid": "5451",
+   "lineid": "8",
+   "passingtimes": "[{\"destination\":{\"fr\":\"LOUISE\",\"nl\":\"LOUIZA\"},\"expectedArrivalTime\":\"2026-12-29T17:18:55.205+01:00\",\"lineId\":\"8\"},{\"destination\":{\"fr\":\"LOUISE\",\"nl\":\"LOUIZA\"},\"expectedArrivalTime\":\"2026-12-29T17:25:55.205+01:00\",\"lineId\":\"8\"}]"
+  }
+ ]
+}

@@ -14,16 +14,9 @@ from mcp.types import ToolAnnotations
 from pydantic import Field
 
 from trains_mcp import __version__
-from trains_mcp.config import DELIJN_KEY_HELP, IRAIL_BASE_URL, Settings
+from trains_mcp.config import IRAIL_BASE_URL, Settings
 from trains_mcp.credentials import with_stored_key
 from trains_mcp.delijn import DeLijn, build_delijn
-from trains_mcp.delijn_models import (
-    StopBoard,
-    StopMatch,
-    StopMatches,
-    StopMessages,
-    StopPlatform,
-)
 from trains_mcp.errors import (
     ConfigError,
     CredentialStoreError,
@@ -45,6 +38,16 @@ from trains_mcp.models import (
     TripPlan,
 )
 from trains_mcp.names import EXACT
+from trains_mcp.operators import Operators, explain
+from trains_mcp.stib import build_stib
+from trains_mcp.stop_models import (
+    StopBoard,
+    StopMatch,
+    StopMatches,
+    StopMessages,
+    StopPlatform,
+)
+from trains_mcp.stops import Operator
 from trains_mcp.times import Day, When, to_brussels
 from trains_mcp.upstream.client import UpstreamClient
 from trains_mcp.upstream.ratelimit import RateLimiter
@@ -59,11 +62,15 @@ user gave it, such as "Gent", unless the conversation makes clear which station 
 fits several, the error lists them, so the user can choose. To follow a train, use its name as
 next_trains and plan_trip return it, such as "IC 2607".
 
-Also De Lijn, the buses and trams of Flanders, if there is a key for it: find_stop, next_departures
-and stop_diversions. Stop names are Dutch and start with the town, such as "Gent Korenmarkt". There
-is no trip planning for De Lijn.
+Also buses, trams and metro: De Lijn in Flanders, if there is a key for it, and STIB/MIVB in
+Brussels, from STIB/MIVB's open data. The tools are find_stop, next_departures and stop_diversions,
+and each result says which operator it is from. De Lijn stop names are Dutch and start with the
+town, such as "Gent Korenmarkt". STIB/MIVB names are French or Dutch, without the town, such as
+"Bourse" or "Beurs". If a name fits several stops, the error lists them, so the user can choose.
+STIB/MIVB gives no timetable time next to a live one, so never call a departure on time if its delay
+is empty. There is no trip planning for either.
 
-Times are Belgian local time. No addresses, no fares, and no STIB/MIVB or TEC.
+Times are Belgian local time. No addresses, no fares, and no TEC.
 """
 
 READ_ONLY = ToolAnnotations(
@@ -77,8 +84,7 @@ READ_ONLY = ToolAnnotations(
 @dataclass(frozen=True, slots=True)
 class AppContext:
     irail: IRail
-    delijn: DeLijn | None
-    """``None`` without a usable key. The train tools don't need one."""
+    operators: Operators
 
 
 def build_irail(settings: Settings) -> IRail:
@@ -107,14 +113,8 @@ def _irail(ctx: Context[AppContext]) -> IRail:
     return ctx.request_context.lifespan_context.irail
 
 
-def _delijn(ctx: Context[AppContext]) -> DeLijn:
-    delijn = ctx.request_context.lifespan_context.delijn
-    if delijn is None:
-        raise ConfigError(
-            "The De Lijn tools need a free API key, and none is set. To add one, the user can "
-            f"{DELIJN_KEY_HELP} in the MCP server's environment, and then restart the MCP client."
-        )
-    return delijn
+def _operators(ctx: Context[AppContext]) -> Operators:
+    return ctx.request_context.lifespan_context.operators
 
 
 type StationArgument = Annotated[
@@ -129,9 +129,19 @@ type StopArgument = Annotated[
     Field(
         min_length=1,
         description=(
-            "Dutch name of a De Lijn stop, town first, e.g. Gent Korenmarkt. Or a stop_id, for "
-            "one platform or side of the street."
+            "Name of a stop. For De Lijn in Dutch with the town first, e.g. Gent Korenmarkt. For "
+            "STIB/MIVB in French or Dutch without the town, e.g. Bourse or Beurs. Or a stop_id, "
+            "for one platform or side of the street."
         ),
+    ),
+]
+type OperatorArgument = Annotated[
+    Operator | None,
+    Field(
+        description=(
+            "Only this operator. Leave it out unless the user or an earlier result makes clear "
+            "which one: if a name fits stops of both, the error lists them."
+        )
     ),
 ]
 type LanguageArgument = Annotated[
@@ -291,72 +301,88 @@ async def disruptions(
 
 async def find_stop(
     query: Annotated[
-        str, Field(min_length=1, description="All or part of a stop's Dutch name, or a stop_id.")
+        str, Field(min_length=1, description="All or part of a stop's name, or a stop_id.")
     ],
     ctx: Context[AppContext],
+    operator: OperatorArgument = None,
     limit: Annotated[int, Field(ge=1, le=50, description="Number of stops.")] = 5,
 ) -> StopMatches:
-    """Find De Lijn bus and tram stops in Flanders by name, with their platforms and coordinates.
+    """Find stops of De Lijn (Flanders) and STIB/MIVB (Brussels metro, trams and buses) by name.
 
-    Use it to look up a stop, or if another De Lijn tool can't tell which one is meant. The other
-    tools accept names themselves. For railway stations, use find_station.
+    Returns their platforms and coordinates. Use it to look up a stop, or if another stop tool
+    can't tell which one is meant. The other tools accept names themselves. For railway stations,
+    use find_station.
     """
     with reporting_errors():
-        found = await _delijn(ctx).find_stops(query)
-        stops = found.matches or tuple((stop, 0.0) for stop in found.similar)
-        if not stops:
+        searches, left_out = await _operators(ctx).search(query, operator)
+        # With equal scores, the operators take turns, so a short list isn't all De Lijn.
+        found = [(-score, i, m) for s in searches for i, (m, score) in enumerate(s.matches)]
+        similar_only = not found
+        if similar_only:
+            found = [(0.0, i, stop) for s in searches for i, stop in enumerate(s.similar)]
+        if not found:
+            names = " or ".join(s.operator for s in searches)
             raise NotFoundError(
-                f"No De Lijn stop matches {query!r}. Try the Dutch name, or a part of it."
+                f"No {names} stop matches {query!r}. Try another spelling, or a part of the name."
+                f"{explain(left_out)}"
             )
+        found.sort(key=lambda m: m[:2])
     return StopMatches(
         query=query,
-        total=len(stops),
-        complete=found.complete,
-        similar_only=not found.matches,
+        total=len(found),
+        complete=all(s.complete for s in searches),
+        similar_only=similar_only,
         stops=[
             StopMatch(
+                operator=stop.operator,
                 name=stop.name,
-                exact=score == EXACT,
+                exact=score == -EXACT,
                 latitude=stop.platforms[0].latitude,
                 longitude=stop.platforms[0].longitude,
                 platforms=[
                     StopPlatform(stop_id=p.number, platform=p.label) for p in stop.platforms
                 ],
             )
-            for stop, score in stops[:limit]
+            for score, _, stop in found[:limit]
         ],
+        left_out=left_out,
     )
 
 
 async def next_departures(
     stop: StopArgument,
     ctx: Context[AppContext],
+    operator: OperatorArgument = None,
     line: Annotated[
         str | None,
         Field(min_length=1, description="Only this line, as shown on the vehicle, e.g. T1 or 51a."),
     ] = None,
     limit: Annotated[int, Field(ge=1, le=50, description="Number of departures.")] = 10,
 ) -> StopBoard:
-    """Get the next De Lijn buses and trams at a stop: timetable and live time, and cancellations.
+    """Get the next buses, trams and metros at a stop of De Lijn or STIB/MIVB.
 
-    It covers all platforms and directions of the stop, for about the next two hours. For trains,
-    use next_trains. If live is empty, say that only the timetable time is known.
+    It covers all platforms and directions of the stop: for De Lijn about the next two hours, with
+    timetable time, live time and cancellations; for STIB/MIVB only the next two departures per
+    line at each platform, usually with only a live time. For trains, use next_trains. If live is
+    empty, say that only the timetable time is known. If delay_minutes is empty, the delay isn't
+    known: don't say that it's on time.
     """
     with reporting_errors():
-        delijn = _delijn(ctx)
-        return await delijn.board((await delijn.find_stops(stop)).resolve(), line, limit)
+        return await _operators(ctx).board(stop, operator, line, limit)
 
 
 async def stop_diversions(
-    stop: StopArgument, ctx: Context[AppContext], language: LanguageArgument = "en"
+    stop: StopArgument,
+    ctx: Context[AppContext],
+    operator: OperatorArgument = None,
+    language: LanguageArgument = "en",
 ) -> StopMessages:
-    """Get the current diversions, works and disruptions at one De Lijn bus or tram stop.
+    """Get the current diversions, works and disruptions at one stop of De Lijn or STIB/MIVB.
 
     For the railways, use disruptions.
     """
     with reporting_errors():
-        delijn = _delijn(ctx)
-        return await delijn.messages((await delijn.find_stops(stop)).resolve(), language)
+        return await _operators(ctx).messages(stop, operator, language)
 
 
 def _build_delijn(settings: Settings) -> DeLijn | None:
@@ -372,16 +398,15 @@ def _build_delijn(settings: Settings) -> DeLijn | None:
 def create_server(settings: Settings) -> MCPServer[AppContext]:
     """Build the server. Its HTTP clients are closed when it shuts down, so run it once."""
     irail = build_irail(settings)
-    delijn = _build_delijn(settings)
+    operators = Operators(_build_delijn(settings), build_stib(settings))
 
     @asynccontextmanager
     async def lifespan(_server: MCPServer[AppContext]) -> AsyncGenerator[AppContext]:
         try:
-            yield AppContext(irail=irail, delijn=delijn)
+            yield AppContext(irail=irail, operators=operators)
         finally:
             await irail.aclose()
-            if delijn is not None:
-                await delijn.aclose()
+            await operators.aclose()
 
     server = MCPServer(
         "trains-mcp",

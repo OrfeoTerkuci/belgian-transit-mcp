@@ -7,8 +7,9 @@ Belgian trains: stations, departures and arrivals, trips between two stations, o
 its stops, and disruptions. The data comes from the free [iRail](https://irail.be) API. You don't
 need a key.
 
-With a free key, it also covers the buses and trams of De Lijn in Flanders: stops, live departures
-and diversions. See [De Lijn API key](docs/delijn-key.md).
+It also covers stops, live departures and diversions of two other operators:
+- **STIB/MIVB**, the metro, trams and buses of Brussels. You don't need a key.
+- **De Lijn**, the buses and trams of Flanders, with a free [De Lijn API key](docs/delijn-key.md).
 
 - **Names in three languages.** "Bruxelles-Midi", "Brussel-Zuid" and "Brussels South" are the same
   station, and a small typo is fine. If a name fits several stations, the server lists them instead
@@ -18,8 +19,8 @@ and diversions. See [De Lijn API key](docs/delijn-key.md).
 - **Clear times.** Times are Belgian local time and always come with their offset, also around the
   switch to and from daylight saving time.
 
-It plans trips by train only, from station to station. For De Lijn it knows what leaves from a stop,
-not how to get somewhere. No addresses, no fares, and no STIB/MIVB or TEC.
+It plans trips by train only, from station to station. For De Lijn and STIB/MIVB it knows what leaves
+from a stop, not how to get somewhere. No addresses, no fares, and no TEC.
 
 ## Example questions
 
@@ -32,6 +33,7 @@ not how to get somewhere. No addresses, no fares, and no STIB/MIVB or TEC.
 | "Y a-t-il des travaux autour de Charleroi ?" | `disruptions(kind="planned", station="Charleroi", language="fr")` |
 | "Which stations does Antwerp have?" | `find_station(query="Antwerp", limit=20)` |
 | "When is the next tram 4 at the Korenmarkt in Ghent?" | `next_departures(stop="Gent Korenmarkt", line="T4")` |
+| "Quand passe le prochain tram 4 à la Bourse ?" | `next_departures(stop="Bourse", line="4")` |
 | "Is Rivierenhof Zuid in Deurne served at the moment?" | `stop_diversions(stop="Deurne Rivierenhof Zuid")` |
 
 These show how the tools are meant to be used. Whether Claude picks them this way hasn't been
@@ -46,8 +48,8 @@ and no virtual environment to manage, and installs Python 3.13 if necessary:
 uvx --from git+https://github.com/OrfeoTerkuci/trains-mcp trains-mcp check
 ```
 
-`check` sends a few live requests to iRail and prints one line per kind of data. It also tests the
-optional [De Lijn key](docs/delijn-key.md) if there is one. The exit code is 1 if a request fails.
+`check` sends a few live requests to iRail and STIB/MIVB, and prints a line for each result. It also
+tests the optional [De Lijn key](docs/delijn-key.md) if there is one. The exit code is 1 if a request fails.
 
 Without a command, the server talks MCP over stdin and stdout, so on its own it just waits for a
 client. Register it with your MCP client as shown below.
@@ -94,17 +96,21 @@ claude mcp add trains -- uvx --from git+https://github.com/OrfeoTerkuci/trains-m
 | `plan_trip` | `origin`, `destination`, `depart_at` or `arrive_by`, `limit` (1–10, default 5), `language` | Trips with their duration, number of changes, alerts, and every leg: train, times, platforms, delay, and the time left to change. |
 | `follow_train` | `train`, `date`, `language` | One train: whether it's running, the last stop it reached, the next one, and all its stops with scheduled and expected times, delay, cancellation, platform and platform change. |
 | `disruptions` | `kind` (`all`, `disturbance` or `planned`), `station`, `language` | Current problems and planned works, with links. |
-| `find_stop` | `query`, `limit` (1–50, default 5) | De Lijn stops, best match first: name, coordinates, and the platforms or directions that belong to it. |
-| `next_departures` | `stop`, `line`, `limit` (1–50, default 10) | The next buses and trams: line, destination, platform, timetable time, live time, delay and cancellation. |
-| `stop_diversions` | `stop`, `language` | Works, diversions and disruptions at a De Lijn stop: text, period, lines and platforms. |
+| `find_stop` | `query`, `operator`, `limit` (1–50, default 5) | Stops of De Lijn and STIB/MIVB, best match first: name, coordinates, and the platforms or directions that belong to it. |
+| `next_departures` | `stop`, `operator`, `line`, `limit` (1–50, default 10) | The next buses, trams and metros: line, destination and platform, with the timetable time, live time, delay and cancellation as far as the operator gives them. |
+| `stop_diversions` | `stop`, `operator`, `language` | Works, diversions and disruptions at a stop: text, lines and platforms, and for De Lijn the period. |
 
-The last three need a [De Lijn key](docs/delijn-key.md). Without one they return an error that says
-how to add it, and the train tools work as usual.
+The last three cover De Lijn and STIB/MIVB, and every result says which operator it is from. De Lijn
+needs a [key](docs/delijn-key.md). Without one, or if one operator can't be reached, you still get
+the other's answer, and `left_out` says what is missing and why.
 
 - **Stations** are a name or an id from `find_station`.
-- **Stops** are a Dutch name with the town first, such as `Gent Korenmarkt`, or the number on the sign
-  at the stop. A part of a name works if it fits one stop.
-- **`line`** is what the vehicle shows, such as `T1` or `51a`.
+- **Stops** of De Lijn are a Dutch name with the town first, such as `Gent Korenmarkt`, or the number
+  on the sign at the stop. Those of STIB/MIVB are a French or Dutch name without the town, such as
+  `Bourse` or `Beurs`, or a `stop_id` from `find_stop`. A part of a name works if it fits one stop.
+- **`operator`** is `De Lijn` or `STIB/MIVB`. Without it, both are searched. If a name fits stops of
+  both, such as `Meir`, the error lists them.
+- **`line`** is what the vehicle shows, such as `T1`, `51a` or `4`.
 - **Times** need a date and a time, such as `2026-12-28T09:00`. Without an offset, that is Belgian
   time. Without a time, the tools start from now.
 - **Trains** are a type and number as the other tools return them, such as `IC 2607`, or just the
@@ -141,14 +147,31 @@ For De Lijn:
 - Departures go about two hours ahead. You can't ask for a later time.
 - Stop names are Dutch only. A French or English name finds nothing.
 
+For STIB/MIVB:
+- It gives a live time, but no timetable time and no delay. `scheduled` and `delay_minutes` are then
+  empty, which doesn't mean that the vehicle is on time. How accurate the live times are hasn't been
+  measured.
+- Some times are only from the timetable: 2% of them on 29 December 2026 around 17:15. Those are in
+  `scheduled`, and `live` is empty.
+- It only gives the next two departures of each line at each platform. You can't ask for a later time.
+- It doesn't say if a departure is cancelled. `notice` has its remarks, such as "Do not embark" or
+  "Blocked vehicle". Lines that it shows as diverted at the stop are in `diverted_lines`.
+- Its messages have no separate period or kind. The dates are in the text, which is in English, French
+  or Dutch.
+- Stop names are as STIB/MIVB writes them, sometimes abbreviated, such as "CIM. DE BRUXELLES". A stop
+  that is out of service can be missing from its list.
+- Without a key, the portal allows 100 requests a day and 10 a minute. The server fetches the whole
+  network at once and keeps it for 30 seconds, so only the number of moments you ask at counts, not
+  the number of stops. Past the limit, the tools say so.
+
 ## Configuration
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `IRAIL_RATE_PER_SEC` | `2` | Requests per second to iRail, at most 3. |
-| `TRAINS_MCP_LIVE_TTL` | `30` | Seconds to cache departures, arrivals, trips and followed trains, also for De Lijn. |
-| `TRAINS_MCP_DISRUPTIONS_TTL` | `300` | Seconds to cache disruptions and De Lijn's messages. |
-| `TRAINS_MCP_STATIONS_TTL` | `86400` | Seconds to cache the station list, and De Lijn's stops and line numbers. |
+| `TRAINS_MCP_LIVE_TTL` | `30` | Seconds to cache departures, arrivals, trips and followed trains, also for De Lijn and STIB/MIVB. For STIB/MIVB at least 30. |
+| `TRAINS_MCP_DISRUPTIONS_TTL` | `300` | Seconds to cache disruptions, and the messages of De Lijn and STIB/MIVB. For STIB/MIVB at least 30. |
+| `TRAINS_MCP_STATIONS_TTL` | `86400` | Seconds to cache the station list, De Lijn's stops and line numbers, and STIB/MIVB's stops. |
 | `DELIJN_API_KEY` | | Optional key for De Lijn. A [stored key](docs/delijn-key.md) wins over it. |
 | `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING` or `ERROR`. |
 
@@ -184,7 +207,9 @@ uv run python scripts/record_fixtures.py
 ```
 
 The ones in `tests/fixtures/delijn/` are from 29 December 2026, with the links left out.
-`scripts/record_delijn_fixtures.py` records them again, and needs a De Lijn key.
+`scripts/record_delijn_fixtures.py` records them again, and needs a De Lijn key. The ones in
+`tests/fixtures/stib/` are from the same day, for a few stops, and `scripts/record_stib_fixtures.py`
+records them without a key.
 
 CI (GitHub Actions) is set up to run the same checks on Ubuntu and Windows with Python 3.13, and on
 Ubuntu with Python 3.14.
@@ -209,6 +234,15 @@ The code is under the MIT licence. See [LICENSE](LICENSE).
 
 The data comes from the [iRail API](https://docs.irail.be), run by volunteers, and originates from
 SNCB/NMBS. The [iRail station list](https://github.com/iRail/stations) is in the public domain
-(CC0). Bus and tram data comes from [De Lijn's open data](https://data.delijn.be). This project is
-not affiliated with iRail, SNCB/NMBS or De Lijn. iRail allows 3 requests per second
-per IP address; please keep to that if you change the code.
+(CC0). iRail allows 3 requests per second per IP address; please keep to that if you change the code.
+
+De Lijn's data comes from [its open data](https://data.delijn.be).
+
+STIB/MIVB's data comes from the [Belgian Mobility open data portal](https://data.belgianmobility.io),
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the portal's
+[terms](https://data.belgianmobility.io/en/terms.html):
+- Source: STIB/MIVB – Open Data – the date in `as_of`, when the server requested it.
+- The recorded responses in `tests/fixtures/stib/`: Source: STIB/MIVB – Open Data – 29 December 2026.
+  They are reduced to a few stops.
+
+This project is not affiliated with iRail, SNCB/NMBS, De Lijn, STIB/MIVB or Belgian Mobility.

@@ -21,8 +21,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="trains-mcp",
-        description="MCP server for Belgian trains, on top of the iRail API. "
-        "Without a command, it starts the server over stdio.",
+        description="MCP server for Belgian trains, and the buses, trams and metro of De Lijn and "
+        "STIB/MIVB. Without a command, it starts the server over stdio.",
     )
     parser.add_argument("--version", action="version", version=f"trains-mcp {__version__}")
     commands = parser.add_subparsers(dest="command", title="commands")
@@ -35,6 +35,7 @@ def _parser() -> argparse.ArgumentParser:
     )
     action.add_argument("--reset", action="store_true", help="remove the stored key")
     commands.add_parser(
-        "check", help="test every kind of iRail data, and the De Lijn key, with live requests"
+        "check",
+        help="test every kind of iRail and STIB/MIVB data, and the De Lijn key, with live requests",
     )
     return parser

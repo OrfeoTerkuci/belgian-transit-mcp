@@ -186,7 +186,7 @@ class TestUpstreamClient:
         assert ours
         assert all("home-station" not in str(vars(r)) for r in ours)
 
-    @pytest.mark.parametrize("failure", [None, httpx.ConnectError("no route to home/stop")])
+    @pytest.mark.parametrize("failure", [None, httpx.ConnectError("no route to my-stop/side")])
     async def test_path_values_are_sent_but_not_logged(
         self,
         respx_mock: respx.MockRouter,
@@ -199,9 +199,9 @@ class TestUpstreamClient:
         )
         with caplog.at_level("DEBUG"), suppress(UpstreamUnavailableError):
             await make_client(clock).get(
-                "https://api.example.com/stops/{name}", path_values={"name": "home/stop é"}
+                "https://api.example.com/stops/{name}", path_values={"name": "my-stop/side é"}
             )
-        assert route.calls.last.request.url.raw_path == b"/stops/home%2Fstop%20%C3%A9"
+        assert route.calls.last.request.url.raw_path == b"/stops/my-stop%2Fside%20%C3%A9"
         ours = [vars(r) for r in caplog.records if r.name.startswith("trains_mcp")]
         assert any(r.get("path") == "https://api.example.com/stops/{name}" for r in ours)
-        assert all("home" not in str(r) for r in ours)
+        assert all("my-stop" not in str(r) for r in ours)

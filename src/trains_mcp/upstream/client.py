@@ -35,6 +35,8 @@ class UpstreamClient:
         *,
         base_url: str = "",
         default_params: QueryParams | None = None,
+        headers: Mapping[str, str] | None = None,
+        follow_redirects: bool = True,
         policy: RetryPolicy | None = None,
         limiter: RateLimiter | None = None,
         timeout: httpx.Timeout = HTTP_TIMEOUT,
@@ -50,9 +52,9 @@ class UpstreamClient:
         self._client = httpx.AsyncClient(
             base_url=base_url,
             params=dict(default_params or {}),
-            headers={"User-Agent": USER_AGENT},
+            headers={"User-Agent": USER_AGENT, **(headers or {})},
             timeout=timeout,
-            follow_redirects=True,
+            follow_redirects=follow_redirects,
             transport=transport,
         )
 

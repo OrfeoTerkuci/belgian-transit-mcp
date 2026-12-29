@@ -2,12 +2,15 @@ import json
 import logging
 from collections.abc import Iterator
 from pathlib import Path
-from typing import Any
+from typing import Any, override
 
+import keyring
 import pytest
 import respx
+from keyring.backend import KeyringBackend
+from keyring.errors import PasswordDeleteError
 
-from trains_mcp.config import IRAIL_BASE_URL
+from trains_mcp.config import DELIJN_SEARCH_URL, IRAIL_BASE_URL
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -22,6 +25,46 @@ def respx_mock() -> Iterator[respx.MockRouter]:
     """Mock all httpx traffic. Any request without a matching route fails the test."""
     with respx.mock(assert_all_called=False, assert_all_mocked=True) as router:
         yield router
+
+
+class FakeKeyring(KeyringBackend):
+    """An in-memory credential store. Set ``error`` to make every operation fail."""
+
+    priority = 5
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.passwords: dict[tuple[str, str], str] = {}
+        self.error: Exception | None = None
+
+    def _check(self) -> None:
+        if self.error is not None:
+            raise self.error
+
+    @override
+    def get_password(self, service: str, username: str) -> str | None:
+        self._check()
+        return self.passwords.get((service, username))
+
+    @override
+    def set_password(self, service: str, username: str, password: str) -> None:
+        self._check()
+        self.passwords[service, username] = password
+
+    @override
+    def delete_password(self, service: str, username: str) -> None:
+        self._check()
+        if (service, username) not in self.passwords:
+            raise PasswordDeleteError(service)
+        del self.passwords[service, username]
+
+
+@pytest.fixture(autouse=True)
+def fake_keyring(monkeypatch: pytest.MonkeyPatch) -> FakeKeyring:
+    """Replaces the real credential store in every test."""
+    store = FakeKeyring()
+    monkeypatch.setattr(keyring, "get_keyring", lambda: store)
+    return store
 
 
 @pytest.fixture
@@ -69,3 +112,9 @@ def mock_stations(router: respx.MockRouter) -> list[respx.Route]:
 
 def mock_irail(router: respx.MockRouter, path: str, fixture: str, status: int = 200) -> respx.Route:
     return router.get(f"{IRAIL_BASE_URL}{path}").respond(status, json=read_fixture(fixture))
+
+
+def mock_delijn(router: respx.MockRouter) -> respx.Route:
+    return router.get(f"{DELIJN_SEARCH_URL}/zoek/haltes/Groenplaats").respond(
+        200, json={"aantalHits": 12, "haltes": []}
+    )

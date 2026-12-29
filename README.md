@@ -40,8 +40,8 @@ and no virtual environment to manage, and installs Python 3.13 if necessary:
 uvx --from git+https://github.com/OrfeoTerkuci/trains-mcp trains-mcp check
 ```
 
-`check` sends a few live requests to iRail and prints one line per kind of data. The exit code is 1
-if one of them fails.
+`check` sends a few live requests to iRail and prints one line per kind of data. It also tests the
+optional [De Lijn key](docs/delijn-key.md) if there is one. The exit code is 1 if a request fails.
 
 Without a command, the server talks MCP over stdin and stdout, so on its own it just waits for a
 client. Register it with your MCP client as shown below.
@@ -126,6 +126,7 @@ All tools are read-only and return structured output.
 | `TRAINS_MCP_LIVE_TTL` | `30` | Seconds to cache departures, arrivals, trips and followed trains. |
 | `TRAINS_MCP_DISRUPTIONS_TTL` | `300` | Seconds to cache disruptions. |
 | `TRAINS_MCP_STATIONS_TTL` | `86400` | Seconds to cache the station list. |
+| `DELIJN_API_KEY` | | Optional key for De Lijn. A [stored key](docs/delijn-key.md) wins over it. |
 | `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING` or `ERROR`. |
 
 The server checks these at startup. An invalid value stops it with a message naming the variable.
@@ -133,7 +134,7 @@ The server checks these at startup. An invalid value stops it with a message nam
 ## Design notes
 
 [Design notes](docs/design-notes.md) covers station matching, times, validation, retries, rate
-limiting, caching, errors and logging.
+limiting, caching, the De Lijn key, errors and logging.
 
 ## Development
 
@@ -165,6 +166,8 @@ Ubuntu with Python 3.14.
 ## Roadmap
 
 These are not in the first version:
+- De Lijn buses and trams. `trains-mcp setup` can already store a [De Lijn key](docs/delijn-key.md),
+  but no tool uses it yet.
 - A door-to-door commute tool: from an address to the nearest station, with walking or bus time.
 - The composition of a train: carriages, toilets, space for bikes.
 - An eval that measures whether Claude uses the tools well.

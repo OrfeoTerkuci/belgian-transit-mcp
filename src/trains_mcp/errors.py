@@ -1,6 +1,6 @@
 """Errors a tool can report back to the model.
 
-The iRail adapter raises one of these instead of leaking httpx or parser exceptions.
+The iRail and De Lijn adapters raise one of these instead of leaking httpx or parser exceptions.
 The server turns them into MCP tool errors, so the message should tell the model
 what went wrong and, where possible, what to do about it.
 """
@@ -11,7 +11,11 @@ class TrainsError(Exception):
 
 
 class ConfigError(TrainsError):
-    """The environment holds an invalid setting."""
+    """A setting is invalid, or De Lijn rejected the API key."""
+
+
+class CredentialStoreError(TrainsError):
+    """The operating system's credential store is missing or failing."""
 
 
 class InvalidInputError(TrainsError):

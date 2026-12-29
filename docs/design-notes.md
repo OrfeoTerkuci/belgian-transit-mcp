@@ -77,6 +77,12 @@ upstream call. iRail sends no cache lifetime, so these are choices:
 - 5 minutes for disruptions, a day for stations.
 - Failed loads are not cached. `as_of` in every live result says when iRail produced the data.
 
+**De Lijn key.** The credential store is read first and `DELIJN_API_KEY` second, so a new key from
+`setup` takes effect even if an old one is still in a client's config. Only `setup` and `check` read
+the key so far. It is sent in a header, never in a URL, and it is never logged or put in an error
+message. The De Lijn client doesn't follow redirects, because httpx would send the header along to
+another host.
+
 **Errors.** Expected failures raise a `TrainsError` subclass. The server turns these into MCP tool
 errors with a message that says what to do next. Anything else is a bug and stays visible as one.
 

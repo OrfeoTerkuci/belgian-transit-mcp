@@ -2,8 +2,8 @@ import asyncio
 
 import pytest
 
+from belgian_transit_mcp.upstream.ratelimit import RateLimiter
 from tests.conftest import FakeClock
-from trains_mcp.upstream.ratelimit import RateLimiter
 
 pytestmark = pytest.mark.anyio
 

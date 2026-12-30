@@ -2,8 +2,8 @@ import asyncio
 
 import pytest
 
+from belgian_transit_mcp.upstream.cache import LoadingCache
 from tests.conftest import FakeClock
-from trains_mcp.upstream.cache import LoadingCache
 
 pytestmark = pytest.mark.anyio
 

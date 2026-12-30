@@ -10,7 +10,7 @@ import httpx
 from cachetools import TTLCache
 from pydantic import BaseModel, Field, SecretStr, ValidationError
 
-from trains_mcp.config import (
+from belgian_transit_mcp.config import (
     BRUSSELS,
     DELIJN_CORE_URL,
     DELIJN_KEY_HEADER,
@@ -18,21 +18,21 @@ from trains_mcp.config import (
     DELIJN_SEARCH_URL,
     Settings,
 )
-from trains_mcp.delijn_stops import DeLijnPlatform, find_stops
-from trains_mcp.errors import ConfigError, NotFoundError, UpstreamError
-from trains_mcp.models import Language
-from trains_mcp.names import normalise_line
-from trains_mcp.stop_models import (
+from belgian_transit_mcp.delijn_stops import DeLijnPlatform, find_stops
+from belgian_transit_mcp.errors import ConfigError, NotFoundError, UpstreamError
+from belgian_transit_mcp.models import Language
+from belgian_transit_mcp.names import normalise_line
+from belgian_transit_mcp.stop_models import (
     StopBoard,
     StopDeparture,
     StopMessage,
     StopMessageKind,
     StopMessages,
 )
-from trains_mcp.stops import JUST_LEFT, Stop, StopSearch
-from trains_mcp.upstream.cache import LoadingCache
-from trains_mcp.upstream.client import UpstreamClient
-from trains_mcp.upstream.ratelimit import RateLimiter
+from belgian_transit_mcp.stops import JUST_LEFT, Stop, StopSearch
+from belgian_transit_mcp.upstream.cache import LoadingCache
+from belgian_transit_mcp.upstream.client import UpstreamClient
+from belgian_transit_mcp.upstream.ratelimit import RateLimiter
 
 logger = logging.getLogger(__name__)
 

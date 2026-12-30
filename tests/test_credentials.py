@@ -5,10 +5,16 @@ import pytest
 from keyring.backends import fail, null
 from pydantic import SecretStr
 
+from belgian_transit_mcp.config import Settings
+from belgian_transit_mcp.credentials import (
+    delete_key,
+    ensure_store,
+    read_key,
+    save_key,
+    with_stored_key,
+)
+from belgian_transit_mcp.errors import CredentialStoreError
 from tests.conftest import FakeKeyring
-from trains_mcp.config import Settings
-from trains_mcp.credentials import delete_key, ensure_store, read_key, save_key, with_stored_key
-from trains_mcp.errors import CredentialStoreError
 
 KEY = SecretStr("stored-key")
 

@@ -1,6 +1,6 @@
 # Design notes
 
-How the server is built, and why. Paths are relative to `src/trains_mcp/`.
+How the server is built, and why. Paths are relative to `src/belgian_transit_mcp/`.
 
 **Layers.** `server.py` holds the tools. They turn arguments into a station and a time, and ask
 `irail.py`, which knows the API. De Lijn and STIB/MIVB have their own adapters, `delijn.py` and
@@ -151,7 +151,7 @@ or failing store doesn't stop the server, since the train tools don't need the k
 message. The De Lijn client doesn't follow redirects, because httpx would send the header along to
 another host.
 
-**Errors.** Expected failures raise a `TrainsError` subclass. The server turns these into MCP tool
+**Errors.** Expected failures raise a `TransitError` subclass. The server turns these into MCP tool
 errors with a message that says what to do next. Anything else is a bug and stays visible as one.
 
 **Logging.** One JSON object per line, on stderr, because stdout carries the MCP protocol. The logs

@@ -7,16 +7,16 @@ import pytest
 import respx
 from pydantic import SecretStr
 
-from tests.conftest import FakeKeyring, mock_delijn, mock_irail, mock_stations, mock_stib
-from trains_mcp import cli, server
-from trains_mcp.config import (
+from belgian_transit_mcp import cli, server
+from belgian_transit_mcp.config import (
     DELIJN_KEY_HEADER,
     DELIJN_KEY_URL,
     DELIJN_SEARCH_URL,
     IRAIL_BASE_URL,
     STIB_BASE_URL,
 )
-from trains_mcp.credentials import read_key, save_key
+from belgian_transit_mcp.credentials import read_key, save_key
+from tests.conftest import FakeKeyring, mock_delijn, mock_irail, mock_stations, mock_stib
 
 pytestmark = pytest.mark.usefixtures("restore_logging")
 
@@ -60,7 +60,7 @@ def test_no_arguments_starts_the_server(
 ) -> None:
     calls: list[str] = []
     monkeypatch.setattr(server, "main", lambda: calls.append("started"))
-    monkeypatch.setattr(sys, "argv", ["trains-mcp"])
+    monkeypatch.setattr(sys, "argv", ["belgian-transit-mcp"])
     assert cli.main() == 0
     assert calls == ["started"]
     assert capsys.readouterr().out == ""
@@ -312,8 +312,8 @@ class TestCheck:
             "[ ok ] stations: 715 stations",
             "[ ok ] train: EC 9250 with 10 stops",
             "[ ok ] trips: 6 trips from Gent-Sint-Pieters to Brussel-Centraal/Bruxelles-Central",
-            "[skip] De Lijn: not configured. To set a key, run `trains-mcp setup` in a terminal, "
-            "or set DELIJN_API_KEY.",
+            "[skip] De Lijn: not configured. To set a key, run `belgian-transit-mcp setup` in a "
+            "terminal, or set DELIJN_API_KEY.",
         ]
 
     def test_stored_de_lijn_key(

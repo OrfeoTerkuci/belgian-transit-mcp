@@ -3,8 +3,8 @@ from datetime import UTC, datetime
 import pytest
 from pydantic import TypeAdapter, ValidationError
 
-from trains_mcp.errors import InvalidInputError
-from trains_mcp.times import When, from_unix, to_brussels
+from belgian_transit_mcp.errors import InvalidInputError
+from belgian_transit_mcp.times import When, from_unix, to_brussels
 
 WHEN = TypeAdapter(When)
 

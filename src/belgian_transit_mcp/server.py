@@ -13,20 +13,20 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
-from trains_mcp import __version__
-from trains_mcp.config import IRAIL_BASE_URL, Settings
-from trains_mcp.credentials import with_stored_key
-from trains_mcp.delijn import DeLijn, build_delijn
-from trains_mcp.errors import (
+from belgian_transit_mcp import __version__
+from belgian_transit_mcp.config import IRAIL_BASE_URL, Settings
+from belgian_transit_mcp.credentials import with_stored_key
+from belgian_transit_mcp.delijn import DeLijn, build_delijn
+from belgian_transit_mcp.errors import (
     ConfigError,
     CredentialStoreError,
     InvalidInputError,
     NotFoundError,
-    TrainsError,
+    TransitError,
 )
-from trains_mcp.irail import IRail, about_station
-from trains_mcp.log import configure_logging
-from trains_mcp.models import (
+from belgian_transit_mcp.irail import IRail, about_station
+from belgian_transit_mcp.log import configure_logging
+from belgian_transit_mcp.models import (
     Board,
     Direction,
     DisruptionKind,
@@ -37,20 +37,20 @@ from trains_mcp.models import (
     TrainRun,
     TripPlan,
 )
-from trains_mcp.names import EXACT
-from trains_mcp.operators import Operators, explain
-from trains_mcp.stib import build_stib
-from trains_mcp.stop_models import (
+from belgian_transit_mcp.names import EXACT
+from belgian_transit_mcp.operators import Operators, explain
+from belgian_transit_mcp.stib import build_stib
+from belgian_transit_mcp.stop_models import (
     StopBoard,
     StopMatch,
     StopMatches,
     StopMessages,
     StopPlatform,
 )
-from trains_mcp.stops import Operator
-from trains_mcp.times import Day, When, to_brussels
-from trains_mcp.upstream.client import UpstreamClient
-from trains_mcp.upstream.ratelimit import RateLimiter
+from belgian_transit_mcp.stops import Operator
+from belgian_transit_mcp.times import Day, When, to_brussels
+from belgian_transit_mcp.upstream.client import UpstreamClient
+from belgian_transit_mcp.upstream.ratelimit import RateLimiter
 
 logger = logging.getLogger(__name__)
 
@@ -104,7 +104,7 @@ def reporting_errors() -> Generator[None]:
     """Turn expected failures into MCP tool errors the model can read and act on."""
     try:
         yield
-    except TrainsError as exc:
+    except TransitError as exc:
         logger.info("tool error", extra={"error": type(exc).__name__})
         raise ToolError(str(exc)) from exc
 
@@ -409,7 +409,7 @@ def create_server(settings: Settings) -> MCPServer[AppContext]:
             await operators.aclose()
 
     server = MCPServer(
-        "trains-mcp",
+        "belgian-transit-mcp",
         version=__version__,
         instructions=INSTRUCTIONS,
         lifespan=lifespan,
@@ -442,5 +442,5 @@ def main() -> None:
         settings = with_stored_key(settings)
     except CredentialStoreError as exc:
         logger.info("cannot read a stored De Lijn key", extra={"detail": str(exc)})
-    logger.info("starting trains-mcp", extra={"version": __version__})
+    logger.info("starting belgian-transit-mcp", extra={"version": __version__})
     create_server(settings).run()

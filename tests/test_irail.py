@@ -6,18 +6,18 @@ import httpx
 import pytest
 import respx
 
-from tests.conftest import FakeClock, mock_irail, mock_stations, read_fixture
-from trains_mcp.config import BRUSSELS, IRAIL_BASE_URL
-from trains_mcp.errors import (
+from belgian_transit_mcp.config import BRUSSELS, IRAIL_BASE_URL
+from belgian_transit_mcp.errors import (
     InvalidInputError,
     NotFoundError,
     UpstreamError,
     UpstreamUnavailableError,
 )
-from trains_mcp.irail import IRail
-from trains_mcp.models import Station, StationNames
-from trains_mcp.times import today
-from trains_mcp.upstream.client import UpstreamClient
+from belgian_transit_mcp.irail import IRail
+from belgian_transit_mcp.models import Station, StationNames
+from belgian_transit_mcp.times import today
+from belgian_transit_mcp.upstream.client import UpstreamClient
+from tests.conftest import FakeClock, mock_irail, mock_stations, read_fixture
 
 pytestmark = pytest.mark.anyio
 

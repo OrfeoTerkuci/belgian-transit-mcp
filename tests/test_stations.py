@@ -1,10 +1,10 @@
 import pytest
 
+from belgian_transit_mcp.errors import InvalidInputError, NotFoundError
+from belgian_transit_mcp.models import Station, StationNames
+from belgian_transit_mcp.names import normalise
+from belgian_transit_mcp.stations import StationIndex
 from tests.conftest import read_fixture
-from trains_mcp.errors import InvalidInputError, NotFoundError
-from trains_mcp.models import Station, StationNames
-from trains_mcp.names import normalise
-from trains_mcp.stations import StationIndex
 
 
 @pytest.fixture(scope="module")

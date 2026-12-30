@@ -1,6 +1,6 @@
-# trains-mcp
+# belgian-transit-mcp
 
-[![CI](https://github.com/OrfeoTerkuci/trains-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/OrfeoTerkuci/trains-mcp/actions/workflows/ci.yml)
+[![CI](https://github.com/OrfeoTerkuci/belgian-transit-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/OrfeoTerkuci/belgian-transit-mcp/actions/workflows/ci.yml)
 
 An [MCP](https://modelcontextprotocol.io) server that gives an AI assistant live information about
 Belgian trains: stations, departures and arrivals, trips between two stations, one train with all
@@ -45,7 +45,7 @@ You need [uv](https://docs.astral.sh/uv/). uvx downloads the server and runs it,
 and no virtual environment to manage, and installs Python 3.13 if necessary:
 
 ```powershell
-uvx --from git+https://github.com/OrfeoTerkuci/trains-mcp trains-mcp check
+uvx --from git+https://github.com/OrfeoTerkuci/belgian-transit-mcp belgian-transit-mcp check
 ```
 
 `check` sends a few live requests to iRail and STIB/MIVB, and prints a line for each result. It also
@@ -61,14 +61,15 @@ client. Register it with your MCP client as shown below.
 1. Open `claude_desktop_config.json` through **Settings → Developer → Edit Config**. On Windows it
    is `%APPDATA%\Claude\claude_desktop_config.json`. The Microsoft Store version keeps it under
    `%LOCALAPPDATA%\Packages\Claude_<id>\LocalCache\Roaming\Claude\`.
-2. Add `trains` under `mcpServers`, next to any servers that are already there. For example:
+2. Add `belgian-transit` under `mcpServers`, next to any servers that are already there. For
+   example:
 
    ```json
    {
      "mcpServers": {
-       "trains": {
+       "belgian-transit": {
          "command": "uvx",
-         "args": ["--from", "git+https://github.com/OrfeoTerkuci/trains-mcp", "trains-mcp"]
+         "args": ["--from", "git+https://github.com/OrfeoTerkuci/belgian-transit-mcp", "belgian-transit-mcp"]
        }
      }
    }
@@ -84,7 +85,7 @@ the full path as `command`; `where.exe uvx` prints it. The server's log is under
 ### Claude Code
 
 ```powershell
-claude mcp add trains -- uvx --from git+https://github.com/OrfeoTerkuci/trains-mcp trains-mcp
+claude mcp add belgian-transit -- uvx --from git+https://github.com/OrfeoTerkuci/belgian-transit-mcp belgian-transit-mcp
 ```
 
 ## Tools
@@ -169,9 +170,9 @@ For STIB/MIVB:
 | Variable | Default | Meaning |
 |---|---|---|
 | `IRAIL_RATE_PER_SEC` | `2` | Requests per second to iRail, at most 3. |
-| `TRAINS_MCP_LIVE_TTL` | `30` | Seconds to cache departures, arrivals, trips and followed trains, also for De Lijn and STIB/MIVB. For STIB/MIVB at least 30. |
-| `TRAINS_MCP_DISRUPTIONS_TTL` | `300` | Seconds to cache disruptions, and the messages of De Lijn and STIB/MIVB. For STIB/MIVB at least 30. |
-| `TRAINS_MCP_STATIONS_TTL` | `86400` | Seconds to cache the station list, De Lijn's stops and line numbers, and STIB/MIVB's stops. |
+| `BELGIAN_TRANSIT_MCP_LIVE_TTL` | `30` | Seconds to cache departures, arrivals, trips and followed trains, also for De Lijn and STIB/MIVB. For STIB/MIVB at least 30. |
+| `BELGIAN_TRANSIT_MCP_DISRUPTIONS_TTL` | `300` | Seconds to cache disruptions, and the messages of De Lijn and STIB/MIVB. For STIB/MIVB at least 30. |
+| `BELGIAN_TRANSIT_MCP_STATIONS_TTL` | `86400` | Seconds to cache the station list, De Lijn's stops and line numbers, and STIB/MIVB's stops. |
 | `DELIJN_API_KEY` | | Optional key for De Lijn. A [stored key](docs/delijn-key.md) wins over it. |
 | `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING` or `ERROR`. |
 
@@ -195,7 +196,7 @@ uv run ty check --error-on-warning
 ```
 
 To try your own copy in an MCP client, use `uv` as `command`, with
-`["--directory", "C:\\path\\to\\trains-mcp", "run", "trains-mcp"]` as `args`.
+`["--directory", "C:\\path\\to\\belgian-transit-mcp", "run", "belgian-transit-mcp"]` as `args`.
 
 The tests never call the network. respx mocks every HTTP request, and any request without a mock
 fails the test. The fixtures in `tests/fixtures/` are real iRail responses from 24 December 2026,
@@ -220,7 +221,7 @@ These are not in the first version:
 - A door-to-door commute tool: from an address to the nearest station, with walking or bus time.
 - The composition of a train: carriages, toilets, space for bikes.
 - An eval that measures whether Claude uses the tools well.
-- Publishing to PyPI, so a plain `uvx trains-mcp` works.
+- Publishing to PyPI, so a plain `uvx belgian-transit-mcp` works.
 
 ## Contributing
 

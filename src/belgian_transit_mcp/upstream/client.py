@@ -9,10 +9,10 @@ from urllib.parse import quote
 
 import httpx
 
-from trains_mcp.config import HTTP_TIMEOUT, USER_AGENT
-from trains_mcp.errors import RateLimitedError, UpstreamError, UpstreamUnavailableError
-from trains_mcp.upstream.ratelimit import RateLimiter
-from trains_mcp.upstream.retry import RetryPolicy, parse_retry_after
+from belgian_transit_mcp.config import HTTP_TIMEOUT, USER_AGENT
+from belgian_transit_mcp.errors import RateLimitedError, UpstreamError, UpstreamUnavailableError
+from belgian_transit_mcp.upstream.ratelimit import RateLimiter
+from belgian_transit_mcp.upstream.retry import RetryPolicy, parse_retry_after
 
 logger = logging.getLogger(__name__)
 

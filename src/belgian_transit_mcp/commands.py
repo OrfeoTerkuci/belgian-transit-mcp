@@ -12,14 +12,25 @@ from collections.abc import Awaitable
 
 from pydantic import SecretStr
 
-from trains_mcp import server
-from trains_mcp.config import DELIJN_KEY_HELP, DELIJN_KEY_URL, Settings
-from trains_mcp.credentials import delete_key, ensure_store, read_key, save_key, with_stored_key
-from trains_mcp.delijn import build_delijn
-from trains_mcp.errors import ConfigError, CredentialStoreError, NotFoundError, TrainsError
-from trains_mcp.irail import IRail
-from trains_mcp.log import configure_logging
-from trains_mcp.stib import build_stib
+from belgian_transit_mcp import server
+from belgian_transit_mcp.config import DELIJN_KEY_HELP, DELIJN_KEY_URL, Settings
+from belgian_transit_mcp.credentials import (
+    delete_key,
+    ensure_store,
+    read_key,
+    save_key,
+    with_stored_key,
+)
+from belgian_transit_mcp.delijn import build_delijn
+from belgian_transit_mcp.errors import (
+    ConfigError,
+    CredentialStoreError,
+    NotFoundError,
+    TransitError,
+)
+from belgian_transit_mcp.irail import IRail
+from belgian_transit_mcp.log import configure_logging
+from belgian_transit_mcp.stib import build_stib
 
 CHECK_ORIGIN = "BE.NMBS.008892007"  # Gent-Sint-Pieters
 CHECK_DESTINATION = "BE.NMBS.008813003"  # Brussel-Centraal
@@ -42,7 +53,7 @@ def run(args: argparse.Namespace) -> int:
         if args.show:
             return show(settings)
         return setup(settings)
-    except TrainsError as exc:
+    except TransitError as exc:
         return _fail(str(exc))
     except (KeyboardInterrupt, EOFError):
         return _fail("\nCancelled.")
@@ -57,7 +68,9 @@ def setup(settings: Settings) -> int:
     # Without a terminal, getpass would wait forever on Windows and echo the key elsewhere.
     # stdin alone doesn't tell: Windows also reports the null device as a terminal.
     if not (sys.stdin.isatty() and sys.stdout.isatty()):
-        return _fail("Run `trains-mcp setup` in an interactive terminal, so it can hide the key.")
+        return _fail(
+            "Run `belgian-transit-mcp setup` in an interactive terminal, so it can hide the key."
+        )
 
     print(f"Get a free De Lijn key at {DELIJN_KEY_URL} (product Open Data Free).")
     print("Paste it below. It stays hidden, and is only saved if a test request works.")
@@ -69,7 +82,7 @@ def setup(settings: Settings) -> int:
         asyncio.run(_count_stops(key, settings))
     except ConfigError as exc:
         return _fail(f"{exc} Nothing was saved.")
-    except TrainsError as exc:
+    except TransitError as exc:
         return _fail(f"Could not test the key: {exc} Nothing was saved.")
 
     try:
@@ -145,7 +158,7 @@ async def check(settings: Settings) -> int:
 async def _report(what: str, answer: Awaitable[str]) -> bool:
     try:
         detail = await answer
-    except TrainsError as exc:
+    except TransitError as exc:
         print(f"[fail] {what}: {exc}")
         return False
     print(f"[ ok ] {what}: {detail}")

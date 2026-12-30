@@ -5,8 +5,8 @@ from dataclasses import dataclass
 from datetime import timedelta
 from typing import Literal
 
-from trains_mcp.errors import InvalidInputError, NotFoundError
-from trains_mcp.names import ALL_WORDS, EXACT
+from belgian_transit_mcp.errors import InvalidInputError, NotFoundError
+from belgian_transit_mcp.names import ALL_WORDS, EXACT
 
 type Operator = Literal["De Lijn", "STIB/MIVB"]
 

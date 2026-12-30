@@ -13,18 +13,18 @@ from mcp import Client
 from mcp.types import CallToolResult, TextContent
 from pydantic import SecretStr
 
-from tests.conftest import mock_irail, mock_stations, mock_stib, read_fixture
-from trains_mcp import delijn
-from trains_mcp.config import (
+from belgian_transit_mcp import delijn
+from belgian_transit_mcp.config import (
     BRUSSELS,
     DELIJN_CORE_URL,
     DELIJN_KEY_HEADER,
     DELIJN_SEARCH_URL,
     Settings,
 )
-from trains_mcp.log import configure_logging
-from trains_mcp.server import create_server
-from trains_mcp.upstream.ratelimit import RateLimiter
+from belgian_transit_mcp.log import configure_logging
+from belgian_transit_mcp.server import create_server
+from belgian_transit_mcp.upstream.ratelimit import RateLimiter
+from tests.conftest import mock_irail, mock_stations, mock_stib, read_fixture
 
 pytestmark = pytest.mark.anyio
 
@@ -294,7 +294,7 @@ class TestKey:
                 ("stop_diversions", "stop"),
             ):
                 text = await error(client, tool, **{name: "Gent Korenmarkt"})
-                assert "trains-mcp setup" in text
+                assert "belgian-transit-mcp setup" in text
                 assert "bad key" not in text
 
     @pytest.mark.parametrize(

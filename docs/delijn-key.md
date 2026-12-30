@@ -9,7 +9,7 @@ the STIB/MIVB part of these three, work without it.
 2. Store the key:
 
    ```powershell
-   uvx --from git+https://github.com/OrfeoTerkuci/trains-mcp trains-mcp setup
+   uvx --from git+https://github.com/OrfeoTerkuci/belgian-transit-mcp belgian-transit-mcp setup
    ```
 
    This asks for the key with hidden input, tests it with one De Lijn request, and saves it only if

@@ -10,7 +10,7 @@ import respx
 from keyring.backend import KeyringBackend
 from keyring.errors import PasswordDeleteError
 
-from trains_mcp.config import DELIJN_SEARCH_URL, IRAIL_BASE_URL, STIB_BASE_URL
+from belgian_transit_mcp.config import DELIJN_SEARCH_URL, IRAIL_BASE_URL, STIB_BASE_URL
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

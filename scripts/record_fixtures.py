@@ -15,7 +15,7 @@ from typing import Any
 
 import httpx
 
-from trains_mcp.config import BRUSSELS, IRAIL_BASE_URL, USER_AGENT
+from belgian_transit_mcp.config import BRUSSELS, IRAIL_BASE_URL, USER_AGENT
 
 FIXTURES = Path(__file__).resolve().parent.parent / "tests" / "fixtures"
 PAUSE_SECONDS = 1

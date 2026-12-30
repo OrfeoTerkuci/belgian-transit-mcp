@@ -15,14 +15,14 @@ from urllib.parse import quote
 
 import httpx
 
-from trains_mcp.config import (
+from belgian_transit_mcp.config import (
     DELIJN_CORE_URL,
     DELIJN_KEY_HEADER,
     DELIJN_SEARCH_URL,
     USER_AGENT,
     Settings,
 )
-from trains_mcp.credentials import with_stored_key
+from belgian_transit_mcp.credentials import with_stored_key
 
 FIXTURES = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "delijn"
 PAUSE_SECONDS = 1
@@ -97,7 +97,7 @@ def write(name: str, data: dict[str, Any]) -> None:
 def main() -> int:
     key = with_stored_key(Settings.from_env()).delijn_api_key
     if key is None:
-        print("No De Lijn API key: run `trains-mcp setup` first.")
+        print("No De Lijn API key: run `belgian-transit-mcp setup` first.")
         return 1
     FIXTURES.mkdir(parents=True, exist_ok=True)
     headers = {"User-Agent": USER_AGENT, DELIJN_KEY_HEADER: key.get_secret_value()}

@@ -4,17 +4,17 @@ import asyncio
 from collections.abc import Sequence
 from typing import Protocol
 
-from trains_mcp.config import DELIJN_KEY_HELP
-from trains_mcp.errors import (
+from belgian_transit_mcp.config import DELIJN_KEY_HELP
+from belgian_transit_mcp.errors import (
     ConfigError,
     InvalidInputError,
     NotFoundError,
-    TrainsError,
+    TransitError,
     UpstreamUnavailableError,
 )
-from trains_mcp.models import Language
-from trains_mcp.stop_models import LeftOut, StopBoard, StopMessages
-from trains_mcp.stops import Operator, Stop, StopSearch, resolve
+from belgian_transit_mcp.models import Language
+from belgian_transit_mcp.stop_models import LeftOut, StopBoard, StopMessages
+from belgian_transit_mcp.stops import Operator, Stop, StopSearch, resolve
 
 
 class StopOperator(Protocol):
@@ -46,7 +46,7 @@ class Operators:
         async def attempt(operator: Operator) -> StopSearch | LeftOut:
             try:
                 return await self._search(operator, query)
-            except TrainsError as exc:
+            except TransitError as exc:
                 return LeftOut(operator=operator, reason=str(exc))
 
         results = await asyncio.gather(*(attempt(operator) for operator in self._all))

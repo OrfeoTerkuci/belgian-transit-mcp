@@ -1,7 +1,7 @@
 [project]
-name = "trains-mcp"
+name = "belgian-transit-mcp"
 version = "0.1.0"
-description = "MCP server for Belgian trains: stations, live departures, trip planning and disruptions, from iRail. Also De Lijn and STIB/MIVB departures."
+description = "MCP server for Belgian public transport: live departures and disruptions for trains (iRail), De Lijn and STIB/MIVB, and trip planning by train."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.scripts]
-trains-mcp = "trains_mcp.cli:main"
+belgian-transit-mcp = "belgian_transit_mcp.cli:main"
 
 [dependency-groups]
 dev = [
@@ -70,7 +70,7 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "ARG"]
 "scripts/**" = ["T20"]
-"src/trains_mcp/commands.py" = ["T20"] # setup and check print; the server never loads this file
+"src/belgian_transit_mcp/commands.py" = ["T20"] # setup and check print; the server never loads this file
 
 [tool.ty.environment]
 python-version = "3.13"

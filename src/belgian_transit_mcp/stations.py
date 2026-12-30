@@ -3,10 +3,10 @@
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
-from trains_mcp.config import STATION_ID
-from trains_mcp.errors import InvalidInputError, NotFoundError
-from trains_mcp.models import Station
-from trains_mcp.names import EXACT, normalise, similarity, word_score
+from belgian_transit_mcp.config import STATION_ID
+from belgian_transit_mcp.errors import InvalidInputError, NotFoundError
+from belgian_transit_mcp.models import Station
+from belgian_transit_mcp.names import EXACT, normalise, similarity, word_score
 
 CLEAR_LEAD = 0.05
 MAX_OPTIONS = 12

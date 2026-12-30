@@ -20,14 +20,14 @@ from pydantic import (
     ValidationError,
 )
 
-from trains_mcp.config import FAR_DATE, TRAIN_NUMBER
-from trains_mcp.errors import (
+from belgian_transit_mcp.config import FAR_DATE, TRAIN_NUMBER
+from belgian_transit_mcp.errors import (
     InvalidInputError,
     NotFoundError,
     UpstreamError,
     UpstreamUnavailableError,
 )
-from trains_mcp.models import (
+from belgian_transit_mcp.models import (
     Alert,
     Board,
     BoardTrain,
@@ -50,11 +50,11 @@ from trains_mcp.models import (
     TripPlan,
     TripStop,
 )
-from trains_mcp.names import normalise
-from trains_mcp.stations import StationIndex
-from trains_mcp.times import from_unix, today
-from trains_mcp.upstream.cache import LoadingCache
-from trains_mcp.upstream.client import UpstreamClient
+from belgian_transit_mcp.names import normalise
+from belgian_transit_mcp.stations import StationIndex
+from belgian_transit_mcp.times import from_unix, today
+from belgian_transit_mcp.upstream.cache import LoadingCache
+from belgian_transit_mcp.upstream.client import UpstreamClient
 
 logger = logging.getLogger(__name__)
 

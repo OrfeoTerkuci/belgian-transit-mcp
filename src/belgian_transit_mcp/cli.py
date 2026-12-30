@@ -3,7 +3,7 @@
 import argparse
 from collections.abc import Sequence
 
-from trains_mcp import __version__, server
+from belgian_transit_mcp import __version__, server
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -13,18 +13,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     # Imported here so that a normal server start doesn't load it.
-    from trains_mcp import commands
+    from belgian_transit_mcp import commands
 
     return commands.run(args)
 
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="trains-mcp",
+        prog="belgian-transit-mcp",
         description="MCP server for Belgian trains, and the buses, trams and metro of De Lijn and "
         "STIB/MIVB. Without a command, it starts the server over stdio.",
     )
-    parser.add_argument("--version", action="version", version=f"trains-mcp {__version__}")
+    parser.add_argument("--version", action="version", version=f"belgian-transit-mcp {__version__}")
     commands = parser.add_subparsers(dest="command", title="commands")
     setup_parser = commands.add_parser(
         "setup", help="store a De Lijn API key in the system's credential store"

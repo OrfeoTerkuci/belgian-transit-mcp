@@ -10,8 +10,8 @@ from typing import TYPE_CHECKING
 
 from pydantic import SecretStr
 
-from trains_mcp.config import KEYRING_SERVICE, KEYRING_USERNAME, Settings
-from trains_mcp.errors import CredentialStoreError
+from belgian_transit_mcp.config import KEYRING_SERVICE, KEYRING_USERNAME, Settings
+from belgian_transit_mcp.errors import CredentialStoreError
 
 if TYPE_CHECKING:
     from keyring.backend import KeyringBackend
@@ -20,8 +20,8 @@ if TYPE_CHECKING:
 def with_stored_key(settings: Settings) -> Settings:
     """Use the stored key if there is one, and otherwise keep the one from the environment.
 
-    The stored key wins so that a new key from ``trains-mcp setup`` takes effect even if an old
-    one is still in a client's config.
+    The stored key wins so that a new key from ``belgian-transit-mcp setup`` takes effect even if
+    an old one is still in a client's config.
     """
     key = read_key()
     return settings if key is None else settings.model_copy(update={"delijn_api_key": key})

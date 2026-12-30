@@ -5,11 +5,11 @@ import httpx
 import pytest
 import respx
 
+from belgian_transit_mcp.errors import RateLimitedError, UpstreamError, UpstreamUnavailableError
+from belgian_transit_mcp.upstream.client import UpstreamClient
+from belgian_transit_mcp.upstream.ratelimit import RateLimiter
+from belgian_transit_mcp.upstream.retry import RetryPolicy, parse_retry_after
 from tests.conftest import FakeClock
-from trains_mcp.errors import RateLimitedError, UpstreamError, UpstreamUnavailableError
-from trains_mcp.upstream.client import UpstreamClient
-from trains_mcp.upstream.ratelimit import RateLimiter
-from trains_mcp.upstream.retry import RetryPolicy, parse_retry_after
 
 pytestmark = pytest.mark.anyio
 
@@ -182,7 +182,7 @@ class TestUpstreamClient:
         sent = route.calls.last.request.url
         assert sent.params["format"] == "json"
         assert sent.params["from"] == "home-station"
-        ours = [r for r in caplog.records if r.name.startswith("trains_mcp")]
+        ours = [r for r in caplog.records if r.name.startswith("belgian_transit_mcp")]
         assert ours
         assert all("home-station" not in str(vars(r)) for r in ours)
 
@@ -202,6 +202,6 @@ class TestUpstreamClient:
                 "https://api.example.com/stops/{name}", path_values={"name": "my-stop/side é"}
             )
         assert route.calls.last.request.url.raw_path == b"/stops/my-stop%2Fside%20%C3%A9"
-        ours = [vars(r) for r in caplog.records if r.name.startswith("trains_mcp")]
+        ours = [vars(r) for r in caplog.records if r.name.startswith("belgian_transit_mcp")]
         assert any(r.get("path") == "https://api.example.com/stops/{name}" for r in ours)
         assert all("my-stop" not in str(r) for r in ours)

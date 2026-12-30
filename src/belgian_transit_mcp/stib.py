@@ -15,16 +15,16 @@ from typing import override
 import httpx
 from pydantic import AwareDatetime, BaseModel, Field, Json, TypeAdapter, ValidationError
 
-from trains_mcp.config import BRUSSELS, STIB_BASE_URL, STIB_MIN_LIVE_TTL, Settings
-from trains_mcp.errors import NotFoundError, RateLimitedError, UpstreamError
-from trains_mcp.models import Language
-from trains_mcp.names import EXACT, normalise, normalise_line, similarity, word_score
-from trains_mcp.stop_models import StopBoard, StopDeparture, StopMessage, StopMessages
-from trains_mcp.stops import JUST_LEFT, Platform, Stop, StopSearch
-from trains_mcp.upstream.cache import LoadingCache
-from trains_mcp.upstream.client import UpstreamClient
-from trains_mcp.upstream.ratelimit import RateLimiter
-from trains_mcp.upstream.retry import RETRYABLE_STATUSES, RetryPolicy, parse_retry_after
+from belgian_transit_mcp.config import BRUSSELS, STIB_BASE_URL, STIB_MIN_LIVE_TTL, Settings
+from belgian_transit_mcp.errors import NotFoundError, RateLimitedError, UpstreamError
+from belgian_transit_mcp.models import Language
+from belgian_transit_mcp.names import EXACT, normalise, normalise_line, similarity, word_score
+from belgian_transit_mcp.stop_models import StopBoard, StopDeparture, StopMessage, StopMessages
+from belgian_transit_mcp.stops import JUST_LEFT, Platform, Stop, StopSearch
+from belgian_transit_mcp.upstream.cache import LoadingCache
+from belgian_transit_mcp.upstream.client import UpstreamClient
+from belgian_transit_mcp.upstream.ratelimit import RateLimiter
+from belgian_transit_mcp.upstream.retry import RETRYABLE_STATUSES, RetryPolicy, parse_retry_after
 
 logger = logging.getLogger(__name__)
 

@@ -4,8 +4,8 @@ import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from trains_mcp.names import EXACT, normalise, word_score
-from trains_mcp.stops import Platform, Stop, StopSearch
+from belgian_transit_mcp.names import EXACT, normalise, word_score
+from belgian_transit_mcp.stops import Platform, Stop, StopSearch
 
 # "Gent Korenmarkt perron 3", "Antwerpen Roosevelt perron Osy", "Mechelen Station perron 15
 # (eindhalte)", "Brussel Noord opstaphalte".

@@ -5,8 +5,8 @@ from typing import Annotated
 
 from pydantic import BeforeValidator
 
-from trains_mcp.config import BRUSSELS
-from trains_mcp.errors import InvalidInputError
+from belgian_transit_mcp.config import BRUSSELS
+from belgian_transit_mcp.errors import InvalidInputError
 
 
 def _date_and_time(value: object) -> object:

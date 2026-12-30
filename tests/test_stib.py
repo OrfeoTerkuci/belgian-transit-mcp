@@ -13,12 +13,18 @@ from mcp import Client
 from mcp.types import TextContent
 from pydantic import SecretStr
 
+from belgian_transit_mcp import delijn, stib
+from belgian_transit_mcp.config import (
+    BRUSSELS,
+    DELIJN_CORE_URL,
+    DELIJN_SEARCH_URL,
+    STIB_BASE_URL,
+    Settings,
+)
+from belgian_transit_mcp.log import configure_logging
+from belgian_transit_mcp.server import create_server
+from belgian_transit_mcp.upstream.ratelimit import RateLimiter
 from tests.conftest import mock_stib, read_fixture
-from trains_mcp import delijn, stib
-from trains_mcp.config import BRUSSELS, DELIJN_CORE_URL, DELIJN_SEARCH_URL, STIB_BASE_URL, Settings
-from trains_mcp.log import configure_logging
-from trains_mcp.server import create_server
-from trains_mcp.upstream.ratelimit import RateLimiter
 
 pytestmark = pytest.mark.anyio
 
@@ -330,9 +336,9 @@ class TestTwoOperators:
         ):
             [left_out] = (await call(client, tool, **{name: "Bourse"}))["left_out"]
             assert left_out["operator"] == "De Lijn"
-            assert "trains-mcp setup" in left_out["reason"]
+            assert "belgian-transit-mcp setup" in left_out["reason"]
         text = await error(client, "next_departures", stop="Bourse", operator="De Lijn")
-        assert "trains-mcp setup" in text
+        assert "belgian-transit-mcp setup" in text
 
     async def test_rejected_key_leaves_brussels_working(
         self, client_with_key: Client, respx_mock: respx.MockRouter

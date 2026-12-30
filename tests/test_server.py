@@ -8,12 +8,12 @@ import respx
 from mcp import Client
 from mcp.types import CallToolResult, TextContent
 
+from belgian_transit_mcp import server as server_module
+from belgian_transit_mcp.config import IRAIL_BASE_URL, Settings
+from belgian_transit_mcp.errors import ConfigError
+from belgian_transit_mcp.log import JsonFormatter, configure_logging
+from belgian_transit_mcp.server import create_server
 from tests.conftest import mock_irail, mock_stations
-from trains_mcp import server as server_module
-from trains_mcp.config import IRAIL_BASE_URL, Settings
-from trains_mcp.errors import ConfigError
-from trains_mcp.log import JsonFormatter, configure_logging
-from trains_mcp.server import create_server
 
 pytestmark = pytest.mark.anyio
 
@@ -258,7 +258,12 @@ class TestSettings:
 
 def test_json_log_lines_carry_extra_fields() -> None:
     record = logging.makeLogRecord(
-        {"name": "trains_mcp.test", "levelname": "INFO", "msg": "hello %s", "args": ("you",)}
+        {
+            "name": "belgian_transit_mcp.test",
+            "levelname": "INFO",
+            "msg": "hello %s",
+            "args": ("you",),
+        }
     )
     record.source = "iRail"
     line = json.loads(JsonFormatter().format(record))
@@ -290,7 +295,7 @@ class TestMain:
         assert len(started) == 1
         output = capsys.readouterr()
         assert output.out == ""
-        assert json.loads(output.err)["msg"] == "starting trains-mcp"
+        assert json.loads(output.err)["msg"] == "starting belgian-transit-mcp"
 
     def test_invalid_settings_stop_startup(
         self,

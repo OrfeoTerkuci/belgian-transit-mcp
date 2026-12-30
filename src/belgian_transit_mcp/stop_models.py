@@ -5,8 +5,8 @@ from typing import Literal
 
 from pydantic import AwareDatetime, Field
 
-from trains_mcp.models import OutputModel
-from trains_mcp.stops import Operator
+from belgian_transit_mcp.models import OutputModel
+from belgian_transit_mcp.stops import Operator
 
 type StopMessageKind = Literal["planned", "disruption", "general"]
 

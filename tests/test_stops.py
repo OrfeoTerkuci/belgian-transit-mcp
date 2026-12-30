@@ -1,9 +1,9 @@
 import pytest
 
-from trains_mcp.delijn_stops import DeLijnPlatform, find_stops
-from trains_mcp.errors import InvalidInputError, NotFoundError
-from trains_mcp.names import ALL_WORDS, EXACT, WORD_STARTS
-from trains_mcp.stops import Operator, Platform, Stop, StopSearch, resolve
+from belgian_transit_mcp.delijn_stops import DeLijnPlatform, find_stops
+from belgian_transit_mcp.errors import InvalidInputError, NotFoundError
+from belgian_transit_mcp.names import ALL_WORDS, EXACT, WORD_STARTS
+from belgian_transit_mcp.stops import Operator, Platform, Stop, StopSearch, resolve
 
 
 def search(query: str, *names: str, complete: bool = True) -> StopSearch:

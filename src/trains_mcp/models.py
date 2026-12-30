@@ -1,4 +1,4 @@
-"""The data the train tools return. For De Lijn, see ``delijn_models.py``.
+"""The data the train tools return. For stops, see ``stop_models.py``.
 
 These models are strict (frozen, no extra fields, aware datetimes, real URLs).
 ``irail.py`` has its own lenient wire models for what iRail sends and converts

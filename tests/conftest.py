@@ -10,7 +10,7 @@ import respx
 from keyring.backend import KeyringBackend
 from keyring.errors import PasswordDeleteError
 
-from trains_mcp.config import DELIJN_SEARCH_URL, IRAIL_BASE_URL
+from trains_mcp.config import DELIJN_SEARCH_URL, IRAIL_BASE_URL, STIB_BASE_URL
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -118,3 +118,15 @@ def mock_delijn(router: respx.MockRouter) -> respx.Route:
     return router.get(f"{DELIJN_SEARCH_URL}/zoek/haltes/Groenplaats").respond(
         200, json={"aantalHits": 12, "haltes": []}
     )
+
+
+def mock_stib(router: respx.MockRouter) -> dict[str, respx.Route]:
+    paths = {
+        "stops": "/static/StopDetails",
+        "waiting_times": "/rt/WaitingTimes",
+        "messages": "/rt/TravellersInformation",
+    }
+    return {
+        name: router.get(f"{STIB_BASE_URL}{path}").respond(200, json=read_fixture(f"stib/{name}"))
+        for name, path in paths.items()
+    }

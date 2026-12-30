@@ -1,0 +1,96 @@
+"""The bus, tram and metro operators together: one search, and one answer if one of them fails."""
+
+import asyncio
+from collections.abc import Sequence
+from typing import Protocol
+
+from trains_mcp.config import DELIJN_KEY_HELP
+from trains_mcp.errors import (
+    ConfigError,
+    InvalidInputError,
+    NotFoundError,
+    TrainsError,
+    UpstreamUnavailableError,
+)
+from trains_mcp.models import Language
+from trains_mcp.stop_models import LeftOut, StopBoard, StopMessages
+from trains_mcp.stops import Operator, Stop, StopSearch, resolve
+
+
+class StopOperator(Protocol):
+    """What ``DeLijn`` and ``StibMivb`` have in common."""
+
+    async def find_stops(self, query: str) -> StopSearch: ...
+    async def board(self, stop: Stop, line: str | None, limit: int) -> StopBoard: ...
+    async def messages(self, stop: Stop, language: Language) -> StopMessages: ...
+    async def aclose(self) -> None: ...
+
+
+class Operators:
+    def __init__(self, delijn: StopOperator | None, stib: StopOperator) -> None:
+        """``delijn`` is ``None`` without a usable key. The rest doesn't need one."""
+        self._all: dict[Operator, StopOperator | None] = {"De Lijn": delijn, "STIB/MIVB": stib}
+
+    async def aclose(self) -> None:
+        for operator in self._all.values():
+            if operator is not None:
+                await operator.aclose()
+
+    async def search(
+        self, query: str, only: Operator | None
+    ) -> tuple[list[StopSearch], list[LeftOut]]:
+        """Search one operator, or all. Raises only if none of them could be searched."""
+        if only is not None:
+            return [await self._search(only, query)], []
+
+        async def attempt(operator: Operator) -> StopSearch | LeftOut:
+            try:
+                return await self._search(operator, query)
+            except TrainsError as exc:
+                return LeftOut(operator=operator, reason=str(exc))
+
+        results = await asyncio.gather(*(attempt(operator) for operator in self._all))
+        searches = [r for r in results if isinstance(r, StopSearch)]
+        left_out = [r for r in results if isinstance(r, LeftOut)]
+        if not searches:
+            raise UpstreamUnavailableError(f"No stops could be searched.{explain(left_out)}")
+        return searches, left_out
+
+    async def board(
+        self, name: str, only: Operator | None, line: str | None, limit: int
+    ) -> StopBoard:
+        stop, left_out = await self._resolve(name, only)
+        board = await self._get(stop.operator).board(stop, line, limit)
+        return board.model_copy(update={"left_out": left_out})
+
+    async def messages(self, name: str, only: Operator | None, language: Language) -> StopMessages:
+        stop, left_out = await self._resolve(name, only)
+        messages = await self._get(stop.operator).messages(stop, language)
+        return messages.model_copy(update={"left_out": left_out})
+
+    async def _resolve(self, name: str, only: Operator | None) -> tuple[Stop, list[LeftOut]]:
+        searches, left_out = await self.search(name, only)
+        try:
+            return resolve(name, searches), left_out
+        except (InvalidInputError, NotFoundError) as exc:
+            if not left_out:
+                raise
+            raise type(exc)(f"{exc}{explain(left_out)}") from exc
+
+    async def _search(self, operator: Operator, query: str) -> StopSearch:
+        return await self._get(operator).find_stops(query)
+
+    def _get(self, operator: Operator) -> StopOperator:
+        found = self._all[operator]
+        if found is None:
+            raise ConfigError(
+                "De Lijn needs a free API key, and no usable one is set. To add one, the user can "
+                f"{DELIJN_KEY_HELP} in the MCP server's environment, and then restart the MCP "
+                "client."
+            )
+        return found
+
+
+def explain(left_out: Sequence[LeftOut]) -> str:
+    """The operators that are missing from an answer, to add to an error message."""
+    return "".join(f" {item.operator} was left out: {item.reason}" for item in left_out)

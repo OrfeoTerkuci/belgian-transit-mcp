@@ -1,8 +1,8 @@
 """Errors a tool can report back to the model.
 
-The iRail and De Lijn adapters raise one of these instead of leaking httpx or parser exceptions.
-The server turns them into MCP tool errors, so the message should tell the model
-what went wrong and, where possible, what to do about it.
+The adapters for iRail, De Lijn and STIB/MIVB raise one of these instead of leaking
+httpx or parser exceptions. The server turns them into MCP tool errors, so the message
+should tell the model what went wrong and, where possible, what to do about it.
 """
 
 

@@ -13,7 +13,7 @@ from mcp import Client
 from mcp.types import CallToolResult, TextContent
 from pydantic import SecretStr
 
-from tests.conftest import mock_irail, mock_stations, read_fixture
+from tests.conftest import mock_irail, mock_stations, mock_stib, read_fixture
 from trains_mcp import delijn
 from trains_mcp.config import (
     BRUSSELS,
@@ -49,6 +49,8 @@ def _when_recorded(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.fixture
 async def client(respx_mock: respx.MockRouter) -> AsyncIterator[Client]:
+    # The tools also search STIB/MIVB, unless the operator is given.
+    mock_stib(respx_mock)
     settings = Settings(delijn_api_key=SecretStr(KEY))
     async with Client(create_server(settings), raise_exceptions=True) as c:
         yield c
@@ -112,7 +114,9 @@ class TestFindStop:
 
     async def test_nothing_found(self, client: Client, respx_mock: respx.MockRouter) -> None:
         mock_search(respx_mock, "nothing")
-        assert "No De Lijn stop matches 'xqzv'" in await error(client, "find_stop", query="xqzv")
+        assert "No De Lijn or STIB/MIVB stop matches 'xqzv'" in await error(
+            client, "find_stop", query="xqzv"
+        )
 
     async def test_punctuation_is_not_sent(
         self, client: Client, respx_mock: respx.MockRouter
@@ -138,6 +142,7 @@ class TestNextDepartures:
         # The internal number of line 50 is 500.
         assert result["departures"] == [
             {
+                "operator": "De Lijn",
                 "line": "50",
                 "destination": "Antwerpen Zuid",
                 "stop_id": "105221",
@@ -146,6 +151,7 @@ class TestNextDepartures:
                 "live": "2026-12-29T17:12:46+01:00",
                 "delay_minutes": 23,
                 "cancelled": False,
+                "notice": None,
             }
         ]
         assert board.calls.last.request.headers[DELIJN_KEY_HEADER] == KEY
@@ -207,7 +213,7 @@ class TestNextDepartures:
         await call(client, "next_departures", stop="Mechelen Station")
         count = len(respx_mock.calls)
         await call(client, "next_departures", stop="mechelen station", line="2")
-        assert len(respx_mock.calls) == count == 3
+        assert len(respx_mock.calls) == count == 4
 
     async def test_ambiguous_stop(self, client: Client, respx_mock: respx.MockRouter) -> None:
         mock_search(respx_mock, "korenmarkt")
@@ -226,6 +232,7 @@ class TestStopDiversions:
         result = await call(client, "stop_diversions", stop="Gent Sint-Pietersstation")
         assert [m["kind"] for m in result["messages"]] == ["planned", "disruption", "disruption"]
         assert result["messages"][1] == {
+            "operator": "De Lijn",
             "kind": "disruption",
             "title": "Unexpected disruption",
             "text": "T1: Platform 1 canceled. Tram T1 to Expo at platform 1 bis",
@@ -277,6 +284,7 @@ class TestKey:
     ) -> None:
         mock_stations(respx_mock)
         mock_irail(respx_mock, "/liveboard", "departures")
+        mock_stib(respx_mock)
         settings = Settings(delijn_api_key=key)
         async with Client(create_server(settings), raise_exceptions=True) as client:
             await call(client, "next_trains", station="Brussel-Zuid")
@@ -301,7 +309,7 @@ class TestKey:
         self, client: Client, respx_mock: respx.MockRouter, response: httpx.Response, message: str
     ) -> None:
         respx_mock.get(url__startswith=DELIJN_SEARCH_URL).mock(return_value=response)
-        text = await error(client, "find_stop", query="Gent Korenmarkt")
+        text = await error(client, "find_stop", query="Gent Korenmarkt", operator="De Lijn")
         assert message in text
         assert KEY not in text
 

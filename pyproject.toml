@@ -1,7 +1,7 @@
 [project]
 name = "trains-mcp"
 version = "0.1.0"
-description = "MCP server for Belgian trains: stations, live departures, trip planning and disruptions, from iRail. Also De Lijn departures."
+description = "MCP server for Belgian trains: stations, live departures, trip planning and disruptions, from iRail. Also De Lijn and STIB/MIVB departures."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

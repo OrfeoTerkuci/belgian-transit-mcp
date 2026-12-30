@@ -19,6 +19,7 @@ from trains_mcp.delijn import build_delijn
 from trains_mcp.errors import ConfigError, CredentialStoreError, NotFoundError, TrainsError
 from trains_mcp.irail import IRail
 from trains_mcp.log import configure_logging
+from trains_mcp.stib import build_stib
 
 CHECK_ORIGIN = "BE.NMBS.008892007"  # Gent-Sint-Pieters
 CHECK_DESTINATION = "BE.NMBS.008813003"  # Brussel-Centraal
@@ -111,7 +112,10 @@ def reset(settings: Settings) -> int:
 
 
 async def check(settings: Settings) -> int:
-    """Ask iRail for each kind of data, and De Lijn if there is a key. Returns 1 on a failure."""
+    """Ask iRail and STIB/MIVB for each kind of data, and De Lijn if there is a key.
+
+    Returns 1 on a failure.
+    """
     try:
         settings = with_stored_key(settings)
     except CredentialStoreError as exc:
@@ -124,6 +128,7 @@ async def check(settings: Settings) -> int:
         _report("trips", _trips(irail)),
         _report("train", _train(irail)),
         _report("disruptions", _disruptions(irail)),
+        _report("STIB/MIVB", _stib(settings)),
     ]
     if settings.delijn_api_key is not None:
         reports.append(_report("De Lijn", _delijn(settings.delijn_api_key, settings)))
@@ -178,6 +183,15 @@ async def _train(irail: IRail) -> str:
 
 async def _disruptions(irail: IRail) -> str:
     return f"{(await irail.disruptions('en')).total} messages"
+
+
+async def _stib(settings: Settings) -> str:
+    stib = build_stib(settings)
+    try:
+        stops, platforms, messages = await stib.counts()
+    finally:
+        await stib.aclose()
+    return f"{stops} stops, waiting times at {platforms} platforms, {messages} messages"
 
 
 async def _delijn(key: SecretStr, settings: Settings) -> str:

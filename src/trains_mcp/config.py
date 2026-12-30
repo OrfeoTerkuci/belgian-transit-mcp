@@ -34,6 +34,12 @@ DELIJN_KEY_HEADER = "Ocp-Apim-Subscription-Key"
 DELIJN_KEY_URL = "https://data.delijn.be"
 DELIJN_KEY_HELP = "run `trains-mcp setup` in a terminal, or set DELIJN_API_KEY"
 
+# From https://data.belgianmobility.io, checked on 29 December 2026. Its terms allow 100 requests
+# a day and 10 a minute without a key.
+STIB_BASE_URL = "https://api-management-discovery-production.azure-api.net/api/datasets/stibmivb"
+STIB_MIN_LIVE_TTL = 30.0
+"""Seconds to keep the waiting times at least, whatever ``live_ttl`` is, because of that limit."""
+
 # Where `trains-mcp setup` puts the De Lijn key in the operating system's credential store.
 KEYRING_SERVICE = "trains-mcp"
 KEYRING_USERNAME = "delijn-api-key"

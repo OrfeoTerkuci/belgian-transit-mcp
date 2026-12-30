@@ -7,13 +7,14 @@ import pytest
 import respx
 from pydantic import SecretStr
 
-from tests.conftest import FakeKeyring, mock_delijn, mock_irail, mock_stations
+from tests.conftest import FakeKeyring, mock_delijn, mock_irail, mock_stations, mock_stib
 from trains_mcp import cli, server
 from trains_mcp.config import (
     DELIJN_KEY_HEADER,
     DELIJN_KEY_URL,
     DELIJN_SEARCH_URL,
     IRAIL_BASE_URL,
+    STIB_BASE_URL,
 )
 from trains_mcp.credentials import read_key, save_key
 
@@ -300,10 +301,12 @@ class TestCheck:
         mock_irail(respx_mock, "/connections", "trips_depart")
         mock_irail(respx_mock, "/vehicle", "train_running")
         mock_irail(respx_mock, "/disturbances", "disturbances")
+        mock_stib(respx_mock)
 
     def test_all_work(self, capsys: pytest.CaptureFixture[str]) -> None:
         assert cli.main(["check"]) == 0
         assert sorted(capsys.readouterr().out.splitlines()) == [
+            "[ ok ] STIB/MIVB: 8 stops, waiting times at 26 platforms, 19 messages",
             "[ ok ] departures: 7 trains from Gent-Sint-Pieters in the next hour",
             "[ ok ] disruptions: 5 messages",
             "[ ok ] stations: 715 stations",
@@ -348,7 +351,7 @@ class TestCheck:
         assert cli.main(["check"]) == 1
         output = capsys.readouterr()
         assert "[fail] De Lijn: De Lijn rejected the API key." in output.out
-        assert output.out.count("[ ok ]") == 5
+        assert output.out.count("[ ok ]") == 6
         assert "env-key" not in output.out + output.err
 
     def test_broken_store_does_not_stop_the_check(
@@ -367,7 +370,16 @@ class TestCheck:
         assert cli.main(["check"]) == 1
         output = capsys.readouterr().out
         assert "[fail] disruptions: iRail returned HTTP 403." in output
-        assert output.count("[ ok ]") == 4
+        assert output.count("[ ok ]") == 5
+
+    def test_stib_failure(
+        self, respx_mock: respx.MockRouter, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        respx_mock.get(f"{STIB_BASE_URL}/rt/WaitingTimes").respond(429)
+        assert cli.main(["check"]) == 1
+        output = capsys.readouterr().out
+        assert "[fail] STIB/MIVB: The limit for STIB/MIVB data is reached" in output
+        assert output.count("[ ok ]") == 5
 
     def test_no_train_to_follow(
         self, respx_mock: respx.MockRouter, capsys: pytest.CaptureFixture[str]

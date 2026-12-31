@@ -14,6 +14,8 @@ from mcp.types import ToolAnnotations
 from pydantic import Field
 
 from belgian_transit_mcp import __version__
+from belgian_transit_mcp.commute import Planner, Request
+from belgian_transit_mcp.commute_models import CommuteLeg, CommutePlan
 from belgian_transit_mcp.config import IRAIL_BASE_URL, Settings
 from belgian_transit_mcp.credentials import with_stored_key
 from belgian_transit_mcp.delijn import DeLijn, build_delijn
@@ -68,7 +70,13 @@ and each result says which operator it is from. De Lijn stop names are Dutch and
 town, such as "Gent Korenmarkt". STIB/MIVB names are French or Dutch, without the town, such as
 "Bourse" or "Beurs". If a name fits several stops, the error lists them, so the user can choose.
 STIB/MIVB gives no timetable time next to a live one, so never call a departure on time if its delay
-is empty. There is no trip planning for either.
+is empty.
+
+To get somewhere: plan_trip for a train trip from station to station. plan_commute for when to leave
+or arrive with the user's own minutes on foot or by bike, one direct De Lijn line, or a train with
+one De Lijn line before it, after it, or both. The user has to say which stations and stops: ask,
+don't choose them. It can't plan with STIB/MIVB, change between two buses or trams, or give De
+Lijn's times more than about two hours ahead. It saves nothing.
 
 Times are Belgian local time. No addresses, no fares, and no TEC.
 """
@@ -385,6 +393,71 @@ async def stop_diversions(
         return await _operators(ctx).messages(stop, operator, language)
 
 
+async def plan_commute(
+    legs: Annotated[
+        list[CommuteLeg],
+        Field(
+            min_length=1,
+            max_length=3,
+            description=(
+                "The route, in order: a train; one De Lijn line; or a train with one De Lijn line "
+                "before it, after it, or both. A train trip with changes is one leg."
+            ),
+        ),
+    ],
+    ctx: Context[AppContext],
+    depart_at: Annotated[
+        When | None,
+        Field(
+            description=(
+                "Leave at or after this Belgian local time, e.g. 2026-12-28T09:00. Default: now."
+            )
+        ),
+    ] = None,
+    arrive_by: Annotated[
+        When | None,
+        Field(description="Arrive at or before this Belgian local time, instead of depart_at."),
+    ] = None,
+    minutes_before: Annotated[
+        int,
+        Field(ge=0, le=180, description="The user's own minutes to the first stop or station."),
+    ] = 0,
+    minutes_after: Annotated[
+        int,
+        Field(ge=0, le=180, description="The user's own minutes from the last stop or station."),
+    ] = 0,
+    change_minutes: Annotated[
+        int,
+        Field(
+            ge=0,
+            le=60,
+            description="Minutes needed to change between a stop and a station, each time.",
+        ),
+    ] = 5,
+) -> CommutePlan:
+    """Say when to leave to be somewhere on time, or when the user arrives if they leave now.
+
+    It combines a train, De Lijn lines and the user's own minutes on foot or by bike. Don't guess
+    those minutes: ask, or leave them out and say so. De Lijn's times go about two hours ahead. For
+    later, it plans only the train and says when to be at the station. Not for STIB/MIVB.
+
+    Say for each time if it is live, from the timetable, or an estimate. A time without live data
+    isn't on time, only unknown. With arrive_by, the last option leaves the latest.
+    """
+    with reporting_errors():
+        context = ctx.request_context.lifespan_context
+        return await Planner(context.irail, context.operators).plan(
+            Request(
+                legs=legs,
+                depart_at=None if depart_at is None else to_brussels(depart_at),
+                arrive_by=None if arrive_by is None else to_brussels(arrive_by),
+                minutes_before=minutes_before,
+                minutes_after=minutes_after,
+                change_minutes=change_minutes,
+            )
+        )
+
+
 def _build_delijn(settings: Settings) -> DeLijn | None:
     if settings.delijn_api_key is None:
         return None
@@ -424,6 +497,7 @@ def create_server(settings: Settings) -> MCPServer[AppContext]:
         find_stop,
         next_departures,
         stop_diversions,
+        plan_commute,
     ):
         server.tool(annotations=READ_ONLY)(tool)
     return server

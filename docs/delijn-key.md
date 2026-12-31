@@ -1,7 +1,7 @@
 # De Lijn API key
 
-`find_stop`, `next_departures` and `stop_diversions` need a free key for De Lijn. The train tools, and
-the STIB/MIVB part of these three, work without it.
+`find_stop`, `next_departures`, `stop_diversions` and `plan_commute` need a free key for De Lijn. The train
+tools, the STIB/MIVB part of the first three, and `plan_commute` with only a train work without it.
 
 ## Storing the key
 

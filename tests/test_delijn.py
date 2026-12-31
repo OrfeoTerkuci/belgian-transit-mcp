@@ -326,11 +326,11 @@ async def test_logs_do_not_say_which_stop(
     mock_core(respx_mock, BOARD_URL, read_fixture("delijn/departures_mechelen"))
     mock_core(respx_mock, MESSAGES_URL, {"wrong": "shape"})
     await call(client, "next_departures", stop="Mechelen Station")
-    await error(client, "next_departures", stop="Mechelen Station", line="999")
+    await error(client, "next_departures", stop="Mechelen Station", line="999x")
     await error(client, "stop_diversions", stop="Mechelen Station")
     log = capsys.readouterr().err
     paths = [p for line in log.splitlines() if (p := json.loads(line).get("path"))]
     assert any("{stops}" in path for path in paths)
     assert "unexpected response shape" in log
-    for private in ("Mechelen", "105169", "999", KEY):
+    for private in ("Mechelen", "105169", "999x", KEY):
         assert private not in log

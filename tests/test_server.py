@@ -59,6 +59,7 @@ async def test_lists_the_tools(client: Client) -> None:
         "find_stop",
         "next_departures",
         "stop_diversions",
+        "plan_commute",
     }
     for tool in tools.values():
         assert tool.description is not None

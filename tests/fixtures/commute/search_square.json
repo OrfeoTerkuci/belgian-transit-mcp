@@ -1,0 +1,45 @@
+{
+ "aantalHits": 3,
+ "haltes": [
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "305442",
+   "omschrijving": "Leuven Rector De Somerplein perron A",
+   "geoCoordinaat": {
+    "latitude": 4.70298,
+    "longitude": 50.87919
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCH_MET_ASSIST"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "305444",
+   "omschrijving": "Leuven Rector De Somerplein perron C",
+   "geoCoordinaat": {
+    "latitude": 4.70198,
+    "longitude": 50.87921
+   },
+   "halteToegankelijkheden": [],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "305443",
+   "omschrijving": "Leuven Rector De Somerplein perron B",
+   "geoCoordinaat": {
+    "latitude": 4.7013,
+    "longitude": 50.87992
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCH_MET_ASSIST"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  }
+ ]
+}

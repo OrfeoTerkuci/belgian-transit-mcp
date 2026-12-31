@@ -1,0 +1,230 @@
+{
+ "aantalHits": 15,
+ "haltes": [
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "303124",
+   "omschrijving": "Leuven Station perron 1",
+   "geoCoordinaat": {
+    "latitude": 4.71498,
+    "longitude": 50.88191
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCH_MET_ASSIST",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "303136",
+   "omschrijving": "Leuven Station perron 10",
+   "geoCoordinaat": {
+    "latitude": 4.71463,
+    "longitude": 50.88224
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "306086",
+   "omschrijving": "Leuven Station perron 11",
+   "geoCoordinaat": {
+    "latitude": 4.71478,
+    "longitude": 50.88232
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "308757",
+   "omschrijving": "Leuven Station perron 12",
+   "geoCoordinaat": {
+    "latitude": 4.71459,
+    "longitude": 50.88233
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "303148",
+   "omschrijving": "Leuven Station perron 13",
+   "geoCoordinaat": {
+    "latitude": 4.71466,
+    "longitude": 50.88247
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "307331",
+   "omschrijving": "Leuven Station perron 14",
+   "geoCoordinaat": {
+    "latitude": 4.71428,
+    "longitude": 50.88282
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "304909",
+   "omschrijving": "Leuven Station perron 15",
+   "geoCoordinaat": {
+    "latitude": 4.7144,
+    "longitude": 50.88359
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "303126",
+   "omschrijving": "Leuven Station perron 2",
+   "geoCoordinaat": {
+    "latitude": 4.71481,
+    "longitude": 50.8819
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "303128",
+   "omschrijving": "Leuven Station perron 3",
+   "geoCoordinaat": {
+    "latitude": 4.71494,
+    "longitude": 50.88197
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "303129",
+   "omschrijving": "Leuven Station perron 4",
+   "geoCoordinaat": {
+    "latitude": 4.71476,
+    "longitude": 50.88198
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "303130",
+   "omschrijving": "Leuven Station perron 5",
+   "geoCoordinaat": {
+    "latitude": 4.71486,
+    "longitude": 50.88205
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "303131",
+   "omschrijving": "Leuven Station perron 6",
+   "geoCoordinaat": {
+    "latitude": 4.71472,
+    "longitude": 50.88207
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "303132",
+   "omschrijving": "Leuven Station perron 7",
+   "geoCoordinaat": {
+    "latitude": 4.71483,
+    "longitude": 50.88214
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "303134",
+   "omschrijving": "Leuven Station perron 8",
+   "geoCoordinaat": {
+    "latitude": 4.71466,
+    "longitude": 50.88215
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  },
+  {
+   "entiteitnummer": "3",
+   "haltenummer": "303135",
+   "omschrijving": "Leuven Station perron 9",
+   "geoCoordinaat": {
+    "latitude": 4.71479,
+    "longitude": 50.88222
+   },
+   "halteToegankelijkheden": [
+    "MOTORISCHE_BEPERKING",
+    "VISUELE_BEPERKING"
+   ],
+   "hoofdHalte": null,
+   "bedieningsTypes": null
+  }
+ ]
+}

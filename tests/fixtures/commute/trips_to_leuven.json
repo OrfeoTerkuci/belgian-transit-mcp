@@ -1,0 +1,875 @@
+{
+ "version": "1.4",
+ "timestamp": "1798657995",
+ "connection": [
+  {
+   "id": "0",
+   "departure": {
+    "delay": "0",
+    "station": "Brussels-Central",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008813003",
+     "id": "BE.NMBS.008813003",
+     "name": "Brussels-Central",
+     "locationX": "4.356801",
+     "locationY": "50.845658",
+     "standardname": "Brussel-Centraal/Bruxelles-Central"
+    },
+    "time": "1798658160",
+    "vehicle": "BE.NMBS.IC3619",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC3619",
+     "shortname": "IC 3619",
+     "number": "3619",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC3619"
+    },
+    "platform": "3",
+    "platforminfo": {
+     "name": "3",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "stops": {
+     "number": "1",
+     "stop": [
+      {
+       "id": "0",
+       "station": "Brussels-North",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008812005",
+        "id": "BE.NMBS.008812005",
+        "name": "Brussels-North",
+        "locationX": "4.360846",
+        "locationY": "50.859663",
+        "standardname": "Brussel-Noord/Bruxelles-Nord"
+       },
+       "scheduledArrivalTime": "1798658400",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798658520",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      }
+     ]
+    },
+    "departureConnection": "http://irail.be/connections/8813003/20261230/IC3619",
+    "direction": {
+     "name": "Genk"
+    },
+    "left": "0",
+    "walking": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/low",
+     "name": "low"
+    }
+   },
+   "arrival": {
+    "delay": "0",
+    "station": "Leuven",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008833001",
+     "id": "BE.NMBS.008833001",
+     "name": "Leuven",
+     "locationX": "4.715866",
+     "locationY": "50.88228",
+     "standardname": "Leuven"
+    },
+    "time": "1798659540",
+    "vehicle": "BE.NMBS.IC3619",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC3619",
+     "shortname": "IC 3619",
+     "number": "3619",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC3619"
+    },
+    "platform": "4",
+    "platforminfo": {
+     "name": "4",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "direction": {
+     "name": "Genk"
+    },
+    "arrived": "0",
+    "walking": "0",
+    "departureConnection": "http://irail.be/connections/8833001/20261230/IC3619"
+   },
+   "duration": "1380",
+   "remarks": {
+    "number": "0",
+    "remark": []
+   },
+   "alerts": {
+    "number": "0",
+    "alert": []
+   }
+  },
+  {
+   "id": "1",
+   "departure": {
+    "delay": "0",
+    "station": "Brussels-Central",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008813003",
+     "id": "BE.NMBS.008813003",
+     "name": "Brussels-Central",
+     "locationX": "4.356801",
+     "locationY": "50.845658",
+     "standardname": "Brussel-Centraal/Bruxelles-Central"
+    },
+    "time": "1798658280",
+    "vehicle": "BE.NMBS.IC2818",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC2818",
+     "shortname": "IC 2818",
+     "number": "2818",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC2818"
+    },
+    "platform": "1",
+    "platforminfo": {
+     "name": "1",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "stops": {
+     "number": "2",
+     "stop": [
+      {
+       "id": "0",
+       "station": "Brussels-North",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008812005",
+        "id": "BE.NMBS.008812005",
+        "name": "Brussels-North",
+        "locationX": "4.360846",
+        "locationY": "50.859663",
+        "standardname": "Brussel-Noord/Bruxelles-Nord"
+       },
+       "scheduledArrivalTime": "1798658520",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798658700",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "1",
+       "station": "Brussels Airport - Zaventem",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008819406",
+        "id": "BE.NMBS.008819406",
+        "name": "Brussels Airport - Zaventem",
+        "locationX": "4.482076",
+        "locationY": "50.896456",
+        "standardname": "Brussels Airport - Zaventem"
+       },
+       "scheduledArrivalTime": "1798659360",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798659480",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      }
+     ]
+    },
+    "departureConnection": "http://irail.be/connections/8813003/20261230/IC2818",
+    "direction": {
+     "name": "Liège-Guillemins"
+    },
+    "left": "0",
+    "walking": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/low",
+     "name": "low"
+    }
+   },
+   "arrival": {
+    "delay": "0",
+    "station": "Leuven",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008833001",
+     "id": "BE.NMBS.008833001",
+     "name": "Leuven",
+     "locationX": "4.715866",
+     "locationY": "50.88228",
+     "standardname": "Leuven"
+    },
+    "time": "1798660260",
+    "vehicle": "BE.NMBS.IC2818",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC2818",
+     "shortname": "IC 2818",
+     "number": "2818",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC2818"
+    },
+    "platform": "4",
+    "platforminfo": {
+     "name": "4",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "direction": {
+     "name": "Liège-Guillemins"
+    },
+    "arrived": "0",
+    "walking": "0",
+    "departureConnection": "http://irail.be/connections/8833001/20261230/IC2818"
+   },
+   "duration": "1980",
+   "remarks": {
+    "number": "0",
+    "remark": []
+   },
+   "alerts": {
+    "number": "0",
+    "alert": []
+   }
+  },
+  {
+   "id": "2",
+   "departure": {
+    "delay": "0",
+    "station": "Brussels-Central",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008813003",
+     "id": "BE.NMBS.008813003",
+     "name": "Brussels-Central",
+     "locationX": "4.356801",
+     "locationY": "50.845658",
+     "standardname": "Brussel-Centraal/Bruxelles-Central"
+    },
+    "time": "1798659180",
+    "vehicle": "BE.NMBS.IC419",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC419",
+     "shortname": "IC 419",
+     "number": "419",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC419"
+    },
+    "platform": "1",
+    "platforminfo": {
+     "name": "1",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "stops": {
+     "number": "1",
+     "stop": [
+      {
+       "id": "0",
+       "station": "Brussels-North",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008812005",
+        "id": "BE.NMBS.008812005",
+        "name": "Brussels-North",
+        "locationX": "4.360846",
+        "locationY": "50.859663",
+        "standardname": "Brussel-Noord/Bruxelles-Nord"
+       },
+       "scheduledArrivalTime": "1798659420",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798659540",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      }
+     ]
+    },
+    "departureConnection": "http://irail.be/connections/8813003/20261230/IC419",
+    "direction": {
+     "name": "Leuven"
+    },
+    "left": "0",
+    "walking": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/low",
+     "name": "low"
+    }
+   },
+   "arrival": {
+    "delay": "0",
+    "station": "Leuven",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008833001",
+     "id": "BE.NMBS.008833001",
+     "name": "Leuven",
+     "locationX": "4.715866",
+     "locationY": "50.88228",
+     "standardname": "Leuven"
+    },
+    "time": "1798660560",
+    "vehicle": "BE.NMBS.IC419",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC419",
+     "shortname": "IC 419",
+     "number": "419",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC419"
+    },
+    "platform": "3",
+    "platforminfo": {
+     "name": "3",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "direction": {
+     "name": "Leuven"
+    },
+    "arrived": "0",
+    "walking": "0",
+    "departureConnection": "http://irail.be/connections/8833001/20261230/IC419"
+   },
+   "duration": "1380",
+   "remarks": {
+    "number": "0",
+    "remark": []
+   },
+   "alerts": {
+    "number": "0",
+    "alert": []
+   }
+  },
+  {
+   "id": "3",
+   "departure": {
+    "delay": "0",
+    "station": "Brussels-Central",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008813003",
+     "id": "BE.NMBS.008813003",
+     "name": "Brussels-Central",
+     "locationX": "4.356801",
+     "locationY": "50.845658",
+     "standardname": "Brussel-Centraal/Bruxelles-Central"
+    },
+    "time": "1798659420",
+    "vehicle": "BE.NMBS.IC1519",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC1519",
+     "shortname": "IC 1519",
+     "number": "1519",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC1519"
+    },
+    "platform": "1",
+    "platforminfo": {
+     "name": "1",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "stops": {
+     "number": "1",
+     "stop": [
+      {
+       "id": "0",
+       "station": "Brussels-North",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008812005",
+        "id": "BE.NMBS.008812005",
+        "name": "Brussels-North",
+        "locationX": "4.360846",
+        "locationY": "50.859663",
+        "standardname": "Brussel-Noord/Bruxelles-Nord"
+       },
+       "scheduledArrivalTime": "1798659660",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798659840",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      }
+     ]
+    },
+    "departureConnection": "http://irail.be/connections/8813003/20261230/IC1519",
+    "direction": {
+     "name": "Hasselt"
+    },
+    "left": "0",
+    "walking": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/low",
+     "name": "low"
+    }
+   },
+   "arrival": {
+    "delay": "0",
+    "station": "Leuven",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008833001",
+     "id": "BE.NMBS.008833001",
+     "name": "Leuven",
+     "locationX": "4.715866",
+     "locationY": "50.88228",
+     "standardname": "Leuven"
+    },
+    "time": "1798660860",
+    "vehicle": "BE.NMBS.IC1519",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC1519",
+     "shortname": "IC 1519",
+     "number": "1519",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC1519"
+    },
+    "platform": "4",
+    "platforminfo": {
+     "name": "4",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "direction": {
+     "name": "Hasselt"
+    },
+    "arrived": "0",
+    "walking": "0",
+    "departureConnection": "http://irail.be/connections/8833001/20261230/IC1519"
+   },
+   "duration": "1440",
+   "remarks": {
+    "number": "0",
+    "remark": []
+   },
+   "alerts": {
+    "number": "0",
+    "alert": []
+   }
+  },
+  {
+   "id": "4",
+   "departure": {
+    "delay": "0",
+    "station": "Brussels-Central",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008813003",
+     "id": "BE.NMBS.008813003",
+     "name": "Brussels-Central",
+     "locationX": "4.356801",
+     "locationY": "50.845658",
+     "standardname": "Brussel-Centraal/Bruxelles-Central"
+    },
+    "time": "1798660140",
+    "vehicle": "BE.NMBS.EC9281",
+    "vehicleinfo": {
+     "name": "BE.NMBS.EC9281",
+     "shortname": "EC 9281",
+     "number": "9281",
+     "type": "EC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/EC9281"
+    },
+    "platform": "3",
+    "platforminfo": {
+     "name": "3",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "stops": {
+     "number": "1",
+     "stop": [
+      {
+       "id": "0",
+       "station": "Brussels-North",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008812005",
+        "id": "BE.NMBS.008812005",
+        "name": "Brussels-North",
+        "locationX": "4.360846",
+        "locationY": "50.859663",
+        "standardname": "Brussel-Noord/Bruxelles-Nord"
+       },
+       "scheduledArrivalTime": "1798660380",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798660560",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      }
+     ]
+    },
+    "departureConnection": "http://irail.be/connections/8813003/20261230/EC9281",
+    "direction": {
+     "name": "Breda (NL) & Rotterdam Centraal (NL)"
+    },
+    "left": "0",
+    "walking": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/unknown",
+     "name": "unknown"
+    }
+   },
+   "arrival": {
+    "delay": "0",
+    "station": "Leuven",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008833001",
+     "id": "BE.NMBS.008833001",
+     "name": "Leuven",
+     "locationX": "4.715866",
+     "locationY": "50.88228",
+     "standardname": "Leuven"
+    },
+    "time": "1798662840",
+    "vehicle": "BE.NMBS.IC2620",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC2620",
+     "shortname": "IC 2620",
+     "number": "2620",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC2620"
+    },
+    "platform": "7",
+    "platforminfo": {
+     "name": "7",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "direction": {
+     "name": "Hasselt"
+    },
+    "arrived": "0",
+    "walking": "0",
+    "departureConnection": "http://irail.be/connections/8833001/20261230/IC2620"
+   },
+   "vias": {
+    "number": "1",
+    "via": [
+     {
+      "id": "0",
+      "arrival": {
+       "delay": "0",
+       "station": "Brussels Airport - Zaventem",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008819406",
+        "id": "BE.NMBS.008819406",
+        "name": "Brussels Airport - Zaventem",
+        "locationX": "4.482076",
+        "locationY": "50.896456",
+        "standardname": "Brussels Airport - Zaventem"
+       },
+       "time": "1798661220",
+       "vehicle": "BE.NMBS.EC9281",
+       "vehicleinfo": {
+        "name": "BE.NMBS.EC9281",
+        "shortname": "EC 9281",
+        "number": "9281",
+        "type": "EC",
+        "locationX": "0",
+        "locationY": "0",
+        "@id": "http://irail.be/vehicle/EC9281"
+       },
+       "platform": "2",
+       "platforminfo": {
+        "name": "2",
+        "normal": "1"
+       },
+       "canceled": "0",
+       "direction": {
+        "name": "Breda (NL) & Rotterdam Centraal (NL)"
+       },
+       "arrived": "0",
+       "walking": "0",
+       "departureConnection": "http://irail.be/connections/8819406/20261230/EC9281"
+      },
+      "departure": {
+       "delay": "0",
+       "station": "Brussels Airport - Zaventem",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008819406",
+        "id": "BE.NMBS.008819406",
+        "name": "Brussels Airport - Zaventem",
+        "locationX": "4.482076",
+        "locationY": "50.896456",
+        "standardname": "Brussels Airport - Zaventem"
+       },
+       "time": "1798662060",
+       "vehicle": "BE.NMBS.IC2620",
+       "vehicleinfo": {
+        "name": "BE.NMBS.IC2620",
+        "shortname": "IC 2620",
+        "number": "2620",
+        "type": "IC",
+        "locationX": "0",
+        "locationY": "0",
+        "@id": "http://irail.be/vehicle/IC2620"
+       },
+       "platform": "3",
+       "platforminfo": {
+        "name": "3",
+        "normal": "1"
+       },
+       "canceled": "0",
+       "stops": {
+        "number": "0",
+        "stop": []
+       },
+       "departureConnection": "http://irail.be/connections/8819406/20261230/IC2620",
+       "direction": {
+        "name": "Hasselt"
+       },
+       "left": "0",
+       "walking": "0",
+       "occupancy": {
+        "@id": "http://api.irail.be/terms/low",
+        "name": "low"
+       }
+      },
+      "timebetween": "840",
+      "station": "Brussels Airport - Zaventem",
+      "stationinfo": {
+       "@id": "http://irail.be/stations/NMBS/008819406",
+       "id": "BE.NMBS.008819406",
+       "name": "Brussels Airport - Zaventem",
+       "locationX": "4.482076",
+       "locationY": "50.896456",
+       "standardname": "Brussels Airport - Zaventem"
+      },
+      "vehicle": "BE.NMBS.IC2620",
+      "vehicleinfo": {
+       "name": "BE.NMBS.IC2620",
+       "shortname": "IC 2620",
+       "number": "2620",
+       "type": "IC",
+       "locationX": "0",
+       "locationY": "0",
+       "@id": "http://irail.be/vehicle/IC2620"
+      }
+     }
+    ]
+   },
+   "duration": "2700",
+   "remarks": {
+    "number": "0",
+    "remark": []
+   },
+   "alerts": {
+    "number": "0",
+    "alert": []
+   }
+  },
+  {
+   "id": "5",
+   "departure": {
+    "delay": "0",
+    "station": "Brussels-Central",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008813003",
+     "id": "BE.NMBS.008813003",
+     "name": "Brussels-Central",
+     "locationX": "4.356801",
+     "locationY": "50.845658",
+     "standardname": "Brussel-Centraal/Bruxelles-Central"
+    },
+    "time": "1798660860",
+    "vehicle": "BE.NMBS.IC519",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC519",
+     "shortname": "IC 519",
+     "number": "519",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC519"
+    },
+    "platform": "1",
+    "platforminfo": {
+     "name": "1",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "stops": {
+     "number": "2",
+     "stop": [
+      {
+       "id": "0",
+       "station": "Brussels-North",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008812005",
+        "id": "BE.NMBS.008812005",
+        "name": "Brussels-North",
+        "locationX": "4.360846",
+        "locationY": "50.859663",
+        "standardname": "Brussel-Noord/Bruxelles-Nord"
+       },
+       "scheduledArrivalTime": "1798661100",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798661400",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      },
+      {
+       "id": "1",
+       "station": "Diegem",
+       "stationinfo": {
+        "@id": "http://irail.be/stations/NMBS/008811213",
+        "id": "BE.NMBS.008811213",
+        "name": "Diegem",
+        "locationX": "4.442774",
+        "locationY": "50.890478",
+        "standardname": "Diegem"
+       },
+       "scheduledArrivalTime": "1798661880",
+       "arrivalCanceled": "0",
+       "scheduledDepartureTime": "1798662000",
+       "arrivalDelay": "0",
+       "departureDelay": "0",
+       "departureCanceled": "0",
+       "left": "0",
+       "arrived": "0",
+       "isExtraStop": "0",
+       "platform": "?",
+       "platforminfo": {
+        "name": "?",
+        "normal": "1"
+       }
+      }
+     ]
+    },
+    "departureConnection": "http://irail.be/connections/8813003/20261230/IC519",
+    "direction": {
+     "name": "Welkenraedt"
+    },
+    "left": "0",
+    "walking": "0",
+    "occupancy": {
+     "@id": "http://api.irail.be/terms/low",
+     "name": "low"
+    }
+   },
+   "arrival": {
+    "delay": "0",
+    "station": "Leuven",
+    "stationinfo": {
+     "@id": "http://irail.be/stations/NMBS/008833001",
+     "id": "BE.NMBS.008833001",
+     "name": "Leuven",
+     "locationX": "4.715866",
+     "locationY": "50.88228",
+     "standardname": "Leuven"
+    },
+    "time": "1798662960",
+    "vehicle": "BE.NMBS.IC519",
+    "vehicleinfo": {
+     "name": "BE.NMBS.IC519",
+     "shortname": "IC 519",
+     "number": "519",
+     "type": "IC",
+     "locationX": "0",
+     "locationY": "0",
+     "@id": "http://irail.be/vehicle/IC519"
+    },
+    "platform": "3",
+    "platforminfo": {
+     "name": "3",
+     "normal": "1"
+    },
+    "canceled": "0",
+    "direction": {
+     "name": "Welkenraedt"
+    },
+    "arrived": "0",
+    "walking": "0",
+    "departureConnection": "http://irail.be/connections/8833001/20261230/IC519"
+   },
+   "duration": "2100",
+   "remarks": {
+    "number": "0",
+    "remark": []
+   },
+   "alerts": {
+    "number": "1",
+    "alert": [
+     {
+      "id": "0",
+      "header": "Diegem",
+      "description": "On Wednesday 30/12 Infrabel is working on the track. The route and departure times of this train change. The travel planner takes these changes into account.",
+      "lead": "Diegem",
+      "startTime": "1798596000",
+      "endTime": "1798757940"
+     }
+    ]
+   }
+  }
+ ]
+}

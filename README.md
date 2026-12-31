@@ -19,8 +19,9 @@ It also covers stops, live departures and diversions of two other operators:
 - **Clear times.** Times are Belgian local time and always come with their offset, also around the
   switch to and from daylight saving time.
 
-It plans trips by train only, from station to station. For De Lijn and STIB/MIVB it knows what leaves
-from a stop, not how to get somewhere. No addresses, no fares, and no TEC.
+It plans trips by train, by one direct De Lijn line, or by a train with a De Lijn line before or after
+it. You say which stations and stops. For STIB/MIVB it only knows what leaves from a stop, not how to get
+somewhere. No addresses, no fares, and no TEC.
 
 ## Example questions
 
@@ -35,6 +36,7 @@ from a stop, not how to get somewhere. No addresses, no fares, and no TEC.
 | "When is the next tram 4 at the Korenmarkt in Ghent?" | `next_departures(stop="Gent Korenmarkt", line="T4")` |
 | "Quand passe le prochain tram 4 à la Bourse ?" | `next_departures(stop="Bourse", line="4")` |
 | "Is Rivierenhof Zuid in Deurne served at the moment?" | `stop_diversions(stop="Deurne Rivierenhof Zuid")` |
+| "I walk 5 minutes to Leuven Rector De Somerplein, take the bus to the station and then the train to Brussel-Centraal. When do I leave to be there by 18:30?" | `plan_commute(legs=[{"by": "De Lijn", "start": "Leuven Rector De Somerplein", "end": "Leuven Station"}, {"by": "train", "start": "Leuven", "end": "Brussel-Centraal"}], arrive_by="2026-12-30T18:30", minutes_before=5)` |
 
 These show how the tools are meant to be used. Whether Claude picks them this way hasn't been
 measured yet.
@@ -100,8 +102,9 @@ claude mcp add belgian-transit -- uvx --from git+https://github.com/OrfeoTerkuci
 | `find_stop` | `query`, `operator`, `limit` (1–50, default 5) | Stops of De Lijn and STIB/MIVB, best match first: name, coordinates, and the platforms or directions that belong to it. |
 | `next_departures` | `stop`, `operator`, `line`, `limit` (1–50, default 10) | The next buses, trams and metros: line, destination and platform, with the timetable time, live time, delay and cancellation as far as the operator gives them. |
 | `stop_diversions` | `stop`, `operator`, `language` | Works, diversions and disruptions at a stop: text, lines and platforms, and for De Lijn the period. |
+| `plan_commute` | `legs` (1–3, each with `by`, `start` and `end`), `depart_at` or `arrive_by`, `minutes_before`, `minutes_after`, `change_minutes` (default 5) | At most three options: when to leave and arrive, every ride, and the spare minutes at each change. Also what the timetable promises but isn't possible now, and why. |
 
-The last three cover De Lijn and STIB/MIVB, and every result says which operator it is from. De Lijn
+`find_stop`, `next_departures` and `stop_diversions` cover De Lijn and STIB/MIVB, and every result says which operator it is from. De Lijn
 needs a [key](docs/delijn-key.md). Without one, or if one operator can't be reached, you still get
 the other's answer, and `left_out` says what is missing and why.
 
@@ -116,6 +119,10 @@ the other's answer, and `left_out` says what is missing and why.
   time. Without a time, the tools start from now.
 - **Trains** are a type and number as the other tools return them, such as `IC 2607`, or just the
   number. iRail ignores the type, so `L 2607` gives the same train.
+- **`legs`** of `plan_commute` are a `train`, one `De Lijn` line, or a train with one De Lijn line before
+  it, after it, or both. A train trip with changes is one leg.
+- **`minutes_before`** and **`minutes_after`** are your own minutes on foot or by bike, and
+  `change_minutes` is what you need between a stop and a station. The server can't check them.
 - **`date`** is today or later, such as `2026-12-28`.
 - **`language`** is `en` (default), `nl`, `fr` or `de`, for the station names and messages in the
   result.
@@ -147,6 +154,20 @@ For De Lijn:
 - Without a live time, `live` and `delay_minutes` are empty: only the timetable is known.
 - Departures go about two hours ahead. You can't ask for a later time.
 - Stop names are Dutch only. A French or English name finds nothing.
+
+For `plan_commute`:
+- It doesn't choose stations or stops, and doesn't look for other routes. It can't change between two
+  buses or trams, and STIB/MIVB isn't included yet.
+- De Lijn's times go about two hours ahead. For later, it plans only the train and says when to be at the
+  station. The bus or tram ride then isn't counted, so with `arrive_by` you may need an earlier train.
+- Without a De Lijn key, or if De Lijn fails, it also plans only the train.
+- Each time is marked as live, from the timetable, or an estimate that includes your own minutes. iRail
+  sends the same for a train that is on time and one it knows nothing about, so a train without a delay
+  counts as timetable.
+- For rides that end where you get off, it asks De Lijn for the whole line, for at most six lines per
+  question. If that fails or there are more, the result names the lines it couldn't check. A line that
+  comes from that stop and goes back to it, as on a loop, can be missed if its destination has another name.
+- It saves nothing: no places, no routes. It gives no reminders.
 
 For STIB/MIVB:
 - It gives a live time, but no timetable time and no delay. `scheduled` and `delay_minutes` are then
@@ -180,7 +201,7 @@ The server checks these at startup. An invalid value stops it with a message nam
 
 ## Design notes
 
-[Design notes](docs/design-notes.md) covers station and stop matching, times, validation, retries, rate
+[Design notes](docs/design-notes.md) covers station and stop matching, commutes, times, validation, retries, rate
 limiting, caching, the De Lijn key, errors and logging.
 
 ## Development
@@ -210,15 +231,18 @@ uv run python scripts/record_fixtures.py
 The ones in `tests/fixtures/delijn/` are from 29 December 2026, with the links left out.
 `scripts/record_delijn_fixtures.py` records them again, and needs a De Lijn key. The ones in
 `tests/fixtures/stib/` are from the same day, for a few stops, and `scripts/record_stib_fixtures.py`
-records them without a key.
+records them without a key. The ones in `tests/fixtures/commute/` are from 30 December 2026, from De Lijn
+and iRail at the same moment, and `scripts/record_commute_fixtures.py` records them. Delays, cancellations
+and loops for `plan_commute` are mostly made up in its tests.
 
 CI (GitHub Actions) is set up to run the same checks on Ubuntu and Windows with Python 3.13, and on
 Ubuntu with Python 3.14.
 
 ## Roadmap
 
-These are not in the first version:
-- A door-to-door commute tool: from an address to the nearest station, with walking or bus time.
+These are not there yet:
+- STIB/MIVB in `plan_commute`.
+- Saved places, so you don't have to repeat your stations, stops and minutes.
 - The composition of a train: carriages, toilets, space for bikes.
 - An eval that measures whether Claude uses the tools well.
 - Publishing to PyPI, so a plain `uvx belgian-transit-mcp` works.

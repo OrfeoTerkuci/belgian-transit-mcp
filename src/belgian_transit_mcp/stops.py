@@ -2,11 +2,14 @@
 
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass
-from datetime import timedelta
-from typing import Literal
+from datetime import datetime, timedelta
+from typing import TYPE_CHECKING, Literal
 
 from belgian_transit_mcp.errors import InvalidInputError, NotFoundError
 from belgian_transit_mcp.names import ALL_WORDS, EXACT
+
+if TYPE_CHECKING:
+    from belgian_transit_mcp.stop_models import StopDeparture
 
 type Operator = Literal["De Lijn", "STIB/MIVB"]
 
@@ -46,6 +49,28 @@ class StopSearch:
     """Stops that only look or sound alike."""
     complete: bool
     """False if the operator found more than it returned."""
+
+
+@dataclass(frozen=True, slots=True)
+class Ride:
+    """One bus or tram, at the stop to get on and at the stop to get off."""
+
+    departure: "StopDeparture"
+    arrival: "StopDeparture"
+
+
+@dataclass(frozen=True, slots=True)
+class Rides:
+    """The direct rides between two stops."""
+
+    start: str
+    end: str
+    as_of: datetime
+    until: datetime
+    """Rides that arrive later than this aren't known yet."""
+    rides: tuple[Ride, ...]
+    unchecked: tuple[str, ...] = ()
+    """Lines that may also go there, but whose rides couldn't be followed to the end."""
 
 
 def resolve(query: str, searches: Sequence[StopSearch]) -> Stop:

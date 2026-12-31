@@ -429,11 +429,11 @@ async def test_logs_do_not_say_which_stop(
     change_passings(routes["waiting_times"], "0606", "4", change)
     await call(client, "find_stop", query="Bourse")
     await error(client, "next_departures", stop="Bourse")
-    await error(client, "next_departures", stop="0601", line="999")
+    await error(client, "next_departures", stop="0601", line="999x")
     await call(client, "stop_diversions", stop="Bourse")
     await error(client, "stop_diversions", stop="Kraainem Xqzv")
     log = capsys.readouterr().err
     assert "/rt/WaitingTimes" in log
     assert "unexpected response shape" in log
-    for private in ("bourse", "beurs", "kraainem", "0601", "0606", "1894", "999"):
+    for private in ("bourse", "beurs", "kraainem", "0601", "0606", "1894", "999x"):
         assert private not in log.lower()

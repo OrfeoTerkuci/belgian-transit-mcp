@@ -1,0 +1,733 @@
+{
+ "halteLijnrichtingen": [
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "303124",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "4",
+     "richting": "TERUG",
+     "omschrijving": "Bierbeek - Haasrode - Leuven - Wijgmaal"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "8",
+     "richting": "TERUG",
+     "omschrijving": "Vaalbeek - Haasrode - Leuven - Wijgmaal"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "10",
+     "richting": "HEEN",
+     "omschrijving": "Buitenringbus Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "11",
+     "richting": "HEEN",
+     "omschrijving": "Binnenringbus Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "12",
+     "richting": "TERUG",
+     "omschrijving": "Heverlee Campus - Leuven Station"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "20",
+     "richting": "HEEN",
+     "omschrijving": "Mechelen Station - Kampenhout - Leuven Station"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "21",
+     "richting": "HEEN",
+     "omschrijving": "Mechelen - Haacht - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "14",
+     "richting": "HEEN",
+     "omschrijving": "Aarschot - Rotselaar - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "36",
+     "richting": "TERUG",
+     "omschrijving": "Tremelo - Rotselaar - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "40",
+     "richting": "TERUG",
+     "omschrijving": "Diest - Tielt-Winge - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "44",
+     "richting": "TERUG",
+     "omschrijving": "Linden - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "60",
+     "richting": "TERUG",
+     "omschrijving": "Tienen - Boutersem - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "70",
+     "richting": "TERUG",
+     "omschrijving": "Groenendaal - Hoeilaart - Overijse - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "79",
+     "richting": "TERUG",
+     "omschrijving": "Ottenburg - Sint-Joris-Weert - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "80",
+     "richting": "HEEN",
+     "omschrijving": "Kraainem - Tervuren - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "81",
+     "richting": "HEEN",
+     "omschrijving": "Brussel - Sterrebeek - Leefdaal - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "90",
+     "richting": "HEEN",
+     "omschrijving": "Brussel Noord - Kortenberg - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "91",
+     "richting": "HEEN",
+     "omschrijving": "Zaventem Brussels Airport - Kortenberg - Everberg - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "92",
+     "richting": "HEEN",
+     "omschrijving": "Kraainem - Kortenberg - Erps-Kwerps - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "206",
+     "richting": "HEEN",
+     "omschrijving": "Kampenhout - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "406",
+     "richting": "TERUG",
+     "omschrijving": "Tielt-Winge Berg - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "426",
+     "richting": "TERUG",
+     "omschrijving": "Tienen - Attenrode - Kerkom - Lubbeek - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "537",
+     "richting": "HEEN",
+     "omschrijving": "Terlanen - Ottenburg - Oud-Heverlee -Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "539",
+     "richting": "HEEN",
+     "omschrijving": "Heverlee Woudlucht - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "557",
+     "richting": "HEEN",
+     "omschrijving": "Sterrebeek - Tervuren - Bertem - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "564",
+     "richting": "HEEN",
+     "omschrijving": "Tervuren - Duisburg - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "576",
+     "richting": "HEEN",
+     "omschrijving": "Kortenberg - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "577",
+     "richting": "HEEN",
+     "omschrijving": "Veltem-Beisem - Herent - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "595",
+     "richting": "HEEN",
+     "omschrijving": "Groenendaal - Hoeilaart - Overijse - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "609",
+     "richting": "TERUG",
+     "omschrijving": "Boutersem - Bierbeek - Haasrode - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "631",
+     "richting": "TERUG",
+     "omschrijving": "Haasrode - Heverlee - Leuven"
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "303136",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "70",
+     "richting": "HEEN",
+     "omschrijving": "Leuven - Overijse - Hoeilaart - Groenendaal"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "80",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Tervuren - Kraainem"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "81",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Leefdaal - Sterrebeek - Brussel"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "557",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Bertem - Tervuren - Sterrebeek"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "564",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Duisburg - Tervuren"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "595",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Overijse - Hoeilaart - Groenendaal"
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "306086",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "40",
+     "richting": "HEEN",
+     "omschrijving": "Leuven - Tielt-Winge - Diest"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "42",
+     "richting": "HEEN",
+     "omschrijving": "Leuven - Lubbeek - Tienen"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "44",
+     "richting": "HEEN",
+     "omschrijving": "Leuven - Linden"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "406",
+     "richting": "HEEN",
+     "omschrijving": "Leuven - Tielt-Winge Berg"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "426",
+     "richting": "HEEN",
+     "omschrijving": "Leuven - Lubbeek - Kerkom - Attenrode - Tienen"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "520",
+     "richting": "TERUG",
+     "omschrijving": "Heverlee - Leuven - Kessel-Lo - Linden"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "524",
+     "richting": "TERUG",
+     "omschrijving": "Heverlee - Leuven - Tielt-Winge"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "525",
+     "richting": "TERUG",
+     "omschrijving": "Heverlee - Leuven - Lubbeek Geestbeek"
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "308757",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "10",
+     "richting": "HEEN",
+     "omschrijving": "Buitenringbus Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "90",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Kortenberg - Brussel Noord"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "577",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Herent - Veltem-Beisem"
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "303148",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "11",
+     "richting": "HEEN",
+     "omschrijving": "Binnenringbus Leuven"
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "307331",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "12",
+     "richting": "HEEN",
+     "omschrijving": "Leuven Station - Heverlee Campus"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "79",
+     "richting": "HEEN",
+     "omschrijving": "Leuven - Sint-Joris-Weert - Ottenburg"
+    },
+    {
+     "entiteitnummer": "4",
+     "lijnnummer": "178",
+     "richting": "HEEN",
+     "omschrijving": "Maaseik - Brussel"
+    },
+    {
+     "entiteitnummer": "4",
+     "lijnnummer": "179",
+     "richting": "TERUG",
+     "omschrijving": "Bocholt - Brussel"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "537",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Oud-Heverlee - Ottenburg - Terlanen"
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "304909",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "4",
+     "lijnnummer": "178",
+     "richting": "TERUG",
+     "omschrijving": "Brussel - Maaseik"
+    },
+    {
+     "entiteitnummer": "4",
+     "lijnnummer": "179",
+     "richting": "HEEN",
+     "omschrijving": "Brussel - Bocholt"
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "303126",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "40",
+     "richting": "TERUG",
+     "omschrijving": "Diest - Tielt-Winge - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "41",
+     "richting": "TERUG",
+     "omschrijving": "Aarschot - Holsbeek - Kessel-Lo - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "42",
+     "richting": "TERUG",
+     "omschrijving": "Tienen - Lubbeek - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "43",
+     "richting": "TERUG",
+     "omschrijving": "Haasrode Brabanthal - Leuven Gasthuisberg Campus"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "406",
+     "richting": "TERUG",
+     "omschrijving": "Tielt-Winge Berg - Leuven"
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "303128",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "5",
+     "richting": "TERUG",
+     "omschrijving": "Heverlee Wetenschapspark - Bierbeek Sint-Kamillus"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "6",
+     "richting": "TERUG",
+     "omschrijving": "Heverlee Wetenschapspark - Bierbeek"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "43",
+     "richting": "HEEN",
+     "omschrijving": "Leuven Gasthuisberg Campus - Haasrode Brabanthal"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "60",
+     "richting": "HEEN",
+     "omschrijving": "Leuven - Boutersem - Tienen"
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "303129",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "1",
+     "richting": "TERUG",
+     "omschrijving": "Kessel-Lo Sparrenboslaan - Leuven - Bertem"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "5",
+     "richting": "HEEN",
+     "omschrijving": "Bierbeek Sint-Kamillus - Heverlee Wetenschapspark"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "6",
+     "richting": "HEEN",
+     "omschrijving": "Bierbeek - Heverlee Wetenschapspark"
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "303130",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "4",
+     "richting": "HEEN",
+     "omschrijving": "Wijgmaal - Leuven - Haasrode - Bierbeek"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "8",
+     "richting": "HEEN",
+     "omschrijving": "Wijgmaal - Leuven - Haasrode - Vaalbeek"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "597",
+     "richting": "HEEN",
+     "omschrijving": "Wakkerzeel - Leuven - Heverlee Sint-Albertus"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "609",
+     "richting": "HEEN",
+     "omschrijving": "Leuven - Haasrode - Bierbeek - Boutersem"
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "303131",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "2",
+     "richting": "HEEN",
+     "omschrijving": "Leuven - Heverlee"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "91",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Everberg - Kortenberg - Zaventem Brussels Airport"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "92",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Erps-Kwerps - Kortenberg - Kraainem"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "520",
+     "richting": "HEEN",
+     "omschrijving": "Linden - Kessel-Lo - Leuven - Heverlee"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "524",
+     "richting": "HEEN",
+     "omschrijving": "Tielt-Winge - Leuven - Heverlee"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "525",
+     "richting": "HEEN",
+     "omschrijving": "Lubbeek Geestbeek - Leuven - Heverlee"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "539",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Heverlee Woudlucht"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "576",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Kortenberg"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "631",
+     "richting": "HEEN",
+     "omschrijving": "Leuven - Heverlee - Haasrode"
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "303132",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "1",
+     "richting": "HEEN",
+     "omschrijving": "Bertem - Leuven - Kessel-Lo Sparrenboslaan"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "3",
+     "richting": "HEEN",
+     "omschrijving": "Herent - Leuven - Pellenberg"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "41",
+     "richting": "HEEN",
+     "omschrijving": "Leuven - Kessel-Lo - Holsbeek - Aarschot"
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "303134",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "3",
+     "richting": "TERUG",
+     "omschrijving": "Pellenberg - Leuven - Herent"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "4",
+     "richting": "TERUG",
+     "omschrijving": "Bierbeek - Haasrode - Leuven - Wijgmaal"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "8",
+     "richting": "TERUG",
+     "omschrijving": "Vaalbeek - Haasrode - Leuven - Wijgmaal"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "20",
+     "richting": "TERUG",
+     "omschrijving": "Leuven Station - Kampenhout - Mechelen Station"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "21",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Haacht - Mechelen"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "206",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Kampenhout"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "597",
+     "richting": "TERUG",
+     "omschrijving": "Heverlee Sint-Albertus - Leuven - Wakkerzeel"
+    }
+   ]
+  },
+  {
+   "halte": {
+    "entiteitnummer": "3",
+    "haltenummer": "303135",
+    "halteToegankelijkheden": [],
+    "hoofdHalte": null,
+    "bedieningsTypes": null
+   },
+   "lijnrichtingen": [
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "2",
+     "richting": "TERUG",
+     "omschrijving": "Heverlee - Leuven"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "14",
+     "richting": "TERUG",
+     "omschrijving": "Leuven - Rotselaar - Aarschot"
+    },
+    {
+     "entiteitnummer": "3",
+     "lijnnummer": "36",
+     "richting": "HEEN",
+     "omschrijving": "Leuven - Rotselaar - Tremelo"
+    }
+   ]
+  }
+ ]
+}

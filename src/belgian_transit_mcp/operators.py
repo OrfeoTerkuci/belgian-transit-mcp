@@ -13,8 +13,9 @@ from belgian_transit_mcp.errors import (
     UpstreamUnavailableError,
 )
 from belgian_transit_mcp.models import Language
+from belgian_transit_mcp.names import EXACT
 from belgian_transit_mcp.stop_models import LeftOut, StopBoard, StopMessages
-from belgian_transit_mcp.stops import Operator, Stop, StopSearch, resolve
+from belgian_transit_mcp.stops import Operator, Rides, Stop, StopSearch, resolve
 
 
 class StopOperator(Protocol):
@@ -26,9 +27,16 @@ class StopOperator(Protocol):
     async def aclose(self) -> None: ...
 
 
+class RideOperator(StopOperator, Protocol):
+    """An operator whose rides can be followed from stop to stop, which is only ``DeLijn``."""
+
+    async def rides(self, start: Stop, end: Stop) -> Rides: ...
+
+
 class Operators:
-    def __init__(self, delijn: StopOperator | None, stib: StopOperator) -> None:
+    def __init__(self, delijn: RideOperator | None, stib: StopOperator) -> None:
         """``delijn`` is ``None`` without a usable key. The rest doesn't need one."""
+        self._delijn = delijn
         self._all: dict[Operator, StopOperator | None] = {"De Lijn": delijn, "STIB/MIVB": stib}
 
     async def aclose(self) -> None:
@@ -68,6 +76,28 @@ class Operators:
         messages = await self._get(stop.operator).messages(stop, language)
         return messages.model_copy(update={"left_out": left_out})
 
+    async def ride_stop(self, name: str) -> Stop:
+        """The De Lijn stop that is meant, to get on or off."""
+        try:
+            return resolve(name, [await self._search("De Lijn", name)])
+        except NotFoundError:
+            try:
+                elsewhere = await self._search("STIB/MIVB", name)
+            except TransitError:
+                elsewhere = None
+            if elsewhere is not None and any(score == EXACT for _, score in elsewhere.matches):
+                raise InvalidInputError(
+                    f"{name!r} is a stop of STIB/MIVB. This tool only plans with trains and De "
+                    "Lijn. next_departures shows what leaves there."
+                ) from None
+            raise
+
+    async def rides(self, start: Stop, end: Stop) -> Rides:
+        """De Lijn's direct rides between two stops."""
+        if self._delijn is None:
+            raise _no_key()
+        return await self._delijn.rides(start, end)
+
     async def _resolve(self, name: str, only: Operator | None) -> tuple[Stop, list[LeftOut]]:
         searches, left_out = await self.search(name, only)
         try:
@@ -83,12 +113,15 @@ class Operators:
     def _get(self, operator: Operator) -> StopOperator:
         found = self._all[operator]
         if found is None:
-            raise ConfigError(
-                "De Lijn needs a free API key, and no usable one is set. To add one, the user can "
-                f"{DELIJN_KEY_HELP} in the MCP server's environment, and then restart the MCP "
-                "client."
-            )
+            raise _no_key()
         return found
+
+
+def _no_key() -> ConfigError:
+    return ConfigError(
+        "De Lijn needs a free API key, and no usable one is set. To add one, the user can "
+        f"{DELIJN_KEY_HELP} in the MCP server's environment, and then restart the MCP client."
+    )
 
 
 def explain(left_out: Sequence[LeftOut]) -> str:

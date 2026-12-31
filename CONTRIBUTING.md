@@ -39,7 +39,8 @@ uv run python scripts/record_fixtures.py
 ```
 
 `scripts/record_delijn_fixtures.py` does the same for De Lijn, and needs a
-[key](docs/delijn-key.md). `scripts/record_stib_fixtures.py` is for STIB/MIVB, without a key. It uses 3
+[key](docs/delijn-key.md), and so does `scripts/record_commute_fixtures.py`, which records De Lijn and
+iRail together for `plan_commute`. `scripts/record_stib_fixtures.py` is for STIB/MIVB, without a key. It uses 3
 of the 100 requests a day that its portal allows.
 
 The tests check exact times and trains, so update them when you record again. If a test needs

@@ -1,0 +1,142 @@
+{
+ "ritDoorkomsten": [
+  {
+   "ritnummer": "112",
+   "bestemming": "Leuven Station",
+   "plaatsBestemming": "Leuven Station",
+   "vias": [],
+   "bestemmingKort": "Leuven Station",
+   "doorkomsten": [
+    {
+     "doorkomstId": "2026-12-30_3091_112_57_303063",
+     "haltenummer": "303063",
+     "dienstregelingTijdstip": "2026-12-30T20:15:00",
+     "real-timeTijdstip": "2026-12-30T20:22:09",
+     "predictionStatussen": [
+      "REALTIME"
+     ]
+    },
+    {
+     "doorkomstId": "2026-12-30_3091_112_58_305442",
+     "haltenummer": "305442",
+     "dienstregelingTijdstip": "2026-12-30T20:16:00",
+     "real-timeTijdstip": "2026-12-30T20:23:09",
+     "predictionStatussen": [
+      "REALTIME"
+     ]
+    },
+    {
+     "doorkomstId": "2026-12-30_3091_112_59_303058",
+     "haltenummer": "303058",
+     "dienstregelingTijdstip": "2026-12-30T20:18:00",
+     "real-timeTijdstip": "2026-12-30T20:25:09",
+     "predictionStatussen": [
+      "REALTIME"
+     ]
+    },
+    {
+     "doorkomstId": "2026-12-30_3091_112_60_304909",
+     "haltenummer": "304909",
+     "dienstregelingTijdstip": "2026-12-30T20:20:00",
+     "real-timeTijdstip": "2026-12-30T20:27:09",
+     "predictionStatussen": [
+      "REALTIME"
+     ]
+    }
+   ]
+  },
+  {
+   "ritnummer": "116",
+   "bestemming": "Leuven Station",
+   "plaatsBestemming": "Leuven Station",
+   "vias": [],
+   "bestemmingKort": "Leuven Station",
+   "doorkomsten": [
+    {
+     "doorkomstId": "2026-12-30_3091_116_57_303063",
+     "haltenummer": "303063",
+     "dienstregelingTijdstip": "2026-12-30T21:15:00",
+     "real-timeTijdstip": "2026-12-30T21:15:00",
+     "predictionStatussen": [
+      "REALTIME"
+     ]
+    },
+    {
+     "doorkomstId": "2026-12-30_3091_116_58_305442",
+     "haltenummer": "305442",
+     "dienstregelingTijdstip": "2026-12-30T21:16:00",
+     "real-timeTijdstip": "2026-12-30T21:16:00",
+     "predictionStatussen": [
+      "REALTIME"
+     ]
+    },
+    {
+     "doorkomstId": "2026-12-30_3091_116_59_303058",
+     "haltenummer": "303058",
+     "dienstregelingTijdstip": "2026-12-30T21:18:00",
+     "real-timeTijdstip": "2026-12-30T21:18:00",
+     "predictionStatussen": [
+      "REALTIME"
+     ]
+    },
+    {
+     "doorkomstId": "2026-12-30_3091_116_60_304909",
+     "haltenummer": "304909",
+     "dienstregelingTijdstip": "2026-12-30T21:20:00",
+     "real-timeTijdstip": "2026-12-30T21:20:00",
+     "predictionStatussen": [
+      "REALTIME"
+     ]
+    }
+   ]
+  },
+  {
+   "ritnummer": "120",
+   "bestemming": "Leuven Station",
+   "plaatsBestemming": "Leuven Station",
+   "vias": [],
+   "bestemmingKort": "Leuven Station",
+   "doorkomsten": [
+    {
+     "doorkomstId": "2026-12-30_3091_120_57_303063",
+     "haltenummer": "303063",
+     "dienstregelingTijdstip": "2026-12-30T22:15:00",
+     "real-timeTijdstip": "2026-12-30T22:15:00",
+     "predictionStatussen": [
+      "REALTIME"
+     ]
+    },
+    {
+     "doorkomstId": "2026-12-30_3091_120_58_305442",
+     "haltenummer": "305442",
+     "dienstregelingTijdstip": "2026-12-30T22:16:00",
+     "real-timeTijdstip": "2026-12-30T22:16:00",
+     "predictionStatussen": [
+      "REALTIME"
+     ]
+    },
+    {
+     "doorkomstId": "2026-12-30_3091_120_59_303058",
+     "haltenummer": "303058",
+     "dienstregelingTijdstip": "2026-12-30T22:18:00",
+     "real-timeTijdstip": "2026-12-30T22:18:00",
+     "predictionStatussen": [
+      "REALTIME"
+     ]
+    },
+    {
+     "doorkomstId": "2026-12-30_3091_120_60_304909",
+     "haltenummer": "304909",
+     "dienstregelingTijdstip": "2026-12-30T22:20:00",
+     "real-timeTijdstip": "2026-12-30T22:20:00",
+     "predictionStatussen": [
+      "REALTIME"
+     ]
+    }
+   ]
+  }
+ ],
+ "doorkomstNotas": [],
+ "ritNotas": [],
+ "omleidingen": []
+}

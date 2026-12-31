@@ -7,8 +7,8 @@ How the server is built, and why. Paths are relative to `src/belgian_transit_mcp
 `stib.py`. Both turn their stops into the form in `stops.py` and their answers into the models in
 `stop_models.py`, and `operators.py` searches them together. With `irail.py` they share only the HTTP
 client, the caches and the name comparison (`names.py`). `stations.py` and `times.py` don't
-know about HTTP or MCP, so a later tool, such as a door-to-door commute planner, can use the same
-parts.
+know about HTTP or MCP. `commute.py` combines trains and De Lijn for `plan_commute`, and gets everything
+through `irail.py` and `operators.py`.
 
 **Finding a station.** `StationIndex` (`stations.py`) searches the full station list locally, which
 is cached for a day. iRail can match names itself, but doesn't say when a name is ambiguous.
@@ -49,6 +49,27 @@ really sends:
   which can differ from the region of the stop.
 - The search swaps latitude and longitude. In Belgium the latitude is always the larger one, so the
   server orders them itself.
+
+**Following a De Lijn ride.** De Lijn has no trip planner, but `plan_commute` needs the arrival time. The
+server takes the boards of both stops and matches the rides: same operating day, region, line, direction
+and trip number (`ritnummer`).
+- `doorkomstId`, such as `2026-12-29_1510_142_1_108056`, has the place of the stop in the ride as its
+  fourth part. On 30 December 2026, 178 of 598 rides on the boards of nine stops were at two or more of
+  them, and that number rose with the planned time in all of them. So it tells which way a ride goes.
+- A ride can call at a stop twice, at two platforms with the same name or on a loop. The server takes the
+  last place to get on and the first place to get off after it. None of those rides called twice at the
+  same platform, so loops are only tested with made-up data.
+- A board has departures only, so a ride that ends at a stop isn't on it. Line 91 to Leuven Station isn't
+  on the board of Leuven Station. For lines with rides on the first board that aren't explained by the
+  second, the server asks which lines serve the stop (`lijnrichtingen`, kept for a day), and then for the
+  rides of those lines (`lijnen/…/real-time`). That has every stop of a ride with De Lijn's own live time,
+  the last one included, so the arrival isn't derived from the delay at the first stop.
+- That is a request per line, so it skips lines that come from the stop, unless their destination looks
+  like it, and rides that would arrive after the two hours. It follows at most six lines, first the ones
+  that leave first. Lines it couldn't check are named in the result.
+- Boards go two hours ahead by the timetable, or less if a platform has more than 50 departures. A ride
+  that arrives after that isn't on the second board. The result then says that it isn't known, not that
+  there is none.
 
 **De Lijn messages.** Diversions come from `berichten` (messages), not from `omleidingen`
 (diversions): only the messages say what it means for this stop, such as "No service at this stop
@@ -91,6 +112,25 @@ doesn't guess the rest from the text: `kind` is always `general`.
 **Arriving on time.** For `arrive_by`, the server returns the last trips that iRail finds, not the
 first, because someone who has to be there by 9:00 rarely wants the 7:55 arrival. iRail's own
 `results` parameter keeps the first ones, so the server doesn't use it.
+
+**Planning a commute.** `plan_commute` takes the route as a list of legs, each marked as train or De Lijn.
+With only an origin and a destination, the server would have to guess whether "Leuven Station" is a stop or
+a station.
+- For each train, it takes the last ride that still makes it and the first ride after it. It leaves out
+  an option if another one leaves no earlier and arrives no later.
+- It does this twice: by the best known times without what is cancelled, and by the timetable. What only
+  works by the timetable goes into `not_possible`, with the reason. That way someone hears that their usual
+  bus is too late, instead of only seeing another one.
+- The time to change between a stop and a station isn't in the data. It is 5 minutes unless the user
+  gives another number, and the result says so. iRail chooses the changes between trains itself, so
+  there the result only gives the minutes, and a warning if a delay leaves fewer than 3.
+- If a ride isn't known, `leave_at` or `arrive_at` is empty, so the time of the train can't pass for the
+  whole trip. This also happens without a key or if De Lijn fails, because the train is still useful.
+- iRail sends a delay of 0 both for a train that is on time and for one it knows nothing about. Here a
+  time only counts as live if there is a delay.
+- One question costs at most one request for trips and, for each De Lijn ride, two searches, two boards,
+  the lines at a stop, six lines and the line numbers. Searches, lines at a stop and numbers are kept for a
+  day.
 
 **Changes.** `transfer_minutes` is computed from the expected times, not the timetable. A delay that
 breaks a connection shows up as a negative number.

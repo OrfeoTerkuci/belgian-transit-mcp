@@ -1,0 +1,295 @@
+{
+ "halteDoorkomstenLijst": [
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "305442",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-30_3043_224_9_305442",
+       "entiteitnummer": "3",
+       "lijnnummer": 43,
+       "richting": "HEEN",
+       "ritnummer": "224",
+       "bestemming": "Haasrode Brabanthal",
+       "plaatsBestemming": "Haasrode Brabanthal",
+       "vias": [],
+       "bestemmingKort": "Haasrode Research",
+       "dienstregelingTijdstip": "2026-12-30T20:15:00",
+       "real-timeTijdstip": "2026-12-30T20:16:53",
+       "vrtnum": "2703",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-30_3091_112_58_305442",
+       "entiteitnummer": "3",
+       "lijnnummer": 91,
+       "richting": "HEEN",
+       "ritnummer": "112",
+       "bestemming": "Leuven Station",
+       "plaatsBestemming": "Leuven Station",
+       "vias": [],
+       "bestemmingKort": "Leuven Station",
+       "dienstregelingTijdstip": "2026-12-30T20:16:00",
+       "real-timeTijdstip": "2026-12-30T20:22:52",
+       "vrtnum": "2430",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-30_3003_224_17_305442",
+       "entiteitnummer": "3",
+       "lijnnummer": 3,
+       "richting": "HEEN",
+       "ritnummer": "224",
+       "bestemming": "Pellenberg Kliniek",
+       "plaatsBestemming": "Pellenberg Kliniek",
+       "vias": [],
+       "bestemmingKort": "Pellenberg Kliniek",
+       "dienstregelingTijdstip": "2026-12-30T20:21:00",
+       "real-timeTijdstip": "2026-12-30T20:22:12",
+       "vrtnum": "2719",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-30_3005_109_11_305442",
+       "entiteitnummer": "3",
+       "lijnnummer": 5,
+       "richting": "TERUG",
+       "ritnummer": "109",
+       "bestemming": "Bierbeek Sint-Kamillus",
+       "plaatsBestemming": "Bierbeek Sint-Kamillus",
+       "vias": [],
+       "bestemmingKort": "Bierbeek St-Kamill",
+       "dienstregelingTijdstip": "2026-12-30T20:25:00",
+       "real-timeTijdstip": "2026-12-30T20:27:14",
+       "vrtnum": "5410",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-30_3001_220_12_305442",
+       "entiteitnummer": "3",
+       "lijnnummer": 1,
+       "richting": "HEEN",
+       "ritnummer": "220",
+       "bestemming": "Kessel-Lo Sparrenboslaan",
+       "plaatsBestemming": "Kessel-Lo Sparrenboslaan",
+       "vias": [],
+       "bestemmingKort": "Kessel-Lo Sparrenb",
+       "dienstregelingTijdstip": "2026-12-30T20:25:00",
+       "real-timeTijdstip": "2026-12-30T20:26:01",
+       "vrtnum": "5433",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-30_3008_104_19_305442",
+       "entiteitnummer": "3",
+       "lijnnummer": 8,
+       "richting": "HEEN",
+       "ritnummer": "104",
+       "bestemming": "Vaalbeek Gemeentehuis",
+       "plaatsBestemming": "Vaalbeek Gemeentehuis",
+       "vias": [],
+       "bestemmingKort": "Vaalbeek",
+       "dienstregelingTijdstip": "2026-12-30T20:26:00",
+       "real-timeTijdstip": "2026-12-30T20:26:58",
+       "vrtnum": "656096",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-30_3040_128_8_305442",
+       "entiteitnummer": "3",
+       "lijnnummer": 40,
+       "richting": "HEEN",
+       "ritnummer": "128",
+       "bestemming": "Diest Station",
+       "plaatsBestemming": "Diest Station",
+       "vias": [],
+       "bestemmingKort": "Diest Station",
+       "dienstregelingTijdstip": "2026-12-30T20:28:00",
+       "real-timeTijdstip": "2026-12-30T20:28:00",
+       "vrtnum": "331540",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-30_3002_225_15_305442",
+       "entiteitnummer": "3",
+       "lijnnummer": 2,
+       "richting": "TERUG",
+       "ritnummer": "225",
+       "bestemming": "Leuven Engels Plein",
+       "plaatsBestemming": "Leuven Engels Plein",
+       "vias": [],
+       "bestemmingKort": "Leuven Vaartkom",
+       "dienstregelingTijdstip": "2026-12-30T20:33:00",
+       "real-timeTijdstip": "2026-12-30T20:33:00",
+       "vrtnum": "5416",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-30_3091_116_58_305442",
+       "entiteitnummer": "3",
+       "lijnnummer": 91,
+       "richting": "HEEN",
+       "ritnummer": "116",
+       "bestemming": "Leuven Station",
+       "plaatsBestemming": "Leuven Station",
+       "vias": [],
+       "bestemmingKort": "Leuven Station",
+       "dienstregelingTijdstip": "2026-12-30T21:16:00",
+       "real-timeTijdstip": "2026-12-30T21:16:00",
+       "vrtnum": "618053",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "305444",
+     "doorkomsten": []
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  },
+  {
+   "halteDoorkomsten": [
+    {
+     "haltenummer": "305443",
+     "doorkomsten": [
+      {
+       "doorkomstId": "2026-12-30_3092_117_3_305443",
+       "entiteitnummer": "3",
+       "lijnnummer": 92,
+       "richting": "TERUG",
+       "ritnummer": "117",
+       "bestemming": "Kraainem Metro",
+       "plaatsBestemming": "Kraainem Metro",
+       "vias": [],
+       "bestemmingKort": "Kraainem Metro",
+       "bestemmingKortFrans": "Woluwe-Saint-Lambe",
+       "dienstregelingTijdstip": "2026-12-30T20:13:00",
+       "real-timeTijdstip": "2026-12-30T20:14:58",
+       "vrtnum": "645128",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-30_3041_225_15_305443",
+       "entiteitnummer": "3",
+       "lijnnummer": 41,
+       "richting": "TERUG",
+       "ritnummer": "225",
+       "bestemming": "Leuven Gasthuisberg",
+       "plaatsBestemming": "Leuven Gasthuisberg",
+       "vias": [],
+       "bestemmingKort": "Leuven Gasthuisb",
+       "dienstregelingTijdstip": "2026-12-30T20:19:00",
+       "real-timeTijdstip": "2026-12-30T20:21:27",
+       "vrtnum": "2619",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-30_3001_225_13_305443",
+       "entiteitnummer": "3",
+       "lijnnummer": 1,
+       "richting": "TERUG",
+       "ritnummer": "225",
+       "bestemming": "Bertem Koppelstraat",
+       "plaatsBestemming": "Bertem Koppelstraat",
+       "vias": [],
+       "bestemmingKort": "Bertem Voer",
+       "dienstregelingTijdstip": "2026-12-30T20:26:00",
+       "real-timeTijdstip": "2026-12-30T20:26:17",
+       "vrtnum": "5423",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-30_3040_125_48_305443",
+       "entiteitnummer": "3",
+       "lijnnummer": 40,
+       "richting": "TERUG",
+       "ritnummer": "125",
+       "bestemming": "Leuven Gasthuisberg",
+       "plaatsBestemming": "Leuven Gasthuisberg",
+       "vias": [],
+       "bestemmingKort": "Leuven Gasthuisb",
+       "dienstregelingTijdstip": "2026-12-30T20:29:00",
+       "real-timeTijdstip": "2026-12-30T20:30:54",
+       "vrtnum": "2721",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-30_3005_112_18_305443",
+       "entiteitnummer": "3",
+       "lijnnummer": 5,
+       "richting": "HEEN",
+       "ritnummer": "112",
+       "bestemming": "Heverlee Wetenschapspark",
+       "plaatsBestemming": "Heverlee Wetenschapspark",
+       "vias": [],
+       "bestemmingKort": "Heverlee Wet.park",
+       "dienstregelingTijdstip": "2026-12-30T20:30:00",
+       "real-timeTijdstip": "2026-12-30T20:29:57",
+       "vrtnum": "656111",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      },
+      {
+       "doorkomstId": "2026-12-30_3008_105_27_305443",
+       "entiteitnummer": "3",
+       "lijnnummer": 8,
+       "richting": "TERUG",
+       "ritnummer": "105",
+       "bestemming": "Wijgmaal Wijveld",
+       "plaatsBestemming": "Wijgmaal Wijveld",
+       "vias": [],
+       "bestemmingKort": "Wijgmaal Wijveld",
+       "dienstregelingTijdstip": "2026-12-30T20:34:00",
+       "real-timeTijdstip": "2026-12-30T20:38:08",
+       "vrtnum": "656112",
+       "predictionStatussen": [
+        "REALTIME"
+       ]
+      }
+     ]
+    }
+   ],
+   "doorkomstNotas": [],
+   "ritNotas": [],
+   "omleidingen": []
+  }
+ ]
+}

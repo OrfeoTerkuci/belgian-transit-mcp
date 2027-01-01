@@ -14,11 +14,15 @@ through `irail.py` and `operators.py`.
 is cached for a day. iRail can match names itself, but doesn't say when a name is ambiguous.
 - It compares names without accents, punctuation or capitals, in Dutch, French and English, and
   treats "Sint", "Saint" and "St" as the same word.
+- It ignores words that people add, such as "station", "railway station" or "gare de". A few names have
+  one themselves, such as "Vienna Main Station", and are found with and without it. "Central Station"
+  alone is therefore unclear, and not the one in Prague. "Bus station" stays as it is.
 - An exact name wins: "Halle" is Halle, whatever else starts that way. Part of a name only works
   if it fits one station.
 - Typos are only considered if nothing else matches, and only accepted if one station is clearly
   the closest.
-- Otherwise the error lists the options with their ids, so the model can ask or choose. Guessing
+- Otherwise the error lists the options with their ids, and says to ask the user, unless the
+  conversation already makes it clear. Guessing
   "Gent-Sint-Pieters" for "Gent" would be right most of the time, and wrong without anyone noticing.
 
 Every result names the station that was used.
@@ -118,6 +122,10 @@ With only an origin and a destination, the server would have to guess whether "L
 a station.
 - For each train, it takes the last ride that still makes it and the first ride after it. It leaves out
   an option if another one leaves no earlier and arrives no later.
+- The last ride is right for "when do I leave", but not for "I take the bus now". `earlier_rides`
+  therefore counts the other rides that make the same train, and lists up to three: the first ones to
+  leave, or with `arrive_by` the last ones before the ride shown. They come from the same boards, so
+  they cost no extra requests. Cancelled rides and ones that the user can't catch any more aren't in it.
 - It does this twice: by the best known times without what is cancelled, and by the timetable. What only
   works by the timetable goes into `not_possible`, with the reason. That way someone hears that their usual
   bus is too late, instead of only seeing another one.
@@ -127,7 +135,8 @@ a station.
 - If a ride isn't known, `leave_at` or `arrive_at` is empty, so the time of the train can't pass for the
   whole trip. This also happens without a key or if De Lijn fails, because the train is still useful.
 - iRail sends a delay of 0 both for a train that is on time and for one it knows nothing about. Here a
-  time only counts as live if there is a delay.
+  time only counts as live if there is a delay. The train tools return the 0 as it is, and their
+  descriptions say what it can mean.
 - One question costs at most one request for trips and, for each De Lijn ride, two searches, two boards,
   the lines at a stop, six lines and the line numbers. Searches, lines at a stop and numbers are kept for a
   day.

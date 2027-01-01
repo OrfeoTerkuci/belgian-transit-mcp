@@ -6,7 +6,13 @@ from dataclasses import dataclass
 from belgian_transit_mcp.config import STATION_ID
 from belgian_transit_mcp.errors import InvalidInputError, NotFoundError
 from belgian_transit_mcp.models import Station
-from belgian_transit_mcp.names import EXACT, normalise, similarity, word_score
+from belgian_transit_mcp.names import (
+    EXACT,
+    normalise,
+    similarity,
+    without_station_words,
+    word_score,
+)
 
 CLEAR_LEAD = 0.05
 MAX_OPTIONS = 12
@@ -31,7 +37,9 @@ class StationIndex:
         if STATION_ID.fullmatch(query.strip()):
             station = self._by_id.get(query.strip())
             return [Match(station, EXACT)] if station else []
-        wanted = normalise(query)
+        # Names are searchable without such words too, for the few that have one: "Vienna Main
+        # Station". So "Central Station" fits every central station, not only the one in Prague.
+        wanted = without_station_words(normalise(query))
         if not wanted:
             return []
         matches = self._score(wanted, word_score) or self._score(wanted, similarity)
@@ -59,7 +67,8 @@ class StationIndex:
         more = f"; and {len(matches) - MAX_OPTIONS} more" if len(matches) > MAX_OPTIONS else ""
         raise InvalidInputError(
             f"{query!r} can be more than one station: {options}{more}. "
-            "Call again with the full name or id of one of them."
+            "Ask the user which one, unless the conversation already makes it clear. Then call "
+            "again with its full name or id."
         )
 
     def names(self, station: Station) -> frozenset[str]:
@@ -78,4 +87,5 @@ def _searchable_names(station: Station) -> frozenset[str]:
     names = station.names
     full = (station.name, names.nl, names.fr, names.en)
     # Bilingual names come as "Brussel-Zuid/Bruxelles-Midi": each half is a name of its own.
-    return frozenset(normalise(part) for name in full for part in (name, *name.split("/"))) - {""}
+    parts = {normalise(part) for name in full for part in (name, *name.split("/"))}
+    return frozenset(parts | {without_station_words(part) for part in parts}) - {""}

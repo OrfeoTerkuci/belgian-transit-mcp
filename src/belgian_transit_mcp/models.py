@@ -44,7 +44,12 @@ class Station(StationRef):
 
 
 class StationMatch(Station):
-    exact: bool = Field(description="True if the query is one of the station's full names.")
+    exact: bool = Field(
+        description=(
+            "True if the query is one of the station's full names, also with a word such as "
+            "station added."
+        )
+    )
 
 
 class StationMatches(OutputModel):
@@ -56,9 +61,17 @@ class StationMatches(OutputModel):
 class StopTime(OutputModel):
     scheduled: AwareDatetime
     expected: AwareDatetime | None = Field(
-        description="Scheduled time plus the current delay; None if cancelled."
+        description=(
+            "Scheduled time plus the current delay; None if cancelled. Equal to scheduled if no "
+            "delay is reported, which doesn't mean that the train is on time."
+        )
     )
-    delay_minutes: int
+    delay_minutes: int = Field(
+        description=(
+            "0 if the train is on time, but also if iRail knows nothing about it. Say that no "
+            "delay is reported, not that the train is on time."
+        )
+    )
     cancelled: bool
 
 

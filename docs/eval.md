@@ -43,6 +43,7 @@ Claude was not run again. Compare later runs with that column, because they use 
   answers did name the other stations. This is partly the server's fault, because it contradicts
   itself: its instructions say that the user can choose, but the error that lists the stations ends
   with "Call again with the full name or id of one of them." Claude did what the error says.
+  Since then, the error says to ask the user.
 - **`commute-three-legs`, 1 of 3 runs.** Claude planned a bus, a train and a tram in two overlapping
   parts, instead of one plan with three legs. It then looked up the bus separately.
 
@@ -52,7 +53,8 @@ Claude was not run again. Compare later runs with that column, because they use 
   help, that means it checks that Claude didn't call one, not what it said. For the price of a ticket,
   it gave an estimate from memory in all three runs, and said so.
   In one run of `commute-bus-train`, a pass, Claude said that the first bus it found left at 15:51.
-  There were earlier ones, but `plan_commute` only shows the last bus that makes each train.
+  There were earlier ones, but `plan_commute` only showed the last bus that makes each train. Since
+  then, it lists earlier ones too.
 - **Every choice that Claude makes for the user.** For a trip between two addresses, it assumed a
   street in Antwerp and picked the station. Looking up those trains is allowed, so the runs passed.
 - **How it does on real data.** The made-up network has only a few lines and stops, and

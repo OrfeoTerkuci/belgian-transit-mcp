@@ -14,6 +14,8 @@ from belgian_transit_mcp.commute_models import (
     CommutePart,
     CommutePlan,
     CommuteTime,
+    EarlierRide,
+    EarlierRides,
 )
 from belgian_transit_mcp.config import BRUSSELS
 from belgian_transit_mcp.delijn import BOARD_AHEAD
@@ -32,6 +34,7 @@ from belgian_transit_mcp.stop_models import StopDeparture
 from belgian_transit_mcp.stops import Ride, Stop
 
 MAX_OPTIONS = 3
+MAX_EARLIER = 3
 SHORT_TRAIN_CHANGE = 3
 """A delay that leaves fewer minutes than this to change trains gets a warning."""
 _ALL_TRIPS = 50
@@ -399,17 +402,45 @@ def _beats(view: View, one: _Option, other: _Option, *, first: bool) -> bool:
 
 def _before(view: View, limits: _Limits, train: _Part, line: _Line) -> _Part | _Unknown | None:
     """The last ride that makes the train. ``None`` if there is none."""
-    latest = train.departure.at(view) - limits.change
-    if not line.parts or latest > line.until:
+    if not line.parts or train.departure.at(view) - limits.change > line.until:
         return line.unknown()
-    rides = [
+    rides = _making(view, limits, train, line)
+    return max(rides, key=lambda r: r.departure.at(view), default=None)
+
+
+def _making(view: View, limits: _Limits, train: _Part, line: _Line) -> list[_Part]:
+    """The rides that the user can catch and that make the train."""
+    latest = train.departure.at(view) - limits.change
+    return [
         r
         for r in line.parts
         if (view == "timetable" or not r.broken)
         and r.departure.at(view) >= limits.ready
         and r.arrival.at(view) <= latest
     ]
-    return max(rides, key=lambda r: r.departure.at(view), default=None)
+
+
+def _earlier(option: _Option, limits: _Limits, line: _Line | None) -> EarlierRides | None:
+    """The other rides that make the same train now, and leave before the one in the option."""
+    chosen = option.before
+    if line is None or not isinstance(chosen, _Part):
+        return None
+    rides = sorted(
+        (
+            r
+            for r in _making("now", limits, option.main, line)
+            if r.departure.best < chosen.departure.best
+        ),
+        key=lambda r: r.departure.best,
+    )
+    if not rides:
+        return None
+    # Someone who leaves now wants the first ride; someone with a deadline, a little more margin.
+    listed = rides[:MAX_EARLIER] if limits.deadline is None else rides[-MAX_EARLIER:]
+    return EarlierRides(
+        total=len(rides),
+        rides=[EarlierRide(name=r.shown[0].name, departure=_time(r.departure, 0)) for r in listed],
+    )
 
 
 def _after(view: View, limits: _Limits, train: _Part, line: _Line) -> _Part | _Unknown | None:
@@ -483,7 +514,7 @@ def _result(
                 "it out to see the first options from now."
             )
         )
-    options = [_option(o, request, limits, []) for o in works]
+    options = [_option(o, request, limits, [], _earlier(o, limits, first)) for o in works]
     not_possible = [_option(o, request, limits, problems) for o, problems in broken]
     return CommutePlan(
         as_of=min(age for age in ages if age is not None),
@@ -530,7 +561,11 @@ def _notes(request: Request, shown: Sequence[_Option], works: Sequence[_Option])
 
 
 def _option(
-    option: _Option, request: Request, limits: _Limits, problems: Sequence[str]
+    option: _Option,
+    request: Request,
+    limits: _Limits,
+    problems: Sequence[str],
+    earlier: EarlierRides | None = None,
 ) -> CommuteOption:
     first, last = option.first.departure, option.last.arrival
     parts: list[CommutePart] = []
@@ -551,6 +586,8 @@ def _option(
             )
         else:
             head, *rest = part.shown
+            if part is option.before:
+                head = head.model_copy(update={"earlier_rides": earlier})
             if (
                 isinstance(previous, _Part)
                 and not previous.arrival.cancelled

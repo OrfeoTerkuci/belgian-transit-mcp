@@ -56,6 +56,23 @@ class CommuteCall(OutputModel):
     cancelled: bool
 
 
+class EarlierRide(OutputModel):
+    name: str | None = Field(description="The line, e.g. T1. None if De Lijn doesn't say.")
+    departure: CommuteTime
+
+
+class EarlierRides(OutputModel):
+    """Rides before the one shown that the user can still catch, and that make the same train."""
+
+    total: int = Field(description="Also those that aren't listed.")
+    rides: list[EarlierRide] = Field(
+        description=(
+            "At most three, in order: the first ones to leave, or with arrive_by the last ones "
+            "before the ride shown."
+        )
+    )
+
+
 class CommutePart(OutputModel):
     """One vehicle, or a walk between two stations."""
 
@@ -76,11 +93,22 @@ class CommutePart(OutputModel):
     unknown: str | None = Field(
         default=None, description="Why this ride's times aren't known. Tell the user."
     )
+    earlier_rides: EarlierRides | None = Field(
+        default=None,
+        description=(
+            "Only for a De Lijn ride before a train. The ride shown is the last one that makes "
+            "the train, not the first one that leaves. None if no earlier ride makes it too, and "
+            "always None in not_possible."
+        ),
+    )
 
 
 class CommuteOption(OutputModel):
     leave_at: CommuteTime | None = Field(
-        description="When to leave. None if the ride to the station isn't known yet."
+        description=(
+            "The latest time to leave for this option. None if the ride to the station isn't known "
+            "yet."
+        )
     )
     be_at_station_by: AwareDatetime | None = Field(
         description="Only set if leave_at is None. It leaves the changing time before the train."

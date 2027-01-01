@@ -257,6 +257,8 @@ class IRail:
     def _trains(self, line: _TrainLine, since: int, until: int) -> Iterator[_Train]:
         """The trains that leave their first station in this period."""
         phase = line.phase * 60
+        # Numbers count from here, so that "IC 2607" is always on its way. The same train can
+        # therefore have another number in another run, but never within one.
         # The latest that left at least a quarter of an hour before the server started.
         running = (self._opened - 900 - phase) // HALF_HOUR
         for slot in range(-(-(since - phase) // HALF_HOUR), (until - phase) // HALF_HOUR + 1):

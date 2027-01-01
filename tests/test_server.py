@@ -89,6 +89,14 @@ async def test_find_station(client: Client) -> None:
     ]
 
 
+async def test_a_delay_of_0_is_not_called_on_time(client: Client) -> None:
+    tools = {t.name: t for t in (await client.list_tools()).tools}
+    for name in ("next_trains", "plan_trip", "follow_train"):
+        tool = tools[name]
+        assert "not that the train is on time" in " ".join((tool.description or "").split())
+        assert "not that the train is on time" in json.dumps(tool.output_schema)
+
+
 async def test_find_station_lists_a_city(client: Client) -> None:
     result = await call(client, "find_station", query="Gent", limit=2)
     assert result["total"] > 2
@@ -174,6 +182,10 @@ class TestDisruptions:
             # A city with two stations
             (
                 "Charleroi",
+                ["Charleroi-Central - Marchienne-au-Pont", "Tamines - Charleroi-Central"],
+            ),
+            (
+                "gare de Charleroi",
                 ["Charleroi-Central - Marchienne-au-Pont", "Tamines - Charleroi-Central"],
             ),
             # Not a station

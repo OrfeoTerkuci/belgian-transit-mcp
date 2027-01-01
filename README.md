@@ -12,8 +12,8 @@ It also covers stops, live departures and diversions of two other operators:
 - **De Lijn**, the buses and trams of Flanders, with a free [De Lijn API key](docs/delijn-key.md).
 
 - **Names in three languages.** "Bruxelles-Midi", "Brussel-Zuid" and "Brussels South" are the same
-  station, and a small typo is fine. If a name fits several stations, the server lists them instead
-  of guessing.
+  station, and a small typo is fine. So is "Leuven station" or "gare de Namur". If a name fits several
+  stations, the server lists them instead of guessing.
 - **Live.** Every train has its scheduled time, its expected time, the delay, the platform, and
   whether it's cancelled.
 - **Clear times.** Times are Belgian local time and always come with their offset, also around the
@@ -103,7 +103,7 @@ claude mcp add belgian-transit -- uvx --from git+https://github.com/OrfeoTerkuci
 | `find_stop` | `query`, `operator`, `limit` (1–50, default 5) | Stops of De Lijn and STIB/MIVB, best match first: name, coordinates, and the platforms or directions that belong to it. |
 | `next_departures` | `stop`, `operator`, `line`, `limit` (1–50, default 10) | The next buses, trams and metros: line, destination and platform, with the timetable time, live time, delay and cancellation as far as the operator gives them. |
 | `stop_diversions` | `stop`, `operator`, `language` | Works, diversions and disruptions at a stop: text, lines and platforms, and for De Lijn the period. |
-| `plan_commute` | `legs` (1–3, each with `by`, `start` and `end`), `depart_at` or `arrive_by`, `minutes_before`, `minutes_after`, `change_minutes` (default 5) | At most three options: when to leave and arrive, every ride, and the spare minutes at each change. Also what the timetable promises but isn't possible now, and why. |
+| `plan_commute` | `legs` (1–3, each with `by`, `start` and `end`), `depart_at` or `arrive_by`, `minutes_before`, `minutes_after`, `change_minutes` (default 5) | At most three options: when to leave and arrive, every ride, and the spare minutes at each change. The De Lijn ride before a train is the last one that makes it, with up to three earlier ones. Also what the timetable promises but isn't possible now, and why. |
 
 `find_stop`, `next_departures` and `stop_diversions` cover De Lijn and STIB/MIVB, and every result says which operator it is from. De Lijn
 needs a [key](docs/delijn-key.md). Without one, or if one operator can't be reached, you still get
@@ -134,6 +134,8 @@ All tools are read-only and return structured output.
 
 - Without a time, `next_trains` covers the next hour. With a time, iRail returns about 50 trains
   from then on.
+- A delay of 0 can mean that a train is on time, or that iRail knows nothing about it. iRail sends the
+  same for both.
 - iRail fails for dates too far from today, because it doesn't have that timetable. It doesn't say
   where the limit is.
 - `follow_train` knows the last stop and the next one, not where the train is in between.

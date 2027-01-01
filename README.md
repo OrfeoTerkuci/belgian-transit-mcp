@@ -38,8 +38,9 @@ somewhere. No addresses, no fares, and no TEC.
 | "Is Rivierenhof Zuid in Deurne served at the moment?" | `stop_diversions(stop="Deurne Rivierenhof Zuid")` |
 | "I walk 5 minutes to Leuven Rector De Somerplein, take the bus to the station and then the train to Brussel-Centraal. When do I leave to be there by 18:30?" | `plan_commute(legs=[{"by": "De Lijn", "start": "Leuven Rector De Somerplein", "end": "Leuven Station"}, {"by": "train", "start": "Leuven", "end": "Brussel-Centraal"}], arrive_by="2026-12-30T18:30", minutes_before=5)` |
 
-These show how the tools are meant to be used. Whether Claude picks them this way hasn't been
-measured yet.
+These show how the tools are meant to be used. Whether Claude picks the right tool with the right
+arguments is measured with similar questions: in the [tool-use eval](#tool-use-eval), 84 of 90 runs
+passed (93%), or 87 after correcting one question.
 
 ## Quick start
 
@@ -186,6 +187,30 @@ For STIB/MIVB:
   network at once and keeps it for 30 seconds, so only the number of moments you ask at counts, not
   the number of stops. Past the limit, the tools say so.
 
+## Tool-use eval
+
+The tests show that the tools work. The eval measures whether Claude uses them well. It asks 30
+questions in Dutch, English and French, three times each. The server runs its real code on made-up
+responses, and plain code compares the tool calls with the expected ones.
+
+On 1 January 2027, with `claude-sonnet-5-6` at medium effort:
+
+| Questions | First score | Regraded |
+|---|---|---|
+| 8 about trains | 21/24 (88%) | 24/24 (100%) |
+| 7 about stops | 21/21 (100%) | 21/21 (100%) |
+| 9 about a commute | 26/27 (96%) | 26/27 (96%) |
+| 6 where Claude has to ask or say no | 16/18 (89%) | 16/18 (89%) |
+| **All 30** | **84/90 (93%)** | **87/90 (97%)** |
+
+Both scores are from the same calls. The regraded one also allows checking the De Lijn stop for a
+question about works around a station, which three runs did. Of the other three failed runs, two chose
+a station in Ghent instead of asking which one, and one split a commute into two plans.
+
+Only the tool calls are graded, not whether the answer is right. With three runs per question, a
+change of a few points can be chance. [More about the eval](docs/eval.md): what failed, its limits and
+how to run it.
+
 ## Configuration
 
 | Variable | Default | Meaning |
@@ -244,7 +269,6 @@ These are not there yet:
 - STIB/MIVB in `plan_commute`.
 - Saved places, so you don't have to repeat your stations, stops and minutes.
 - The composition of a train: carriages, toilets, space for bikes.
-- An eval that measures whether Claude uses the tools well.
 - Publishing to PyPI, so a plain `uvx belgian-transit-mcp` works.
 
 ## Contributing

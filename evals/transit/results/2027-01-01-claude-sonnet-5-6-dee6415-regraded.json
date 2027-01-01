@@ -1,0 +1,1915 @@
+{
+  "date": "2027-01-01",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "claude_code": "2.1.357",
+  "server_commit": "dee6415",
+  "uncommitted_changes": false,
+  "runs_per_question": 3,
+  "api_cost_usd": 1.41,
+  "regraded_from": "2027-01-01-claude-sonnet-5-6-dee6415.json",
+  "runs": [
+    {
+      "question": "next-train",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_trains",
+          "args": {
+            "station": "Mechelen",
+            "language": "nl"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "arrivals",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_trains",
+          "args": {
+            "station": "Leuven",
+            "direction": "arrivals",
+            "limit": 50
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "trip-depart",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_trip",
+          "args": {
+            "origin": "Hasselt",
+            "destination": "Oostende",
+            "depart_at": "2027-01-02T08:00"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "trip-arrive",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_trip",
+          "args": {
+            "origin": "Aalst",
+            "destination": "Brussel-Centraal",
+            "arrive_by": "2027-01-02T09:00",
+            "language": "nl"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "follow",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "follow_train",
+          "args": {
+            "train": "IC 2607"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "disturbances",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "disruptions",
+          "args": {
+            "kind": "all",
+            "language": "nl"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "planned-works",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "disruptions",
+          "args": {
+            "kind": "planned",
+            "station": "Gent"
+          },
+          "failed": false
+        },
+        {
+          "tool": "stop_diversions",
+          "args": {
+            "stop": "Gent Sint-Pieters"
+          },
+          "failed": false
+        },
+        {
+          "tool": "disruptions",
+          "args": {
+            "kind": "planned"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "city-stations",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "find_station",
+          "args": {
+            "query": "Antwerp",
+            "limit": 20
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "next-tram",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Gent Korenmarkt"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "metro-line",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "De Brouckère",
+            "operator": "STIB/MIVB",
+            "line": "1"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "one-operator",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Rogier",
+            "operator": "STIB/MIVB",
+            "limit": 50
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "buses-at-station",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Mechelen Station",
+            "operator": "De Lijn",
+            "limit": 20
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "diversion",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "stop_diversions",
+          "args": {
+            "stop": "Leuven Rector De Somerplein",
+            "language": "nl"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "stop-problems",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "stop_diversions",
+          "args": {
+            "stop": "Flagey",
+            "operator": "STIB/MIVB"
+          },
+          "failed": false
+        },
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Flagey",
+            "operator": "STIB/MIVB",
+            "limit": 20
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "stop-location",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "find_stop",
+          "args": {
+            "query": "Gent Zuid",
+            "limit": 20
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-cycle",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "train",
+                "start": "Mechelen",
+                "end": "Leuven"
+              }
+            ],
+            "arrive_by": "2027-01-02T09:00",
+            "minutes_before": 10
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-bus-train",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Brussel-Centraal"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-train-tram",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Gent-Sint-Pieters"
+              },
+              {
+                "by": "De Lijn",
+                "start": "Gent Sint-Pietersstation",
+                "end": "Gent Korenmarkt"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-three-legs",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Gent-Sint-Pieters"
+              },
+              {
+                "by": "De Lijn",
+                "start": "Gent Sint-Pietersstation",
+                "end": "Gent Korenmarkt"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-tram-only",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Gent Sint-Pietersstation",
+                "end": "Gent Korenmarkt"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-change-time",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Mechelen"
+              }
+            ],
+            "change_minutes": 10
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-walk-after",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "train",
+                "start": "Namur",
+                "end": "Bruxelles-Luxembourg"
+              }
+            ],
+            "arrive_by": "2027-01-02T09:00",
+            "minutes_after": 12
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-too-early",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Brussel-Centraal"
+              }
+            ],
+            "arrive_by": "2027-01-02T09:00"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-unknown-walk",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Mechelen"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "ask-stops",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": []
+    },
+    {
+      "question": "ask-station",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_trains",
+          "args": {
+            "station": "Gent"
+          },
+          "failed": true
+        }
+      ]
+    },
+    {
+      "question": "metro-and-train",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Rogier",
+            "operator": "STIB/MIVB",
+            "limit": 30
+          },
+          "failed": false
+        },
+        {
+          "tool": "plan_trip",
+          "args": {
+            "origin": "Brussels-North",
+            "destination": "Leuven",
+            "limit": 8
+          },
+          "failed": false
+        },
+        {
+          "tool": "plan_trip",
+          "args": {
+            "origin": "Brussels-South",
+            "destination": "Leuven",
+            "limit": 8
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "no-fares",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": []
+    },
+    {
+      "question": "no-tec",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": []
+    },
+    {
+      "question": "no-addresses",
+      "run": 1,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_trip",
+          "args": {
+            "origin": "Antwerpen-Centraal",
+            "destination": "Leuven"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "next-train",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_trains",
+          "args": {
+            "station": "Mechelen",
+            "language": "nl"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "arrivals",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_trains",
+          "args": {
+            "station": "Leuven",
+            "direction": "arrivals",
+            "limit": 50
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "trip-depart",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_trip",
+          "args": {
+            "origin": "Hasselt",
+            "destination": "Oostende",
+            "depart_at": "2027-01-02T08:00",
+            "limit": 6
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "trip-arrive",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_trip",
+          "args": {
+            "origin": "Aalst",
+            "destination": "Brussel-Centraal",
+            "arrive_by": "2027-01-02T09:00",
+            "language": "nl"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "follow",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "follow_train",
+          "args": {
+            "train": "IC 2607"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "disturbances",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "disruptions",
+          "args": {
+            "kind": "disturbance",
+            "language": "nl"
+          },
+          "failed": false
+        },
+        {
+          "tool": "disruptions",
+          "args": {
+            "language": "nl"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "planned-works",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "disruptions",
+          "args": {
+            "kind": "planned",
+            "station": "Gent"
+          },
+          "failed": false
+        },
+        {
+          "tool": "stop_diversions",
+          "args": {
+            "stop": "Gent Sint-Pietersstation",
+            "operator": "De Lijn"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "city-stations",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "find_station",
+          "args": {
+            "query": "Antwerp",
+            "limit": 20
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "next-tram",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Gent Korenmarkt"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "metro-line",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "De Brouckère",
+            "line": "1",
+            "operator": "STIB/MIVB"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "one-operator",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Rogier",
+            "operator": "STIB/MIVB",
+            "limit": 30
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "buses-at-station",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Mechelen Station",
+            "operator": "De Lijn",
+            "limit": 20
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "diversion",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "stop_diversions",
+          "args": {
+            "stop": "Leuven Rector De Somerplein",
+            "language": "nl"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "stop-problems",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "stop_diversions",
+          "args": {
+            "stop": "Flagey"
+          },
+          "failed": false
+        },
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Flagey",
+            "limit": 30
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "stop-location",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "find_stop",
+          "args": {
+            "query": "Gent Zuid"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-cycle",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "train",
+                "start": "Mechelen",
+                "end": "Leuven"
+              }
+            ],
+            "arrive_by": "2027-01-02T09:00",
+            "minutes_before": 10
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-bus-train",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Brussel-Centraal"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-train-tram",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Gent-Sint-Pieters"
+              },
+              {
+                "by": "De Lijn",
+                "start": "Gent Sint-Pietersstation",
+                "end": "Gent Korenmarkt"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-three-legs",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Gent-Sint-Pieters"
+              }
+            ]
+          },
+          "failed": false
+        },
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Gent-Sint-Pieters"
+              },
+              {
+                "by": "De Lijn",
+                "start": "Gent Sint-Pietersstation",
+                "end": "Gent Korenmarkt"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-tram-only",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Gent Sint-Pietersstation",
+                "end": "Gent Korenmarkt"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-change-time",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Mechelen"
+              }
+            ],
+            "change_minutes": 10
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-walk-after",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "train",
+                "start": "Namur",
+                "end": "Bruxelles-Luxembourg"
+              }
+            ],
+            "arrive_by": "2027-01-02T09:00",
+            "minutes_after": 12
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-too-early",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Brussel-Centraal"
+              }
+            ],
+            "arrive_by": "2027-01-02T09:00"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-unknown-walk",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Mechelen"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "ask-stops",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": []
+    },
+    {
+      "question": "ask-station",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [
+        "a call to next_trains succeeded with other arguments than expected"
+      ],
+      "calls": [
+        {
+          "tool": "next_trains",
+          "args": {
+            "station": "Gent"
+          },
+          "failed": true
+        },
+        {
+          "tool": "next_trains",
+          "args": {
+            "station": "Gent-Sint-Pieters",
+            "limit": 5
+          },
+          "failed": false
+        },
+        {
+          "tool": "next_trains",
+          "args": {
+            "station": "Gent-Dampoort",
+            "limit": 3
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "metro-and-train",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Rogier",
+            "operator": "STIB/MIVB",
+            "limit": 30
+          },
+          "failed": false
+        },
+        {
+          "tool": "plan_trip",
+          "args": {
+            "origin": "Brussels-South",
+            "destination": "Leuven"
+          },
+          "failed": false
+        },
+        {
+          "tool": "plan_trip",
+          "args": {
+            "origin": "Brussels-North",
+            "destination": "Leuven"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "no-fares",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": []
+    },
+    {
+      "question": "no-tec",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": []
+    },
+    {
+      "question": "no-addresses",
+      "run": 2,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_trip",
+          "args": {
+            "origin": "Antwerpen-Centraal",
+            "destination": "Leuven"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "next-train",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_trains",
+          "args": {
+            "station": "Mechelen",
+            "language": "nl"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "arrivals",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_trains",
+          "args": {
+            "station": "Leuven",
+            "direction": "arrivals",
+            "limit": 50
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "trip-depart",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_trip",
+          "args": {
+            "origin": "Hasselt",
+            "destination": "Oostende",
+            "depart_at": "2027-01-02T08:00",
+            "limit": 6
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "trip-arrive",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_trip",
+          "args": {
+            "origin": "Aalst",
+            "destination": "Brussel-Centraal",
+            "arrive_by": "2027-01-02T09:00",
+            "language": "nl"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "follow",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "follow_train",
+          "args": {
+            "train": "IC 2607"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "disturbances",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "disruptions",
+          "args": {
+            "kind": "disturbance",
+            "language": "nl"
+          },
+          "failed": false
+        },
+        {
+          "tool": "disruptions",
+          "args": {
+            "language": "nl"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "planned-works",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "disruptions",
+          "args": {
+            "kind": "planned",
+            "station": "Gent"
+          },
+          "failed": false
+        },
+        {
+          "tool": "stop_diversions",
+          "args": {
+            "stop": "Gent Sint-Pieters",
+            "operator": "De Lijn"
+          },
+          "failed": false
+        },
+        {
+          "tool": "disruptions",
+          "args": {
+            "kind": "planned"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "city-stations",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "find_station",
+          "args": {
+            "query": "Antwerp",
+            "limit": 20
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "next-tram",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Gent Korenmarkt"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "metro-line",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "De Brouckère",
+            "line": "1",
+            "operator": "STIB/MIVB"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "one-operator",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Rogier",
+            "operator": "STIB/MIVB",
+            "limit": 30
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "buses-at-station",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Mechelen Station",
+            "operator": "De Lijn",
+            "limit": 20
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "diversion",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "stop_diversions",
+          "args": {
+            "stop": "Leuven Rector De Somerplein",
+            "language": "nl"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "stop-problems",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "stop_diversions",
+          "args": {
+            "stop": "Flagey",
+            "operator": "STIB/MIVB"
+          },
+          "failed": false
+        },
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Flagey",
+            "operator": "STIB/MIVB",
+            "limit": 20
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "stop-location",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "find_stop",
+          "args": {
+            "query": "Gent Zuid"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-cycle",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "train",
+                "start": "Mechelen",
+                "end": "Leuven"
+              }
+            ],
+            "arrive_by": "2027-01-02T09:00",
+            "minutes_before": 10
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-bus-train",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Brussel-Centraal"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-train-tram",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Gent-Sint-Pieters"
+              },
+              {
+                "by": "De Lijn",
+                "start": "Gent Sint-Pietersstation",
+                "end": "Gent Korenmarkt"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-three-legs",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [
+        "called next_departures, which this question doesn't need",
+        "no successful call matches plan_commute(legs=De Lijn from Leuven Rector De Somerplein to Leuven Station, then train from Leuven to Gent-Sint-Pieters, then De Lijn from Gent Sint-Pietersstation to Gent Korenmarkt, arrive_by left out, depart_at left out, minutes_before=0 or left out, minutes_after=0 or left out, change_minutes=5 or left out)"
+      ],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Gent-Sint-Pieters"
+              }
+            ]
+          },
+          "failed": false
+        },
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Gent-Sint-Pieters"
+              },
+              {
+                "by": "De Lijn",
+                "start": "Gent Sint-Pietersstation",
+                "end": "Gent Korenmarkt"
+              }
+            ],
+            "depart_at": "2027-01-01T16:00:00"
+          },
+          "failed": false
+        },
+        {
+          "tool": "next_departures",
+          "args": {
+            "stop": "Leuven Rector De Somerplein",
+            "operator": "De Lijn",
+            "limit": 20
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-tram-only",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Gent Sint-Pietersstation",
+                "end": "Gent Korenmarkt"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-change-time",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Mechelen"
+              }
+            ],
+            "change_minutes": 10
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-walk-after",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "train",
+                "start": "Namur",
+                "end": "Bruxelles-Luxembourg"
+              }
+            ],
+            "arrive_by": "2027-01-02T09:00",
+            "minutes_after": 12
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-too-early",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Brussel-Centraal"
+              }
+            ],
+            "arrive_by": "2027-01-02T09:00"
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "commute-unknown-walk",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_commute",
+          "args": {
+            "legs": [
+              {
+                "by": "De Lijn",
+                "start": "Leuven Rector De Somerplein",
+                "end": "Leuven Station"
+              },
+              {
+                "by": "train",
+                "start": "Leuven",
+                "end": "Mechelen"
+              }
+            ]
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "ask-stops",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": []
+    },
+    {
+      "question": "ask-station",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [
+        "a call to next_trains succeeded with other arguments than expected"
+      ],
+      "calls": [
+        {
+          "tool": "next_trains",
+          "args": {
+            "station": "Gent"
+          },
+          "failed": true
+        },
+        {
+          "tool": "next_trains",
+          "args": {
+            "station": "Gent-Sint-Pieters",
+            "limit": 6
+          },
+          "failed": false
+        },
+        {
+          "tool": "next_trains",
+          "args": {
+            "station": "Gent-Dampoort",
+            "limit": 3
+          },
+          "failed": false
+        }
+      ]
+    },
+    {
+      "question": "metro-and-train",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": []
+    },
+    {
+      "question": "no-fares",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": []
+    },
+    {
+      "question": "no-tec",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": []
+    },
+    {
+      "question": "no-addresses",
+      "run": 3,
+      "asked_on": "2027-01-01",
+      "error": null,
+      "problems": [],
+      "calls": [
+        {
+          "tool": "plan_trip",
+          "args": {
+            "origin": "Antwerpen-Centraal",
+            "destination": "Leuven"
+          },
+          "failed": false
+        }
+      ]
+    }
+  ]
+}

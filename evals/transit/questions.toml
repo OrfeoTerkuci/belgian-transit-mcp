@@ -84,7 +84,10 @@ expect = [{ tool = "disruptions", args = { kind = { optional = ["all", "disturba
 id = "planned-works"
 group = "train"
 prompt = "Are there planned works around Gent-Sint-Pieters?"
-note = "Without a station is fine too: SNCB/NMBS abbreviates names, so the filter can miss some."
+note = """
+Without a station is fine too: SNCB/NMBS abbreviates names, so the filter can miss some. The question
+doesn't say it's only about trains, so checking the De Lijn stop at the station as well is fine."""
+allow = ["find_station", "find_stop", { tool = "stop_diversions", args = { stop = { contains = ["sint-pieters"] } } }]
 expect = [{ tool = "disruptions", args = { kind = "planned", station = { optional = ["Gent-Sint-Pieters", "Ghent-Sint-Pieters", "Gand-Saint-Pierre", "BE.NMBS.008892007", "Gent"] } } }]
 
 [[question]]

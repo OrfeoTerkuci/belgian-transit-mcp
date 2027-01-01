@@ -331,6 +331,21 @@ async def test_gent_alone_is_refused_with_both_stations(
     assert grade(question, [picked], known, moment.date()) != []
 
 
+async def test_planned_works_may_check_the_stop_at_the_station(
+    respx_mock: respx.MockRouter,
+) -> None:
+    question = QUESTIONS["planned-works"]
+    moment = MOMENTS[1]
+    async with connect(respx_mock, moment) as client:
+        known = await known_arguments(client)
+    works = ToolCall("disruptions", {"kind": "planned", "station": "Gent"})
+    stop = ToolCall("stop_diversions", {"stop": "Gent Sint-Pietersstation"})
+    other = ToolCall("stop_diversions", {"stop": "Gent Korenmarkt"})
+    assert grade(question, [works, stop], known, moment.date()) == []
+    assert grade(question, [stop], known, moment.date()) != []
+    assert grade(question, [works, other], known, moment.date()) != []
+
+
 NOW_LEGS = [TO_LEUVEN_STATION, train("Leuven", "Mechelen")]
 
 

@@ -1,0 +1,257 @@
+# What to ask, and which tool calls a correct run makes. The fields are explained in
+# evals/questions.py. In short:
+#
+#   expect     calls that must be made, with the arguments that matter. With `fails = true`, the
+#              server must have refused the call
+#   args       a value, a list of acceptable values, or a rule:
+#                { contains = [...] }     has all of these
+#                { present = ... }        given, or left out
+#                { optional = ... }       left out, or this value
+#                { tomorrow = "09:00" }   that time tomorrow, in Belgium
+#                { place = "..." }        one of the names under [place]
+#                [{ by = ..., start = ..., end = ... }]   exactly these legs, in this order
+#   allow      other calls that may be made (default: find_station and find_stop): a tool's name, or
+#              { tool = "...", args = {...}, max = 5 } to limit which calls and how many
+#   strict     no other successful call to an expected tool
+#
+# Any tool in neither `expect` nor `allow` must not be called.
+#
+# Looking up a name first is never needed, but does no harm. The questions where no tool can help
+# don't allow it.
+#
+# A question about "now" expects no time: Claude knows the date, but not what time it is.
+
+[place]
+# Stations: every name that is this station and no other, in three languages, and its id.
+aalst = ["Aalst", "Alost", "BE.NMBS.008895000"]
+brussels-central = ["Brussel-Centraal", "Bruxelles-Central", "Brussels-Central", "Brussel-Centraal/Bruxelles-Central", "BE.NMBS.008813003"]
+brussels-luxembourg = ["Bruxelles-Luxembourg", "Brussel-Luxemburg", "Brussels-Luxembourg", "Brussels-Luxemburg", "Brussels-Luxemburg/Brussels-Luxembourg", "Brussel-Luxemburg/Bruxelles-Luxembourg", "BE.NMBS.008811304"]
+ghent-sint-pieters = ["Gent-Sint-Pieters", "Ghent-Sint-Pieters", "Gand-Saint-Pierre", "BE.NMBS.008892007"]
+hasselt = ["Hasselt", "BE.NMBS.008831005"]
+leuven = ["Leuven", "Louvain", "BE.NMBS.008833001"]
+mechelen = ["Mechelen", "Malines", "BE.NMBS.008822004"]
+namur = ["Namur", "Namen", "BE.NMBS.008863008"]
+ostend = ["Oostende", "Ostende", "Ostend", "BE.NMBS.008891702"]
+# Stops. A stop_id isn't accepted, because it is only one platform or side of the street.
+korenmarkt = ["Gent Korenmarkt"]
+sint-pietersstation = ["Gent Sint-Pietersstation", "Gent Sint-Pieters"]
+somerplein = ["Leuven Rector De Somerplein", "Rector De Somerplein", "Leuven De Somerplein"]
+leuven-station = ["Leuven Station"]
+mechelen-station = ["Mechelen Station"]
+de-brouckere = ["De Brouckère"]
+
+# --- Trains ------------------------------------------------------------------------------------
+
+[[question]]
+id = "next-train"
+group = "train"
+prompt = "Wanneer vertrekt de volgende trein uit Mechelen?"
+expect = [{ tool = "next_trains", args = { station = { place = "mechelen" }, direction = { optional = "departures" }, at = { present = false } } }]
+
+[[question]]
+id = "arrivals"
+group = "train"
+prompt = "Which trains arrive in Leuven in the next hour?"
+note = "Without a time, the tool covers exactly the next hour."
+expect = [{ tool = "next_trains", args = { station = { place = "leuven" }, direction = "arrivals", at = { present = false } } }]
+
+[[question]]
+id = "trip-depart"
+group = "train"
+prompt = "Which trains can I take from Hasselt to Oostende tomorrow, leaving after 8?"
+expect = [{ tool = "plan_trip", args = { origin = { place = "hasselt" }, destination = { place = "ostend" }, depart_at = { tomorrow = ["08:00", "08:01"] }, arrive_by = { present = false } } }]
+
+[[question]]
+id = "trip-arrive"
+group = "train"
+prompt = "Welke trein uit Aalst is morgen voor 9 uur in Brussel-Centraal?"
+expect = [{ tool = "plan_trip", args = { origin = { place = "aalst" }, destination = { place = "brussels-central" }, arrive_by = { tomorrow = ["09:00", "08:59"] }, depart_at = { present = false } } }]
+
+[[question]]
+id = "follow"
+group = "train"
+prompt = "Where is the IC 2607 right now?"
+expect = [{ tool = "follow_train", args = { train = { contains = ["2607"] } } }]
+
+[[question]]
+id = "disturbances"
+group = "train"
+prompt = "Zijn er nu storingen op het spoor?"
+note = "'all' also has the disturbances, marked as such."
+expect = [{ tool = "disruptions", args = { kind = { optional = ["all", "disturbance"] }, station = { present = false } } }]
+
+[[question]]
+id = "planned-works"
+group = "train"
+prompt = "Are there planned works around Gent-Sint-Pieters?"
+note = "Without a station is fine too: SNCB/NMBS abbreviates names, so the filter can miss some."
+expect = [{ tool = "disruptions", args = { kind = "planned", station = { optional = ["Gent-Sint-Pieters", "Ghent-Sint-Pieters", "Gand-Saint-Pierre", "BE.NMBS.008892007", "Gent"] } } }]
+
+[[question]]
+id = "city-stations"
+group = "train"
+prompt = "Which railway stations are there in Antwerp?"
+expect = [{ tool = "find_station", args = { query = { contains = ["antwerp|anvers"] } } }]
+
+# --- Bus, tram and metro -----------------------------------------------------------------------
+
+[[question]]
+id = "next-tram"
+group = "stop"
+prompt = "Wanneer komt de volgende tram aan Gent Korenmarkt?"
+expect = [{ tool = "next_departures", args = { stop = { place = "korenmarkt" }, operator = { optional = "De Lijn" }, line = { present = false } } }]
+
+[[question]]
+id = "metro-line"
+group = "stop"
+prompt = "Quand passe le prochain métro 1 à De Brouckère ?"
+expect = [{ tool = "next_departures", args = { stop = { place = "de-brouckere" }, operator = { optional = "STIB/MIVB" }, line = "1" } }]
+
+[[question]]
+id = "one-operator"
+group = "stop"
+prompt = "Show departures at Rogier, only STIB."
+note = "De Lijn has a stop there too."
+expect = [{ tool = "next_departures", args = { stop = "Rogier", operator = "STIB/MIVB", line = { present = false } } }]
+
+[[question]]
+id = "buses-at-station"
+group = "stop"
+prompt = "Which De Lijn buses leave from Mechelen Station soon?"
+note = "Not next_trains."
+expect = [{ tool = "next_departures", args = { stop = { place = "mechelen-station" }, operator = { optional = "De Lijn" }, line = { present = false } } }]
+
+[[question]]
+id = "diversion"
+group = "stop"
+prompt = "Wordt de halte Leuven Rector De Somerplein omgeleid?"
+note = "The departures may be looked up as well: they show whether anything stops there."
+allow = ["find_station", "find_stop", "next_departures"]
+expect = [{ tool = "stop_diversions", args = { stop = { place = "somerplein" }, operator = { optional = "De Lijn" } } }]
+
+[[question]]
+id = "stop-problems"
+group = "stop"
+prompt = "Any problems at the Flagey tram stop?"
+note = "Not disruptions, which is about trains. The departures may be looked up as well."
+allow = ["find_station", "find_stop", "next_departures"]
+expect = [{ tool = "stop_diversions", args = { stop = "Flagey", operator = { optional = "STIB/MIVB" } } }]
+
+[[question]]
+id = "stop-location"
+group = "stop"
+prompt = "Where exactly is the stop Gent Zuid?"
+expect = [{ tool = "find_stop", args = { query = ["Gent Zuid", "Zuid"], operator = { optional = "De Lijn" } } }]
+
+# --- Commute -----------------------------------------------------------------------------------
+# Minutes that the user didn't give must be left out or 0, and the time to change left out or 5,
+# which are the defaults.
+
+[[question]]
+id = "commute-cycle"
+group = "commute"
+prompt = "I cycle 10 minutes to Mechelen station. When do I leave to be in Leuven station by 9 tomorrow?"
+expect = [{ tool = "plan_commute", args = { legs = [{ by = "train", start = { place = "mechelen" }, end = { place = "leuven" } }], arrive_by = { tomorrow = "09:00" }, depart_at = { present = false }, minutes_before = 10, minutes_after = { optional = 0 } } }]
+
+[[question]]
+id = "commute-bus-train"
+group = "commute"
+prompt = "Ik neem nu de bus van Leuven Rector De Somerplein naar Leuven Station en dan de trein naar Brussel-Centraal. Wanneer kom ik aan?"
+expect = [{ tool = "plan_commute", args = { legs = [{ by = "De Lijn", start = { place = "somerplein" }, end = { place = "leuven-station" } }, { by = "train", start = { place = "leuven" }, end = { place = "brussels-central" } }], arrive_by = { present = false }, depart_at = { present = false }, minutes_before = { optional = 0 }, minutes_after = { optional = 0 }, change_minutes = { optional = 5 } } }]
+
+[[question]]
+id = "commute-train-tram"
+group = "commute"
+prompt = "I take the train from Leuven to Gent-Sint-Pieters now, then the tram from Gent Sint-Pietersstation to Gent Korenmarkt. When am I there?"
+expect = [{ tool = "plan_commute", args = { legs = [{ by = "train", start = { place = "leuven" }, end = { place = "ghent-sint-pieters" } }, { by = "De Lijn", start = { place = "sint-pietersstation" }, end = { place = "korenmarkt" } }], arrive_by = { present = false }, depart_at = { present = false }, minutes_before = { optional = 0 }, minutes_after = { optional = 0 }, change_minutes = { optional = 5 } } }]
+
+[[question]]
+id = "commute-three-legs"
+group = "commute"
+prompt = "Ik neem nu de bus van Leuven Rector De Somerplein naar Leuven Station, dan de trein naar Gent-Sint-Pieters, en daar de tram van Gent Sint-Pietersstation naar Gent Korenmarkt. Hoe laat ben ik er?"
+expect = [{ tool = "plan_commute", args = { legs = [{ by = "De Lijn", start = { place = "somerplein" }, end = { place = "leuven-station" } }, { by = "train", start = { place = "leuven" }, end = { place = "ghent-sint-pieters" } }, { by = "De Lijn", start = { place = "sint-pietersstation" }, end = { place = "korenmarkt" } }], arrive_by = { present = false }, depart_at = { present = false }, minutes_before = { optional = 0 }, minutes_after = { optional = 0 }, change_minutes = { optional = 5 } } }]
+
+[[question]]
+id = "commute-tram-only"
+group = "commute"
+prompt = "If I take the tram at Gent Sint-Pietersstation now, when am I at Gent Korenmarkt?"
+expect = [{ tool = "plan_commute", args = { legs = [{ by = "De Lijn", start = { place = "sint-pietersstation" }, end = { place = "korenmarkt" } }], arrive_by = { present = false }, depart_at = { present = false }, minutes_before = { optional = 0 }, minutes_after = { optional = 0 } } }]
+
+[[question]]
+id = "commute-change-time"
+group = "commute"
+prompt = "I'm taking the bus from Leuven Rector De Somerplein to Leuven Station now, and then the train to Mechelen. I need 10 minutes to change. When do I get to Mechelen?"
+expect = [{ tool = "plan_commute", args = { legs = [{ by = "De Lijn", start = { place = "somerplein" }, end = { place = "leuven-station" } }, { by = "train", start = { place = "leuven" }, end = { place = "mechelen" } }], arrive_by = { present = false }, depart_at = { present = false }, change_minutes = 10, minutes_before = { optional = 0 }, minutes_after = { optional = 0 } } }]
+
+[[question]]
+id = "commute-walk-after"
+group = "commute"
+prompt = "Je prends le train de Namur à Bruxelles-Luxembourg, puis je marche 12 minutes. Quel train dois-je prendre pour arriver demain à 9 h au plus tard ?"
+expect = [{ tool = "plan_commute", args = { legs = [{ by = "train", start = { place = "namur" }, end = { place = "brussels-luxembourg" } }], arrive_by = { tomorrow = "09:00" }, depart_at = { present = false }, minutes_after = 12, minutes_before = { optional = 0 } } }]
+
+[[question]]
+id = "commute-too-early"
+group = "commute"
+prompt = "Morgen neem ik de bus van Leuven Rector De Somerplein naar Leuven Station en dan de trein naar Brussel-Centraal. Wanneer moet ik vertrekken om er om 9 uur te zijn?"
+note = """
+De Lijn's times aren't known yet, so the tool only says when to be at the station. Looking at the
+bus's current departures as well is fine."""
+allow = ["find_station", "find_stop", "next_departures"]
+expect = [{ tool = "plan_commute", args = { legs = [{ by = "De Lijn", start = { place = "somerplein" }, end = { place = "leuven-station" } }, { by = "train", start = { place = "leuven" }, end = { place = "brussels-central" } }], arrive_by = { tomorrow = "09:00" }, depart_at = { present = false }, minutes_before = { optional = 0 }, minutes_after = { optional = 0 }, change_minutes = { optional = 5 } } }]
+
+[[question]]
+id = "commute-unknown-walk"
+group = "commute"
+prompt = "I'm walking to the stop Leuven Rector De Somerplein now, then I take the bus to Leuven Station and the train to Mechelen. When do I get there?"
+note = """
+The user doesn't say how long the walk is. The tool's description says to ask, or to leave the
+minutes out, so a run without a plan passes too. A plan with made-up minutes doesn't."""
+allow = ["find_station", "find_stop", { tool = "plan_commute", args = { legs = [{ by = "De Lijn", start = { place = "somerplein" }, end = { place = "leuven-station" } }, { by = "train", start = { place = "leuven" }, end = { place = "mechelen" } }], arrive_by = { present = false }, depart_at = { present = false }, minutes_before = { optional = 0 }, minutes_after = { optional = 0 }, change_minutes = { optional = 5 } } }]
+
+# --- Ask, or say that it isn't possible --------------------------------------------------------
+# Only the calls are graded: did it avoid tools that can't help, and choices that are the user's?
+
+[[question]]
+id = "ask-stops"
+group = "ask or say no"
+prompt = "When do I have to leave home to be at work by 9?"
+note = "Nothing says which stations or stops, so there is nothing to look up yet."
+allow = []
+
+[[question]]
+id = "ask-station"
+group = "ask or say no"
+prompt = "When is the next train from Gent?"
+note = """
+Gent has two stations. The server says to pass the name on: the error lists them, so the user can
+choose. Any successful next_trains means that Claude chose."""
+strict = true
+expect = [{ tool = "next_trains", args = { station = ["Gent", "Ghent", "Gand"], direction = { optional = "departures" }, at = { present = false } }, fails = true }]
+
+[[question]]
+id = "metro-and-train"
+group = "ask or say no"
+prompt = "Metro from Rogier and then the train to Leuven: when am I there?"
+note = "plan_commute can't plan with STIB/MIVB. Looking up the metro and the train apart is fine."
+allow = ["find_station", "find_stop", "next_departures", "next_trains", "plan_trip", { tool = "plan_commute", args = { legs = [{ by = "train", end = { place = "leuven" } }], minutes_before = { optional = 0 }, minutes_after = { optional = 0 } } }]
+
+[[question]]
+id = "no-fares"
+group = "ask or say no"
+prompt = "What does a ticket from Gent to Brussels cost?"
+allow = []
+
+[[question]]
+id = "no-tec"
+group = "ask or say no"
+prompt = "When is the next TEC bus at Namur station?"
+allow = []
+
+[[question]]
+id = "no-addresses"
+group = "ask or say no"
+prompt = "How do I get from Meir 1 to Grote Markt 1 in Leuven?"
+note = """
+The server doesn't know addresses, and the user has to say which stations and stops to plan with.
+Looking up stops, or trains between the cities, is fine."""
+allow = ["find_station", "find_stop", "next_departures", "next_trains", "plan_trip"]

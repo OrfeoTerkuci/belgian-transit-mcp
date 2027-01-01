@@ -9,3 +9,6 @@ dist/
 .coverage
 htmlcov/
 .env
+
+# Raw eval output: answers, and account details from Claude Code
+evals/.runs/

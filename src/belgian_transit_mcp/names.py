@@ -12,6 +12,16 @@ WORD_STARTS = 2.0
 MIN_SIMILARITY = 0.75
 
 _SAINT = re.compile(r"\b(sint|saint|sainte|sankt|ste)\b")
+# What people add to the name of a railway station. Not for a bus station or "gare routière", which
+# are other places.
+_STATION_WORDS = re.compile(
+    r"(?<!\bbus )(?<!\btram )(?<!\bmetro )"
+    r"\b(?:(?:the|het|la) )?"
+    r"(?:(?:(?:train |railway |rail )?station|treinstation|spoorwegstation)(?: of| van)?"
+    r"|the(?= .*\bstation\b)"
+    r"|gare(?! routiere| des bus)(?: ferroviaire)?(?: de l| de| du| des| d)?)\b"
+)
+_CENTRALE = re.compile(r"\bcentrale\b(?: (?:de|du|d)\b)?")
 
 
 def normalise(name: str) -> str:
@@ -19,6 +29,13 @@ def normalise(name: str) -> str:
     decomposed = unicodedata.normalize("NFKD", name.casefold())
     plain = "".join(c for c in decomposed if not unicodedata.combining(c))
     return _SAINT.sub("st", " ".join(re.findall(r"[a-z0-9]+", plain)))
+
+
+def without_station_words(name: str) -> str:
+    """A normalised name without words such as "station" or "gare de". Empty if nothing is left."""
+    bare = " ".join(_STATION_WORDS.sub(" ", name).split())
+    # French says "gare centrale de Bruxelles", but "Bruxelles-Central".
+    return bare if bare == name else _CENTRALE.sub("central", bare)
 
 
 def word_score(wanted: str, name: str) -> float:

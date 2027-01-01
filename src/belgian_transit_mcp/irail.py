@@ -50,7 +50,7 @@ from belgian_transit_mcp.models import (
     TripPlan,
     TripStop,
 )
-from belgian_transit_mcp.names import normalise
+from belgian_transit_mcp.names import normalise, without_station_words
 from belgian_transit_mcp.stations import StationIndex
 from belgian_transit_mcp.times import from_unix, today
 from belgian_transit_mcp.upstream.cache import LoadingCache
@@ -259,7 +259,8 @@ class IRail:
 
 def about_station(items: Iterable[Disruption], text: str, names: Iterable[str]) -> list[Disruption]:
     """The disruptions whose text mentions ``text`` or one of the station's names."""
-    wanted = {normalise(text), *names} - {""}
+    given = normalise(text)
+    wanted = {given, without_station_words(given), *names} - {""}
     return [
         d
         for d in items

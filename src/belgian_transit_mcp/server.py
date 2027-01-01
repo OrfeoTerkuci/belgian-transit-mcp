@@ -198,6 +198,9 @@ async def next_trains(
 
     Without a time it covers the next hour, and trains that are running late. To find trains to a
     given destination, use plan_trip.
+
+    A delay of 0 can also mean that iRail knows nothing about the train. Say that no delay is
+    reported, not that the train is on time.
     """
     with reporting_errors():
         when = None if at is None else to_brussels(at)
@@ -228,6 +231,9 @@ async def plan_trip(
     """Plan a train trip between two stations, with changes, duration, delays and cancellations.
 
     With arrive_by, the last trip in the result is the latest one that arrives in time.
+
+    A delay of 0 can also mean that iRail knows nothing about the train. Say that no delay is
+    reported, not that the train is on time.
     """
     with reporting_errors():
         if depart_at is not None and arrive_by is not None:
@@ -268,6 +274,9 @@ async def follow_train(
 
     It says which stop the train reached last and which one is next, not where it is in between.
     iRail finds a train by its number and ignores the type, so check the train in the result.
+
+    A delay of 0 can also mean that iRail knows nothing about the train. Say that no delay is
+    reported, not that the train is on time.
     """
     with reporting_errors():
         return await _irail(ctx).train(train, date, language)
@@ -440,6 +449,10 @@ async def plan_commute(
     It combines a train, De Lijn lines and the user's own minutes on foot or by bike. Don't guess
     those minutes: ask, or leave them out and say so. De Lijn's times go about two hours ahead. For
     later, it plans only the train and says when to be at the station. Not for STIB/MIVB.
+
+    Before a train, each option has the last De Lijn ride that still makes that train, so leave_at
+    is the latest time to leave. That isn't the first ride to leave: earlier_rides has the ones
+    before it that make the same train.
 
     Say for each time if it is live, from the timetable, or an estimate. A time without live data
     isn't on time, only unknown. With arrive_by, the last option leaves the latest.

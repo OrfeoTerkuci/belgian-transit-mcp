@@ -12,8 +12,8 @@ It also covers stops, live departures and diversions of two other operators:
 - **De Lijn**, the buses and trams of Flanders, with a free [De Lijn API key](docs/delijn-key.md).
 
 - **Names in three languages.** "Bruxelles-Midi", "Brussel-Zuid" and "Brussels South" are the same
-  station, and a small typo is fine. If a name fits several stations, the server lists them instead
-  of guessing.
+  station, and a small typo is fine. So is "Leuven station" or "gare de Namur". If a name fits several
+  stations, the server lists them instead of guessing.
 - **Live.** Every train has its scheduled time, its expected time, the delay, the platform, and
   whether it's cancelled.
 - **Clear times.** Times are Belgian local time and always come with their offset, also around the
@@ -39,8 +39,8 @@ somewhere. No addresses, no fares, and no TEC.
 | "I walk 5 minutes to Leuven Rector De Somerplein, take the bus to the station and then the train to Brussel-Centraal. When do I leave to be there by 18:30?" | `plan_commute(legs=[{"by": "De Lijn", "start": "Leuven Rector De Somerplein", "end": "Leuven Station"}, {"by": "train", "start": "Leuven", "end": "Brussel-Centraal"}], arrive_by="2026-12-30T18:30", minutes_before=5)` |
 
 These show how the tools are meant to be used. Whether Claude picks the right tool with the right
-arguments is measured with similar questions: in the [tool-use eval](#tool-use-eval), 84 of 90 runs
-passed (93%), or 87 after correcting one question.
+arguments is measured with similar questions: in the [tool-use eval](#tool-use-eval), 89 of 90 runs
+passed (99%).
 
 ## Quick start
 
@@ -103,7 +103,7 @@ claude mcp add belgian-transit -- uvx --from git+https://github.com/OrfeoTerkuci
 | `find_stop` | `query`, `operator`, `limit` (1–50, default 5) | Stops of De Lijn and STIB/MIVB, best match first: name, coordinates, and the platforms or directions that belong to it. |
 | `next_departures` | `stop`, `operator`, `line`, `limit` (1–50, default 10) | The next buses, trams and metros: line, destination and platform, with the timetable time, live time, delay and cancellation as far as the operator gives them. |
 | `stop_diversions` | `stop`, `operator`, `language` | Works, diversions and disruptions at a stop: text, lines and platforms, and for De Lijn the period. |
-| `plan_commute` | `legs` (1–3, each with `by`, `start` and `end`), `depart_at` or `arrive_by`, `minutes_before`, `minutes_after`, `change_minutes` (default 5) | At most three options: when to leave and arrive, every ride, and the spare minutes at each change. Also what the timetable promises but isn't possible now, and why. |
+| `plan_commute` | `legs` (1–3, each with `by`, `start` and `end`), `depart_at` or `arrive_by`, `minutes_before`, `minutes_after`, `change_minutes` (default 5) | At most three options: when to leave and arrive, every ride, and the spare minutes at each change. The De Lijn ride before a train is the last one that makes it, with up to three earlier ones. Also what the timetable promises but isn't possible now, and why. |
 
 `find_stop`, `next_departures` and `stop_diversions` cover De Lijn and STIB/MIVB, and every result says which operator it is from. De Lijn
 needs a [key](docs/delijn-key.md). Without one, or if one operator can't be reached, you still get
@@ -134,6 +134,8 @@ All tools are read-only and return structured output.
 
 - Without a time, `next_trains` covers the next hour. With a time, iRail returns about 50 trains
   from then on.
+- A delay of 0 can mean that a train is on time, or that iRail knows nothing about it. iRail sends the
+  same for both.
 - iRail fails for dates too far from today, because it doesn't have that timetable. It doesn't say
   where the limit is.
 - `follow_train` knows the last stop and the next one, not where the train is in between.
@@ -195,17 +197,18 @@ responses, and plain code compares the tool calls with the expected ones.
 
 On 1 January 2027, with `claude-sonnet-5-6` at medium effort:
 
-| Questions | First score | Regraded |
-|---|---|---|
-| 8 about trains | 21/24 (88%) | 24/24 (100%) |
-| 7 about stops | 21/21 (100%) | 21/21 (100%) |
-| 9 about a commute | 26/27 (96%) | 26/27 (96%) |
-| 6 where Claude has to ask or say no | 16/18 (89%) | 16/18 (89%) |
-| **All 30** | **84/90 (93%)** | **87/90 (97%)** |
+| Questions | First score | Regraded | After the fixes |
+|---|---|---|---|
+| 8 about trains | 21/24 (88%) | 24/24 (100%) | 23/24 (96%) |
+| 7 about stops | 21/21 (100%) | 21/21 (100%) | 21/21 (100%) |
+| 9 about a commute | 26/27 (96%) | 26/27 (96%) | 27/27 (100%) |
+| 6 where Claude has to ask or say no | 16/18 (89%) | 16/18 (89%) | 18/18 (100%) |
+| **All 30** | **84/90 (93%)** | **87/90 (97%)** | **89/90 (99%)** |
 
-Both scores are from the same calls. The regraded one also allows checking the De Lijn stop for a
-question about works around a station, which three runs did. Of the other three failed runs, two chose
-a station in Ghent instead of asking which one, and one split a commute into two plans.
+The first two scores are from the same calls. The regraded one also allows checking the De Lijn stop
+for a question about works around a station, which three runs did. Of the other three failed runs,
+two chose a station in Ghent instead of asking which one, and one split a commute into two plans.
+The last column is a new run, after fixing what the first one showed in the server.
 
 Only the tool calls are graded, not whether the answer is right. With three runs per question, a
 change of a few points can be chance. [More about the eval](docs/eval.md): what failed, its limits and

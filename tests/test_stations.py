@@ -2,7 +2,7 @@ import pytest
 
 from belgian_transit_mcp.errors import InvalidInputError, NotFoundError
 from belgian_transit_mcp.models import Station, StationNames
-from belgian_transit_mcp.names import normalise
+from belgian_transit_mcp.names import normalise, without_station_words
 from belgian_transit_mcp.stations import StationIndex
 from tests.conftest import read_fixture
 
@@ -74,12 +74,103 @@ def test_does_not_guess(index: StationIndex, query: str, options: list[str]) -> 
     assert all(option in str(info.value) for option in options)
 
 
+def test_the_user_chooses(index: StationIndex) -> None:
+    with pytest.raises(InvalidInputError, match="Ask the user which one, unless"):
+        index.resolve("Gent")
+
+
+@pytest.mark.parametrize(
+    ("query", "name"),
+    [
+        ("Mechelen station", "Mechelen"),
+        ("Leuven Station", "Leuven"),
+        ("station Leuven", "Leuven"),
+        ("het station van Mechelen", "Mechelen"),
+        ("treinstation Mechelen", "Mechelen"),
+        ("the Ostend railway station", "Oostende"),
+        ("Bruges train station", "Brugge"),
+        ("gare de Namur", "Namur"),
+        ("la gare d'Ostende", "Oostende"),
+        ("Gare de La Louvière-Centre", "La Louvière-Centre"),
+        ("gare De Panne", "De Panne"),
+        ("gare centrale de Bruxelles", "Brussel-Centraal/Bruxelles-Central"),
+        ("Antwerpen centraal station", "Antwerpen-Centraal"),
+        ("Mechlen station", "Mechelen"),
+        # These have such a word in their real name.
+        ("Vienna Main Station", "Wien Hbf"),
+        ("Prague Central Station", "Praha Hlavní Nádraží"),
+        ("Prague Gare centrale", "Praha Hlavní Nádraží"),
+        ("Praag hoofdstation", "Praha Hlavní Nádraží"),
+        ("Berlin Ostbahnhof", "Berlin Ostbahnhof"),
+    ],
+)
+def test_words_for_a_station_are_ignored(index: StationIndex, query: str, name: str) -> None:
+    assert index.resolve(query).name == name
+
+
+@pytest.mark.parametrize(
+    ("query", "options"),
+    [
+        ("Gent station", ["Gent-Dampoort", "Gent-Sint-Pieters"]),
+        ("gare de Liège", ["Liège-Guillemins", "Liège-Saint-Lambert"]),
+        # Not Prague, the only one with these words in its name.
+        ("Central Station", ["Antwerpen-Centraal", "Brussel-Centraal"]),
+        ("gare centrale", ["Antwerpen-Centraal", "Brussel-Centraal"]),
+    ],
+)
+def test_words_for_a_station_do_not_make_a_choice(
+    index: StationIndex, query: str, options: list[str]
+) -> None:
+    with pytest.raises(InvalidInputError, match="more than one station") as info:
+        index.resolve(query)
+    assert all(option in str(info.value) for option in options)
+
+
+def test_words_for_a_station_never_change_the_result(index: StationIndex) -> None:
+    """For every name in the list, in three languages."""
+    for station in (m.station for id_ in station_ids() for m in index.search(id_)):
+        names = station.names
+        for name in {station.name, names.nl, names.fr, names.en}:
+            assert best(index, name) >= {station.id}
+            for form in ("{} station", "station {}", "{} railway station", "gare de {}"):
+                longer = form.format(name)
+                assert best(index, longer) == best(index, name), longer
+
+
+def best(index: StationIndex, query: str) -> set[str]:
+    """The stations that match as well as the first one."""
+    matches = index.search(query)
+    return {m.station.id for m in matches if m.score == matches[0].score}
+
+
+def station_ids() -> list[str]:
+    return [s["id"] for s in read_fixture("stations_en")["station"]]
+
+
+def test_what_station_words_are() -> None:
+    assert without_station_words("gare de l ouest") == "ouest"
+    assert without_station_words("leuven bus station") == "leuven bus station"
+
+
 def test_a_long_list_of_options_is_cut(index: StationIndex) -> None:
-    with pytest.raises(InvalidInputError, match=r"; and \d+ more\. Call again"):
+    with pytest.raises(InvalidInputError, match=r"; and \d+ more\. Ask the user"):
         index.resolve("Sint")
 
 
-@pytest.mark.parametrize("query", ["Retie", "BE.NMBS.009999999", "...", "Xyzzy"])
+@pytest.mark.parametrize(
+    "query",
+    [
+        "Retie",
+        "Retie station",
+        "BE.NMBS.009999999",
+        "...",
+        "Xyzzy",
+        "station",
+        "gare",
+        "Leuven bus station",
+        "gare routière de Namur",
+    ],
+)
 def test_no_match(index: StationIndex, query: str) -> None:
     with pytest.raises(NotFoundError, match="No station matches"):
         index.resolve(query)

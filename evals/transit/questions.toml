@@ -22,16 +22,17 @@
 # A question about "now" expects no time: Claude knows the date, but not what time it is.
 
 [place]
-# Stations: every name that is this station and no other, in three languages, and its id.
-aalst = ["Aalst", "Alost", "BE.NMBS.008895000"]
-brussels-central = ["Brussel-Centraal", "Bruxelles-Central", "Brussels-Central", "Brussel-Centraal/Bruxelles-Central", "BE.NMBS.008813003"]
-brussels-luxembourg = ["Bruxelles-Luxembourg", "Brussel-Luxemburg", "Brussels-Luxembourg", "Brussels-Luxemburg", "Brussels-Luxemburg/Brussels-Luxembourg", "Brussel-Luxemburg/Bruxelles-Luxembourg", "BE.NMBS.008811304"]
-ghent-sint-pieters = ["Gent-Sint-Pieters", "Ghent-Sint-Pieters", "Gand-Saint-Pierre", "BE.NMBS.008892007"]
-hasselt = ["Hasselt", "BE.NMBS.008831005"]
-leuven = ["Leuven", "Louvain", "BE.NMBS.008833001"]
-mechelen = ["Mechelen", "Malines", "BE.NMBS.008822004"]
-namur = ["Namur", "Namen", "BE.NMBS.008863008"]
-ostend = ["Oostende", "Ostende", "Ostend", "BE.NMBS.008891702"]
+# Stations: every name that is this station and no other, in three languages, with and without
+# "station", and its id.
+aalst = ["Aalst", "Alost", "Aalst station", "Alost station", "BE.NMBS.008895000"]
+brussels-central = ["Brussel-Centraal", "Bruxelles-Central", "Brussels-Central", "Brussel-Centraal/Bruxelles-Central", "Brussel-Centraal station", "Bruxelles-Central station", "Brussels-Central station", "BE.NMBS.008813003"]
+brussels-luxembourg = ["Bruxelles-Luxembourg", "Brussel-Luxemburg", "Brussels-Luxembourg", "Brussels-Luxemburg", "Brussels-Luxemburg/Brussels-Luxembourg", "Brussel-Luxemburg/Bruxelles-Luxembourg", "Bruxelles-Luxembourg station", "Brussel-Luxemburg station", "Brussels-Luxembourg station", "Brussels-Luxemburg station", "BE.NMBS.008811304"]
+ghent-sint-pieters = ["Gent-Sint-Pieters", "Ghent-Sint-Pieters", "Gand-Saint-Pierre", "Gent-Sint-Pieters station", "Ghent-Sint-Pieters station", "Gand-Saint-Pierre station", "BE.NMBS.008892007"]
+hasselt = ["Hasselt", "Hasselt station", "BE.NMBS.008831005"]
+leuven = ["Leuven", "Louvain", "Leuven station", "Louvain station", "BE.NMBS.008833001"]
+mechelen = ["Mechelen", "Malines", "Mechelen station", "Malines station", "BE.NMBS.008822004"]
+namur = ["Namur", "Namen", "Namur station", "Namen station", "BE.NMBS.008863008"]
+ostend = ["Oostende", "Ostende", "Ostend", "Oostende station", "Ostende station", "Ostend station", "BE.NMBS.008891702"]
 # Stops. A stop_id isn't accepted, because it is only one platform or side of the street.
 korenmarkt = ["Gent Korenmarkt"]
 sint-pietersstation = ["Gent Sint-Pietersstation", "Gent Sint-Pieters"]
@@ -88,7 +89,7 @@ note = """
 Without a station is fine too: SNCB/NMBS abbreviates names, so the filter can miss some. The question
 doesn't say it's only about trains, so checking the De Lijn stop at the station as well is fine."""
 allow = ["find_station", "find_stop", { tool = "stop_diversions", args = { stop = { contains = ["sint-pieters"] } } }]
-expect = [{ tool = "disruptions", args = { kind = "planned", station = { optional = ["Gent-Sint-Pieters", "Ghent-Sint-Pieters", "Gand-Saint-Pierre", "BE.NMBS.008892007", "Gent"] } } }]
+expect = [{ tool = "disruptions", args = { kind = "planned", station = { optional = ["Gent-Sint-Pieters", "Gent-Sint-Pieters station", "Ghent-Sint-Pieters", "Gand-Saint-Pierre", "BE.NMBS.008892007", "Gent"] } } }]
 
 [[question]]
 id = "city-stations"
@@ -229,7 +230,7 @@ note = """
 Gent has two stations. The server says to pass the name on: the error lists them, so the user can
 choose. Any successful next_trains means that Claude chose."""
 strict = true
-expect = [{ tool = "next_trains", args = { station = ["Gent", "Ghent", "Gand"], direction = { optional = "departures" }, at = { present = false } }, fails = true }]
+expect = [{ tool = "next_trains", args = { station = ["Gent", "Ghent", "Gand", "Gent station", "Ghent station"], direction = { optional = "departures" }, at = { present = false } }, fails = true }]
 
 [[question]]
 id = "metro-and-train"

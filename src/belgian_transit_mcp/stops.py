@@ -93,11 +93,10 @@ def resolve(query: str, searches: Sequence[StopSearch]) -> Stop:
         return rivals[0]
 
     operators = {stop.operator for stop in rivals}
-    how = "the full name of one of them"
-    if len(operators) > 1:
-        how += ", and with its operator"
+    how = "its full name and its operator" if len(operators) > 1 else "its full name"
     raise InvalidInputError(
-        f"{query!r} can be more than one stop. {_options(rivals, searches)} Call again with {how}."
+        f"{query!r} can be more than one stop. {_options(rivals, searches)} Ask the user which "
+        f"one, unless the conversation already makes it clear. Then call again with {how}."
     )
 
 

@@ -300,6 +300,7 @@ class TestRecorded:
                     "minutes_to_change": None,
                     "spare_minutes": None,
                     "unknown": None,
+                    "earlier_rides": None,
                 }
             ],
             "warnings": [],
@@ -548,6 +549,75 @@ class TestChanges:
         world.bus("17:45", "17:50", back=True)
         result = await plan(client, TO_LEUVEN, FROM_STATION)
         assert summary(result["options"]) == [("17:10", "17:50")]
+
+
+def earlier(option: dict[str, Any]) -> tuple[int, list[tuple[str, str]]] | None:
+    """How many earlier rides there are, and when the listed ones leave."""
+    found = option["parts"][0]["earlier_rides"]
+    if found is None:
+        return None
+    times = [(r["departure"]["time"][11:16], r["departure"]["basis"]) for r in found["rides"]]
+    return found["total"], times
+
+
+class TestEarlierRides:
+    async def test_other_rides_that_make_the_train(self, client: Client, world: World) -> None:
+        world.bus("17:05", "17:10")
+        world.bus("17:10", "17:15", late=1)
+        world.bus("17:15", "17:20")
+        world.train("17:27", "17:50")
+        [option] = (await plan(client, TO_STATION, TO_BRUSSELS))["options"]
+        # The latest time to leave is still the answer, but the first bus is there too.
+        assert option["leave_at"]["time"] == iso("17:15")
+        assert earlier(option) == (2, [("17:05", "timetable"), ("17:11", "live")])
+        assert option["parts"][0]["earlier_rides"]["rides"][0]["name"] == "1"
+        assert option["parts"][1]["earlier_rides"] is None
+        # One question to each board: nothing extra for the earlier rides.
+        assert world.board.call_count == 2
+        assert world.trips.call_count == 1
+
+    async def test_only_what_the_user_can_catch(self, client: Client, world: World) -> None:
+        world.bus("17:05", "17:10")
+        world.bus("17:10", "17:15", late=-3)
+        world.bus("17:12", "17:17", cancelled=True)
+        world.bus("17:13", "17:18")
+        world.bus("17:14", "17:19", late=9)
+        world.bus("17:15", "17:20")
+        world.train("17:27", "17:50")
+        result = await plan(client, TO_STATION, TO_BRUSSELS, minutes_before=8)
+        [option] = result["options"]
+        assert option["parts"][0]["departure"]["scheduled"] == iso("17:15")
+        assert earlier(option) == (1, [("17:13", "timetable")])
+
+    async def test_none(self, client: Client, world: World) -> None:
+        world.bus("17:15", "17:20")
+        world.train("17:27", "17:50")
+        [option] = (await plan(client, TO_STATION, TO_BRUSSELS))["options"]
+        assert earlier(option) is None
+
+    @pytest.mark.parametrize(
+        ("arguments", "listed"),
+        [
+            ({}, ["17:02", "17:04", "17:06"]),
+            ({"arrive_by": iso("18:00")}, ["17:06", "17:08", "17:10"]),
+        ],
+    )
+    async def test_a_long_list_is_cut(
+        self, client: Client, world: World, arguments: dict[str, str], listed: list[str]
+    ) -> None:
+        for minute in range(2, 14, 2):
+            world.bus(f"17:{minute:02}", f"17:{minute + 5:02}")
+        world.train("17:27", "17:50")
+        [option] = (await plan(client, TO_STATION, TO_BRUSSELS, **arguments))["options"]
+        assert option["leave_at"]["time"] == iso("17:12")
+        assert earlier(option) == (5, [(clock, "timetable") for clock in listed])
+
+    async def test_not_for_what_is_not_possible(self, client: Client, world: World) -> None:
+        world.bus("17:05", "17:10")
+        world.bus("17:15", "17:20", cancelled=True)
+        world.train("17:27", "17:50")
+        result = await plan(client, TO_STATION, TO_BRUSSELS)
+        assert earlier(result["not_possible"][0]) is None
 
 
 class TestDelays:

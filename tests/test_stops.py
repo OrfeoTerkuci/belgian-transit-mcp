@@ -51,6 +51,11 @@ def test_part_of_a_name_that_fits_several() -> None:
         one("Korenmarkt", "Gent Korenmarkt perron 2", "Mechelen Korenmarkt")
 
 
+def test_the_user_chooses() -> None:
+    with pytest.raises(InvalidInputError, match=r"Ask the user which one.+ with its full name\.$"):
+        one("Korenmarkt", "Gent Korenmarkt perron 2", "Mechelen Korenmarkt")
+
+
 def test_full_name_wins_over_longer_ones() -> None:
     names = ("Aarschot Parkeerpark Aarschot Station", "Aarschot Station perron 1")
     assert one("Aarschot Station", *names).name == "Aarschot Station"
@@ -91,7 +96,10 @@ class TestTwoOperators:
         with pytest.raises(InvalidInputError) as info:
             resolve("Meir", searches)
         assert "De Lijn: Antwerpen Meir. STIB/MIVB: MEIR. " in str(info.value)
-        assert "with its operator" in str(info.value)
+        assert str(info.value).endswith(
+            "Ask the user which one, unless the conversation already makes it clear. Then call "
+            "again with its full name and its operator."
+        )
 
     def test_full_name_wins_over_the_start_of_a_word_at_the_other(self) -> None:
         searches = [

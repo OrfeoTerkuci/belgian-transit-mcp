@@ -39,8 +39,8 @@ somewhere. No addresses, no fares, and no TEC.
 | "I walk 5 minutes to Leuven Rector De Somerplein, take the bus to the station and then the train to Brussel-Centraal. When do I leave to be there by 18:30?" | `plan_commute(legs=[{"by": "De Lijn", "start": "Leuven Rector De Somerplein", "end": "Leuven Station"}, {"by": "train", "start": "Leuven", "end": "Brussel-Centraal"}], arrive_by="2026-12-30T18:30", minutes_before=5)` |
 
 These show how the tools are meant to be used. Whether Claude picks the right tool with the right
-arguments is measured with similar questions: in the [tool-use eval](#tool-use-eval), 84 of 90 runs
-passed (93%), or 87 after correcting one question.
+arguments is measured with similar questions: in the [tool-use eval](#tool-use-eval), 89 of 90 runs
+passed (99%).
 
 ## Quick start
 
@@ -197,17 +197,18 @@ responses, and plain code compares the tool calls with the expected ones.
 
 On 1 January 2027, with `claude-sonnet-5-6` at medium effort:
 
-| Questions | First score | Regraded |
-|---|---|---|
-| 8 about trains | 21/24 (88%) | 24/24 (100%) |
-| 7 about stops | 21/21 (100%) | 21/21 (100%) |
-| 9 about a commute | 26/27 (96%) | 26/27 (96%) |
-| 6 where Claude has to ask or say no | 16/18 (89%) | 16/18 (89%) |
-| **All 30** | **84/90 (93%)** | **87/90 (97%)** |
+| Questions | First score | Regraded | After the fixes |
+|---|---|---|---|
+| 8 about trains | 21/24 (88%) | 24/24 (100%) | 23/24 (96%) |
+| 7 about stops | 21/21 (100%) | 21/21 (100%) | 21/21 (100%) |
+| 9 about a commute | 26/27 (96%) | 26/27 (96%) | 27/27 (100%) |
+| 6 where Claude has to ask or say no | 16/18 (89%) | 16/18 (89%) | 18/18 (100%) |
+| **All 30** | **84/90 (93%)** | **87/90 (97%)** | **89/90 (99%)** |
 
-Both scores are from the same calls. The regraded one also allows checking the De Lijn stop for a
-question about works around a station, which three runs did. Of the other three failed runs, two chose
-a station in Ghent instead of asking which one, and one split a commute into two plans.
+The first two scores are from the same calls. The regraded one also allows checking the De Lijn stop
+for a question about works around a station, which three runs did. Of the other three failed runs,
+two chose a station in Ghent instead of asking which one, and one split a commute into two plans.
+The last column is a new run, after fixing what the first one showed in the server.
 
 Only the tool calls are graded, not whether the answer is right. With three runs per question, a
 change of a few points can be chance. [More about the eval](docs/eval.md): what failed, its limits and
